@@ -159,6 +159,13 @@ if (ING / "stalli.csv").exists():
     manca = [o["i"] for o in ST if o["i"] not in sl.index]
     if manca: sys.exit(f"ingresso/stalli.csv: mancano {len(manca)} stazioni, per esempio {manca[:5]}")
     for o in ST: o["sl"] = int(sl[o["i"]])
+    # dove starebbe la stazione e che cosa ne fissa la misura, se l'elenco lo dice: spazio trovato, via, limite (domanda, spazio, minimo)
+    if {"spazio", "via_dello_spazio", "limite"} <= set(S.columns):
+        dett = S.set_index("ordine")
+        for o in ST:
+            r_ = dett.loc[o["i"]]; misurato = "non misurato" not in str(r_.spazio)
+            if misurato and isinstance(r_.spazio, str): o["sp"] = r_.spazio; o["sv"] = pulisci(r_.via_dello_spazio) if isinstance(r_.via_dello_spazio, str) else ""
+            o["lim"] = "n" if not misurato else "s" if r_.limite == "spazio" else "m" if r_.limite == "minimo" else "d"
     for m_, o in MU.items(): o["sl"] = [int(sum(x["sl"] for x in ST if x["m"] == int(m_) and x["f"] <= k)) for k in (1, 2, 3)]
     CI["sl"] = [int(sum(x["sl"] for x in ST if x["f"] <= k)) for k in (1, 2, 3)]; STALLI = nota
     print("stalli:", CI["sl"], "|", nota)
