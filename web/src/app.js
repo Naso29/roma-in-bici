@@ -74,10 +74,11 @@ function Stazione({ id, apri, chiudi }) {
   return html`<section class="scheda" aria-label=${"Stazione " + s.n}><${Testa} titolo=${s.n} sotto=${`Stazione proposta in ${s.v}`} chiudi=${chiudi}/>
     <${Esito} forte=${"Fase " + s.f} testo=${quando}/>
     <dl class="conti"><dt>Residenti entro ${rif.raggio} metri</dt><dd>${fmt(s.r)}</dd>
-      ${s.nd.map((n) => html`<dt>${n[0] === "M" ? "Metro" : "Treno"} ${n[1]}</dt><dd>a ${metri(n[2])}</dd>`)}
+      ${s.sl != null && html`<dt>Stalli per le bici</dt><dd>${fmt(s.sl)}</dd>`}
+      ${s.nd.map((n) => html`<dt>${n[0] === "M" ? "Metro" : "Treno"} ${n[1]}</dt><dd>${n[2] < 50 ? "a meno di 50 m" : "a " + metri(n[2])}</dd>`)}
       <dt>Ciclabile entro 200 metri</dt><dd>${s.ce ? "sì" : s.cp === 1 ? "in arrivo" : s.cp === 2 ? "nel piano del Comune" : "no"}</dd>
       <dt>Zona</dt><dd><button class="via" onClick=${() => apri({ t: "q", id: q.id })}>${q.n}</button><small>Municipio ${ROM[s.m]}</small></dd></dl>
-    <${Stima}>censimento ISTAT 2021, distanze in linea d'aria. La posizione è indicativa.<//>
+    <${Stima}>censimento ISTAT 2021, distanze in linea d'aria${s.sl != null ? `; per gli stalli, ${rif.stalli_nota}` : ""}. La posizione è indicativa.<//>
     <${Posto} s=${s}/>
     <h2>Perché qui</h2><p>Quanto pesa ogni motivo nella scelta di questo punto.</p>
     <table class="fasce motivi"><tbody>${motivi.map((n, k) => html`<tr key=${k}><td><span class="fn">${n}</span><span class="bin"><i style=${{ width: s.c[k] + "%" }}></i></span></td><td class="n">${s.c[k]}%</td></tr>`)}</tbody></table>
@@ -118,6 +119,7 @@ function Municipio({ m, apri, chiudi }) {
   return html`<section class="scheda" aria-label=${"Municipio " + ROM[m]}><${Testa} num=${ROM[m]} titolo=${"Municipio " + ROM[m]} sotto=${`${fmt(d.res)} residenti`} chiudi=${chiudi}/>
     <${Esito} forte=${quante(d.st[2])} testo=${`proposte nel Municipio ${ROM[m]}`}/>
     <${TabFasi} st=${d.st} cop=${d.cop} res=${d.res}/><${Stima}>censimento ISTAT 2021, distanza in linea d'aria.<//>
+    ${d.sl && html`<dl class="conti"><dt>Stalli per le bici, a rete completa</dt><dd>${fmt(d.sl[2])}</dd></dl><${Stima}>${rif.stalli_nota}.<//>`}
     <h2>Zona per zona</h2>
     <table class="fasce elenco zone"><thead><tr><th>Quartiere, rione o parco</th><th>Stazioni</th></tr></thead><tbody>${zone.map((q) => html`<tr key=${q.id}><td><button class="via" onClick=${() => apri({ t: "q", id: q.id })}>${q.n}</button></td><td class="n">${q.st.length || "–"}</td></tr>`)}</tbody></table>
     <div class="altra"><label for="altro-mun">Un altro municipio</label><select id="altro-mun" value=${m} onChange=${(e) => apri({ t: "mun", id: +e.target.value })}>${ROM.slice(1).map((r, i) => html`<option value=${i + 1}>Municipio ${r}</option>`)}</select></div>
@@ -137,6 +139,7 @@ function Proposta({ fasi, setFasi, apri, chiudi, metodo }) {
     <${Esito} forte=${quante(c.st[2])} testo="dove prendere e lasciare una bici pubblica"/>
     <p class="grande">Immagina di uscire di casa e trovare una bici a pochi minuti a piedi, in qualunque municipio. A rete completa ${fmt(c.cop[2])} residenti avrebbero una stazione entro ${rif.raggio} metri: il ${pc(c.cop[2], c.res)} della città.</p>
     <p>È una proposta di Giovanni Forti, non un piano del Comune.</p>
+    ${c.sl && html`<dl class="conti"><dt>Stalli per le bici, a rete completa</dt><dd>${fmt(c.sl[2])}</dd></dl><${Stima}>${rif.stalli_nota}.<//>`}
     <h2>Le tre fasi</h2><p>Ogni fase porta in ogni municipio un terzo delle sue stazioni, cominciando da quelle che avvicinano più residenti. Le stazioni accanto a metro e treni entrano tutte nella prima.</p>
     <${TabFasi} st=${c.st} cop=${c.cop} res=${c.res} scelta=${scelta} scegli=${(k) => setFasi([1, 2, 3].slice(0, k + 1))}/><${Stima}>censimento ISTAT 2021, distanza in linea d'aria.<//>
     <h2>Con metro, treni e bus</h2>

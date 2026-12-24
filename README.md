@@ -31,7 +31,8 @@ Con la variabile `CHIAVE_MAPS` del repository (una chiave di Google per la Maps 
 
 - Le fasi: ogni fase dà a ogni municipio un terzo delle sue stazioni, scelte una alla volta tra quelle che avvicinano più residenti ancora lontani; le stazioni di metro e treno entrano tutte nella prima.
 - Residenti vicini: entro 300 metri in linea d'aria da una stazione. È una stima.
-- Niente classifiche tra municipi, niente stalli (la stima era troppo incerta).
+- Niente classifiche tra municipi.
+- Stalli: compaiono solo se ci sono `ingresso/stalli.csv` (`ordine;stalli`) e `ingresso/stalli_nota.txt` (una riga: su che cosa si basa la stima). I vecchi `stalli_indicativi` dell'elenco non si usano.
 
 ## Fonti
 

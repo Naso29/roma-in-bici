@@ -148,7 +148,21 @@ CI = dict(res=tondo(pop.sum(), 1000), cop=[tondo((pop * coperto[k]).sum(), 1000)
           metro=[int(sum(1 for o in NODI if o["t"] == "M" and 0 < o["f"] <= k)) for k in (1, 2, 3)], metro_tot=sum(o["t"] == "M" for o in NODI),
           treno=[int(sum(1 for o in NODI if o["t"] == "T" and 0 < o["f"] <= k)) for k in (1, 2, 3)], treno_tot=sum(o["t"] == "T" for o in NODI),
           con_bus=int(sum(1 for b in bus if b)), linee_bus=len(set().union(*map(set, bus))), linee_tot=len(perc))
-scrivi("rete.json", dict(data=date.today().isoformat(), raggio=int(RAGGIO), raggio_nodo=int(RAGGIO_NODO), raggio_bus=int(RAGGIO_BUS), raggio_via=int(RAGGIO_VIA), bordo=int(BORDO), citta=CI, municipi=MU, stazioni=ST, nodi=NODI))
+# ---------- stalli (facoltativi)
+# ingresso/stalli.csv (ordine;stalli) e ingresso/stalli_nota.txt (su che cosa si basa la stima, una riga) arrivano dal lavoro sulla rete.
+# I vecchi "stalli_indicativi" dell'elenco non si usano: erano potenziale^0,6 riportato agli 8.600 stalli annunciati dal Comune, senza guardare la strada.
+STALLI = None
+if (ING / "stalli.csv").exists():
+    nota = (ING / "stalli_nota.txt").read_text(encoding="utf-8").strip() if (ING / "stalli_nota.txt").exists() else ""
+    if not nota: sys.exit("ingresso/stalli.csv c'è ma manca ingresso/stalli_nota.txt: il sito deve dire su che cosa si basa la stima")
+    sl = pd.read_csv(ING / "stalli.csv", sep=";", encoding="utf-8-sig").set_index("ordine").stalli
+    manca = [o["i"] for o in ST if o["i"] not in sl.index]
+    if manca: sys.exit(f"ingresso/stalli.csv: mancano {len(manca)} stazioni, per esempio {manca[:5]}")
+    for o in ST: o["sl"] = int(sl[o["i"]])
+    for m_, o in MU.items(): o["sl"] = [int(sum(x["sl"] for x in ST if x["m"] == int(m_) and x["f"] <= k)) for k in (1, 2, 3)]
+    CI["sl"] = [int(sum(x["sl"] for x in ST if x["f"] <= k)) for k in (1, 2, 3)]; STALLI = nota
+    print("stalli:", CI["sl"], "|", nota)
+scrivi("rete.json", dict(data=date.today().isoformat(), stalli_nota=STALLI, raggio=int(RAGGIO), raggio_nodo=int(RAGGIO_NODO), raggio_bus=int(RAGGIO_BUS), raggio_via=int(RAGGIO_VIA), bordo=int(BORDO), citta=CI, municipi=MU, stazioni=ST, nodi=NODI))
 scrivi("quartieri.json", QU)
 
 # ---------- confini per la mappa (alleggeriti insieme, così non si aprono buchi)
