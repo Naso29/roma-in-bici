@@ -19,7 +19,7 @@ select,.bot{height:36px;border:1px solid #111;border-radius:0;background:#fff;pa
 
 /* fascia rossa con punta a freccia */
 .banda{background:var(--rosso);color:#fff;padding:10px 34px 10px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}.banda a,.banda b{display:block;color:#fff;font-size:22px;line-height:1.1;font-weight:750;font-stretch:78%;text-decoration:none}.banda small{display:block;font-size:13px;margin-top:2px}
-.insegna{position:absolute;left:14px;top:14px;width:290px;max-height:calc(100% - 28px);overflow:auto;filter:drop-shadow(0 2px 6px #0003)}.insegna .dentro{background:#fff;padding:12px 14px;border:1px solid #111;border-top:0}.insegna .banda{margin-right:-1px}
+.insegna{position:absolute;left:14px;top:14px;width:290px;max-height:calc(100% - 28px);overflow-x:hidden;overflow-y:auto;filter:drop-shadow(0 2px 6px #0003)}.insegna .dentro{background:#fff;padding:12px 14px;border:1px solid #111;border-top:0}
 .pagina.con-scheda .insegna .dentro{display:none}.pagina.con-scheda .insegna{width:auto}.pagina.con-scheda .insegna .banda small{display:none}.pagina.con-scheda .insegna .banda a{font-size:17px}
 .navi{display:grid;gap:6px;margin:8px 0 10px}.navi select,.navi .bot{height:38px;text-align:left;width:100%}.navi .bot:hover{background:#111;color:#fff}
 .classi{display:grid;gap:7px;margin:4px 0 10px}.classi label{display:grid;grid-template-columns:18px 22px 1fr;gap:8px;align-items:center;font-size:14px;line-height:1.25;cursor:pointer}.classi input{width:16px;height:16px;margin:0;accent-color:#111}.classi small{display:block;color:var(--sec);font-size:13px}
