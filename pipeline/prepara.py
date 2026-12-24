@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Dalla rete di stazioni proposta (ingresso/stazioni.csv) ai file che legge il sito (public/dati).
+
+Si rilancia ogni volta che la rete cambia: python pipeline/prepara.py
+- assegna stazioni e residenti ai nuovi quartieri del Comune (geo/quartieri.geojson);
+- divide le stazioni in tre fasi: in ogni fase ogni municipio riceve un terzo delle sue stazioni,
+  scelte una alla volta tra quelle che portano una stazione entro 300 metri a più residenti ancora scoperti;
+  le stazioni a una fermata di metro o treno entrano tutte nella prima fase, in aggiunta;
+- conta i residenti con una stazione entro 300 metri per città, municipio e quartiere (ISTAT 2021, punti a 50 m);
+- cerca metro, treni e linee di bus vicino a ogni stazione;
+- prepara l'indice delle strade per la ricerca."""
+import json, math, re, sys
+from datetime import date
+from pathlib import Path
+import numpy as np, pandas as pd, geopandas as gpd, shapely
+from pyproj import Transformer
+from scipy.spatial import cKDTree
+sys.path.insert(0, str(Path(__file__).parent))
+from quartieri import nome as bel_nome
+
+R = Path(__file__).parent.parent; ING = R / "ingresso"; GEO = R / "geo"; OUT = R / "public" / "dati"; OUT.mkdir(parents=True, exist_ok=True)
+RAGGIO = 300.0        # una stazione "vicina": entro 300 metri in linea d'aria
+RAGGIO_NODO = 200.0   # stazione "alla" fermata di metro o treno
+RAGGIO_BUS = 150.0    # fermate di bus contate attorno a una stazione
+RAGGIO_VIA = 150.0    # stazioni "lungo" una strada
+BORDO = 100.0         # una stazione entro 100 metri dal confine conta anche per il quartiere accanto
+T = Transformer.from_crs(4326, 32633, always_xy=True)
+ROM = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV"]
+def scrivi(nome, obj):
+    s = json.dumps(obj, ensure_ascii=False, separators=(",", ":")); (OUT / nome).write_text(s, encoding="utf-8"); print(f"{nome}: {len(s) / 1024:.0f} KB")
+def tondo(x, a): return int(round(float(x) / a) * a)
+
+# ---------- ingressi
+S = pd.read_csv(ING / "stazioni.csv", sep=";", decimal=",", encoding="utf-8-sig")
+# nomi delle stazioni: accenti scritti con l'apostrofo e abbreviazioni dell'elenco fermate
+def pulisci(t):
+    t = re.sub(r"\bC\.Ne\b", "Circonvallazione", t); t = re.sub(r"\bCiv\. ", "Civico ", t); t = re.sub(r"\bMin\. ", "Ministero ", t)
+    return re.sub(r"(?<![Dd])([aeiou])'(?= |/|$)", lambda m_: "àèìòù"["aeiou".index(m_.group(1))], t)
+S["stazione"] = S.stazione.map(pulisci); S["via"] = S.via.map(pulisci)
+n = len(S); SXY = np.c_[T.transform(S.longitudine.values, S.latitudine.values)]
+z = np.load(GEO / "popolazione.npz"); PXY = np.c_[T.transform(z["lon"].astype(float), z["lat"].astype(float))]; pop = z["pop"].astype(float)
+Q = gpd.read_file(GEO / "quartieri.geojson").to_crs(32633); nq = len(Q)
+qt = shapely.STRtree(Q.geometry.values)
+def quartiere_di(xy):
+    """Indice del quartiere che contiene ogni punto; per i punti sulle strade di confine, il più vicino."""
+    pts = shapely.points(xy); a, b = qt.query(pts, predicate="within"); out = np.full(len(xy), -1); out[a] = b
+    for i in np.where(out < 0)[0]: out[i] = qt.nearest(pts[i])
+    return out
+pq = quartiere_di(PXY); sq = quartiere_di(SXY)
+qmun = Q.mun.values.astype(int); pm = qmun[pq]; smun = qmun[sq]
+
+# ---------- chi abita entro 300 metri da ogni stazione
+tp = cKDTree(PXY); ts = cKDTree(SXY)
+palla = [np.asarray(b, dtype=np.int64) for b in tp.query_ball_point(SXY, RAGGIO)]
+
+# ---------- le tre fasi
+NODI_SUBITO = True    # le stazioni a una fermata di metro o treno entrano tutte in prima fase, in aggiunta alle altre
+def fasi():
+    nm = np.bincount(smun, minlength=16); fase = np.zeros(n, int); cop = np.zeros(len(pop), bool); preso = np.zeros(n, bool)
+    guad = np.array([pop[b].sum() for b in palla])
+    def prendi(i, k):
+        preso[i] = True; fase[i] = k; cop[palla[i]] = True; guad[i] = -1
+        for j in ts.query_ball_point(SXY[i], 2 * RAGGIO):
+            if not preso[j]: guad[j] = pop[palla[j][~cop[palla[j]]]].sum()
+    for k in (1, 2, 3):
+        quota = np.floor(nm * k / 3 + 0.5).astype(int)
+        while True:
+            ok = ~preso & (np.bincount(smun[preso], minlength=16)[smun] < quota[smun])
+            if not ok.any(): break
+            prendi(int(np.argmax(np.where(ok, guad, -1))), k)
+        if k == 1 and NODI_SUBITO:
+            for i in np.where(S.tipo.isin(["metro", "treno"]).values & ~preso)[0]: prendi(i, 1)
+    return fase
+fase = fasi()
+coperto = np.zeros((3, len(pop)), bool)
+for k in (1, 2, 3):
+    for i in np.where(fase <= k)[0]: coperto[k - 1, palla[i]] = True
+def somma(per, k, m): return np.bincount(per, weights=pop * coperto[k], minlength=m)
+
+# ---------- metro, treni, bus
+F = json.loads((ING / "ferro.json").read_text())
+ALIAS = [(r" F\.S\.$", ""), (r"^S\.AGNESE", "SANT'AGNESE"), (r"^S\.M\. ", "SANTA MARIA "), (r"\bS\. ?", "SAN "), (r"^METRONIA$", "PORTA METRONIA"), (r"^COLOSSEO/FORI IMPERIALI$", "COLOSSEO")]
+def nodi(lista, tipo):
+    visti = {}
+    for nome_, lon, lat in lista:
+        u = nome_.upper()
+        for da, a in ALIAS: u = re.sub(da, a, u)
+        nm_ = bel_nome(u.strip())
+        visti.setdefault(nm_, []).append((lon, lat))
+    return [dict(t=tipo, n=k, x=float(np.mean([p[0] for p in v])), y=float(np.mean([p[1] for p in v]))) for k, v in sorted(visti.items())]
+NODI = nodi(F["metro_st"], "M") + nodi(F["treno_st"], "T")
+NXY = np.c_[T.transform([o["x"] for o in NODI], [o["y"] for o in NODI])]
+dn = np.hypot(SXY[:, None, 0] - NXY[None, :, 0], SXY[:, None, 1] - NXY[None, :, 1])   # stazioni x nodi
+for j, o in enumerate(NODI):
+    vic = np.where(dn[:, j] <= RAGGIO_NODO)[0]
+    o["f"] = int(fase[vic].min()) if len(vic) else 0            # fase in cui arriva la prima stazione entro 200 m; 0 = mai
+    o["s"] = int(S.ordine.values[vic[np.argmin(dn[vic, j])]]) if len(vic) else None
+    o["x"], o["y"] = round(o["x"], 5), round(o["y"], 5)
+ferm = json.loads((ING / "bus_fermate.json").read_text()); perc = json.loads((ING / "bus_percorsi.json").read_text())
+fid = list(ferm); FXY = np.c_[T.transform([ferm[i][1] for i in fid], [ferm[i][2] for i in fid])]
+linee_di = {}
+for l, dd in perc.items():
+    for ids in dd.values():
+        for i in ids: linee_di.setdefault(i, set()).add(l)
+tf = cKDTree(FXY)
+def naturale(l): return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", l)]
+bus = [sorted(set().union(*[linee_di.get(fid[j], set()) for j in tf.query_ball_point(SXY[i], RAGGIO_BUS)] or [set()]), key=naturale) for i in range(n)]
+
+# ---------- stazioni
+ll = lambda v: round(float(v), 5)
+ST = []
+for i, r in enumerate(S.itertuples()):
+    vic = [(float(dn[i, j]), NODI[j]) for j in np.where(dn[i] <= RAGGIO)[0]]
+    ST.append(dict(i=int(r.ordine), n=r.stazione, v=r.via, q=int(Q.id.values[sq[i]]), m=int(smun[i]), f=int(fase[i]), t=r.tipo, x=ll(r.longitudine), y=ll(r.latitudine),
+        r=tondo(pop[palla[i]].sum(), 100), c=[int(r.quota_trasporto_pubblico), int(r.quota_residenti), int(r.quota_arrivi_2011), int(r.quota_luoghi)], ce=r.ciclabile_esistente_200m == "sì",
+        nd=[[o["t"], o["n"], tondo(d, 10)] for d, o in sorted(vic, key=lambda a: a[0])], bus=bus[i]))
+
+# ---------- quartieri
+USI = {"Agricoltura": "campagna", "Area verde": "parco", "Aree semi-naturali": "area naturale", "Cimitero": "cimitero", "Comprensorio Militare": "area militare", "Impianti": "zona industriale",
+       "Istituto penitenziario": "carcere", "Luoghi di interesse": "luogo di cultura", "Servizi di pubblica": "servizi pubblici", "Trasporti": "trasporti e logistica", "Turismo": "sport e tempo libero"}
+resq = np.bincount(pq, weights=pop, minlength=nq); copq = [somma(pq, k, nq) for k in range(3)]
+spt = shapely.points(SXY); QU = []
+cq = Q.geometry.representative_point().to_crs(4326); bq = Q.to_crs(4326).bounds.round(5).values
+for j, r in enumerate(Q.itertuples()):
+    d = shapely.distance(r.geometry, spt); dentro = np.where(d <= BORDO)[0]; dentro = dentro[np.lexsort((S.stazione.values[dentro], fase[dentro]))]
+    o = dict(id=int(r.id), n=r.nome, t=r.tipo, m=int(r.mun), res=tondo(resq[j], 100), cop=[tondo(copq[k][j], 100) for k in range(3)], st=[int(S.ordine.values[i]) for i in dentro], c=[ll(cq.iloc[j].x), ll(cq.iloc[j].y)], b=[float(v) for v in bq[j]])
+    if isinstance(r.uso, str): o["uso"] = next((v for k, v in USI.items() if r.uso.startswith(k)), "zona non residenziale")
+    if not len(dentro): k = int(np.argmin(d)); o["vic"] = [int(S.ordine.values[k]), tondo(d[k], 100)]
+    QU.append(o)
+
+# ---------- municipi e città
+resm = np.bincount(pm, weights=pop, minlength=16); copm = [somma(pm, k, 16) for k in range(3)]
+MU = {m: dict(res=tondo(resm[m], 1000), cop=[tondo(copm[k][m], 1000) for k in range(3)], st=[int(((fase <= k) & (smun == m)).sum()) for k in (1, 2, 3)],
+              quartieri=int(sum(1 for o in QU if o["m"] == m and o["t"] != "z")), serviti=[int(sum(1 for o in QU if o["m"] == m and o["t"] != "z" and any(fase[S.ordine.values == s][0] <= k for s in o["st"]))) for k in (1, 2, 3)]) for m in range(1, 16)}
+CI = dict(res=tondo(pop.sum(), 1000), cop=[tondo((pop * coperto[k]).sum(), 1000) for k in range(3)], st=[int((fase <= k).sum()) for k in (1, 2, 3)],
+          metro=[int(sum(1 for o in NODI if o["t"] == "M" and 0 < o["f"] <= k)) for k in (1, 2, 3)], metro_tot=sum(o["t"] == "M" for o in NODI),
+          treno=[int(sum(1 for o in NODI if o["t"] == "T" and 0 < o["f"] <= k)) for k in (1, 2, 3)], treno_tot=sum(o["t"] == "T" for o in NODI),
+          con_bus=int(sum(1 for b in bus if b)), linee_bus=len(set().union(*map(set, bus))), linee_tot=len(perc))
+scrivi("rete.json", dict(data=date.today().isoformat(), raggio=int(RAGGIO), raggio_nodo=int(RAGGIO_NODO), raggio_bus=int(RAGGIO_BUS), raggio_via=int(RAGGIO_VIA), bordo=int(BORDO), citta=CI, municipi=MU, stazioni=ST, nodi=NODI))
+scrivi("quartieri.json", QU)
+
+# ---------- confini per la mappa (alleggeriti insieme, così non si aprono buchi)
+gq = Q.copy(); gq["geometry"] = shapely.coverage_simplify(shapely.make_valid(gq.geometry.values), 14); gq = gq.to_crs(4326)
+scrivi("quartieri.geojson", {"type": "FeatureCollection", "features": [{"type": "Feature", "id": int(r.id), "properties": {"id": int(r.id), "n": r.nome, "t": r.tipo, "m": int(r.mun)}, "geometry": json.loads(shapely.to_geojson(shapely.set_precision(r.geometry, 1e-5)))} for r in gq.itertuples() if not r.geometry.is_empty]})
+gm = gq.dissolve("mun").reset_index()
+scrivi("municipi.geojson", {"type": "FeatureCollection", "features": [{"type": "Feature", "id": int(r.mun), "properties": {"id": int(r.mun), "n": "Municipio " + ROM[int(r.mun)]}, "geometry": json.loads(shapely.to_geojson(shapely.set_precision(r.geometry, 1e-5)))} for r in gm.itertuples()]})
+C = json.loads((ING / "ciclabili.json").read_text())
+scrivi("sfondo.json", dict(ciclabili=C["esistente"], metro=[dict(l=m_["l"][2:-1], c=m_["c"]) for m_ in F["metro"] if m_["l"].endswith("A")]))
+
+# ---------- strade: per ogni nome, le stazioni lungo la strada o la più vicina
+# Overture ha anche sentieri, piste da mountain bike e nomi in inglese: restano solo i nomi che cominciano come una strada
+TIPI = "via|viale|vialetto|vicolo|vicoletto|piazza|piazzale|piazzetta|largo|lungotevere|lungomare|lungolago|corso|circonvallazione|salita|borgo|borghetto|ponte|galleria|rampa|passeggiata|traversa|strada|stradone|clivo|scalinata|scalea|viadotto|cavalcavia|tangenziale|arco|rotonda|foro|porta|belvedere|passetto|campo|riva|ripa|scalo|traforo|corsia|lungotevere"
+V = pd.read_parquet(GEO / "strade.parquet"); V = V[V.nome.str.match(rf"^({TIPI}) \S", case=False) & ~V.nome.str.contains("VARIANTE|pathway")].copy()
+V["nome"] = V.nome.str[0].str.upper() + V.nome.str[1:]; V["lung"] = shapely.length(shapely.from_wkb(V.wkb.values))
+V = V[~V.nome.str.isupper()].sort_values("lung", ascending=False).drop_duplicates("nome"); geom = shapely.from_wkb(V.wkb.values); righe = []
+medio = shapely.line_interpolate_point(np.array([g if g.geom_type == "LineString" else max(g.geoms, key=lambda a: a.length) for g in geom]), 0.5, normalized=True)
+mq = quartiere_di(shapely.get_coordinates(medio)); inv = Transformer.from_crs(32633, 4326, always_xy=True)
+stt = shapely.STRtree(spt)
+for j, g in enumerate(geom):
+    vic = stt.query(g, predicate="dwithin", distance=RAGGIO_VIA)
+    if len(vic): vic = vic[np.lexsort((S.stazione.values[vic], fase[vic]))]; rif = [int(S.ordine.values[i]) for i in vic]
+    else: k = int(stt.nearest(g)); rif = -int(S.ordine.values[k])                      # nessuna lungo la strada: la più vicina, con il segno meno
+    b = shapely.bounds(g); x0, y0 = inv.transform(b[0], b[1]); x1, y1 = inv.transform(b[2], b[3])
+    # nome, quartiere del punto di mezzo, stazioni, distanza della più vicina, riquadro
+    righe.append([V.nome.values[j], int(Q.id.values[mq[j]]), rif, tondo(shapely.distance(g, spt[stt.nearest(g)]), 50) if not len(vic) else 0, round(x0, 4), round(y0, 4), round(x1, 4), round(y1, 4)])
+righe.sort(key=lambda r: r[0].lower())
+scrivi("strade.json", righe)
+
+# ---------- riepilogo a schermo
+print("fasi:", np.bincount(fase)[1:], "| residenti entro 300 m:", CI["cop"], "su", CI["res"], "|", [round(100 * c / CI["res"]) for c in CI["cop"]], "%")
+print("metro", CI["metro"], "su", CI["metro_tot"], "| treni", CI["treno"], "su", CI["treno_tot"], "| stazioni con bus", CI["con_bus"], "linee", CI["linee_bus"], "su", CI["linee_tot"])
+print(pd.DataFrame([dict(mun=ROM[m], res=o["res"], st=o["st"], cop=o["cop"], pct=[round(100 * c / o["res"]) for c in o["cop"]], q=o["quartieri"], serviti=o["serviti"]) for m, o in MU.items()]).to_string(index=False))
+print("quartieri e rioni senza stazioni:", sum(1 for o in QU if o["t"] != "z" and not o["st"]), "su", sum(1 for o in QU if o["t"] != "z"), "| strade:", len(righe), "di cui con stazioni", sum(isinstance(r[2], list) for r in righe))

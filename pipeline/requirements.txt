@@ -1,0 +1,7 @@
+numpy
+pandas
+pyarrow
+scipy
+shapely>=2.0
+geopandas
+pyproj

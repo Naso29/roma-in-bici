@@ -1,0 +1,29 @@
+name: Pubblica il sito
+# Il sito va su GitHub Pages solo quando nelle impostazioni del repository la variabile PUBBLICA vale "si".
+# Finché non c'è, il lavoro costruisce la pagina e si ferma lì: niente diventa pubblico.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [web/**, public/**]
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: sito, cancel-in-progress: false }
+jobs:
+  sito:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd web && npm ci && node build.mjs ../dist pages
+      - if: vars.PUBBLICA == 'si'
+        uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+  pagine:
+    needs: sito
+    if: vars.PUBBLICA == 'si'
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.pub.outputs.page_url }}" }
+    steps:
+      - id: pub
+        uses: actions/deploy-pages@v4

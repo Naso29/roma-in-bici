@@ -1,0 +1,1204 @@
+﻿ordine;fase;stazione;via;zona;municipio;livello;progetto_2014;tipo;latitudine;longitudine;stalli_indicativi;fuori_dal_gra;ciclabile_esistente_200m;ciclabile_in_arrivo_200m;bicipolitana_300m;quota_trasporto_pubblico;quota_residenti;quota_arrivi_2011;quota_luoghi
+1;1;Termini;Via Giovanni Giolitti;Esquilino;I;1;sì;metro;41,900418;12,500705;40;no;no;no;sì;66;2;17;16
+2;1;Metro Ottaviano;Via Barletta;Prati;I;1;no;metro;41,909437;12,458096;40;no;sì;no;sì;41;9;11;38
+3;1;Repubblica;Via Nazionale;Esquilino;I;1;sì;metro;41,902398;12,49534;40;no;no;no;sì;53;2;24;22
+4;1;Appio;Piazzale Appio;Appio;VII;1;sì;metro;41,885247;12,509414;38;no;sì;no;sì;64;9;8;18
+5;1;Metro Piramide;Piazzale Ostiense;Aventino;I;1;no;metro;41,875682;12,482072;38;no;sì;sì;sì;79;4;12;5
+6;1;Metro Lepanto;Via Lepanto;Prati;I;1;no;metro;41,911402;12,466144;36;no;sì;no;no;62;5;15;18
+7;1;Indipendenza;Piazza dell'Indipendenza;XX Settembre;I;2;sì;strada;41,904401;12,502187;34;no;no;no;no;39;5;26;31
+8;1;San Silvestro;Via di Sant'Andrea delle Fratte;Centro Storico;I;1;sì;strada;41,902535;12,481194;34;no;no;no;no;35;3;27;35
+9;1;Cavour;Largo Visconti Venosta;Esquilino;I;1;sì;strada;41,894888;12,493519;32;no;no;no;no;33;7;29;30
+10;1;San Pietro in Vincoli;Via Eudossiana;Esquilino;I;2;sì;strada;41,893247;12,492766;32;no;no;no;sì;33;7;29;30
+11;1;Metro Cipro;Via Cipro;Eroi;I;1;no;metro;41,907527;12,447375;36;no;sì;sì;sì;50;18;7;25
+12;1;Metro Numidio Quadrato;Via Tuscolana;Appio-Claudio;VII;1;no;metro;41,862047;12,552635;36;no;sì;no;sì;51;24;10;15
+13;1;Metro Furio Camillo;Via Appia Nuova;Latino;VII;1;no;metro;41,874697;12,522963;36;no;sì;no;no;48;24;7;21
+14;1;Metro Re di Roma;Piazza dei Re di Roma;Appio;VII;1;no;metro;41,881795;12,514111;36;no;no;no;no;46;15;14;25
+15;1;Barberini;Piazza Barberini;XX Settembre;I;1;sì;strada;41,903966;12,488951;34;no;no;no;sì;44;3;28;26
+16;1;Bologna;Piazza Bologna;Nomentano;II;1;sì;metro;41,913686;12,520562;34;no;no;sì;sì;52;16;13;19
+17;1;Metro Giulio Agricola;Via Tuscolana;Don Bosco;VII;1;no;metro;41,856626;12,562672;34;no;sì;no;sì;48;28;7;17
+18;1;Cicerone / Plinio;Via Cicerone;Prati;I;1;no;fermata;41,90804;12,468203;32;no;sì;no;sì;21;9;30;41
+19;1;Corso Vittorio Emanuele / Argentina;Largo di Torre Argentina;Centro Storico;I;1;no;fermata;41,896182;12,476007;30;no;no;no;no;30;8;19;43
+20;1;Vittorio Emanuele II;Via Napoleone Terzo;Esquilino;I;1;sì;strada;41,895685;12,503447;32;no;no;no;sì;29;16;10;45
+21;1;Colli Albani;Largo dei Colli Albani;Tuscolano Sud;VII;1;no;fermata;41,869831;12,529521;32;no;no;no;no;39;33;9;20
+22;1;Metro Subaugusta;Piazza di Cinecittà;Don Bosco;VII;1;no;metro;41,853644;12,568059;34;no;sì;no;sì;64;17;6;13
+23;1;Europa / Beethoven;Viale Europa;Eur;IX;1;no;fermata;41,831492;12,466682;30;no;no;no;sì;67;1;28;4
+24;1;Metro Basilica San Paolo;Via Gaspare Gozzi;Garbatella;VIII;1;no;metro;41,85598;12,478334;34;no;sì;sì;sì;62;16;6;15
+25;1;Metro Cornelia;Circonvallazione Cornelia;Aurelio Nord;XIII;1;no;metro;41,900631;12,426371;32;no;no;no;sì;70;10;6;13
+26;1;Metro Ponte Lungo;Piazza di Ponte Lungo;Appio;VII;1;no;metro;41,877746;12,519004;32;no;no;no;no;52;18;12;18
+27;1;Flaminio;Viale del Muro Torto;Flaminio;II;1;sì;strada;41,911814;12,475491;30;no;no;no;sì;44;5;27;24
+28;1;Venezia;Via di San Marco;Centro Storico;I;1;sì;strada;41,89538;12,481678;30;no;no;no;sì;63;4;17;16
+29;1;Corso Vittorio Emanuele / Navona;Corso Vittorio Emanuele Secondo;Centro Storico;I;1;no;fermata;41,897195;12,471447;30;no;no;no;sì;22;11;16;51
+30;1;Fiume;Piazza Fiume;XX Settembre;I;1;sì;strada;41,910411;12,498107;30;no;no;no;sì;28;9;33;30
+31;1;Metro Lucio Sestio;Via Tuscolana;Appio-Claudio;VII;1;no;metro;41,859717;12,557153;32;no;sì;no;sì;58;25;4;13
+32;1;Università;Viale dell'Università;Università;II;2;sì;strada;41,905476;12,515621;28;no;no;no;no;19;2;76;3
+33;1;Trastevere / Mastai;Viale di Trastevere;Trastevere;I;2;no;fermata;41,887595;12,472995;28;no;no;no;no;39;11;16;35
+34;1;Manzoni;Via San Quintino;Esquilino;I;2;sì;metro;41,89028;12,507009;28;no;no;no;sì;47;12;18;23
+35;1;Petroselli;Via Luigi Petroselli;Centro Storico;I;1;no;fermata;41,890152;12,480963;30;no;sì;no;sì;39;3;48;10
+36;1;Metro Baldo degli Ubaldi;Via Baldo degli Ubaldi;Aurelio Nord;XIII;1;no;metro;41,899187;12,434487;30;no;no;no;no;61;18;6;15
+37;1;Metro Battistini;Via Ennio Bonifazi;Val Cannuta;XIII;1;no;metro;41,906263;12,414902;30;no;sì;no;no;77;14;4;5
+38;1;Via dei Gracchi;Via dei Gracchi;Prati;I;1;no;strada;41,907845;12,461853;30;no;no;no;sì;11;12;21;55
+39;1;Metro Arco di Travertino;Via dell'Arco di Travertino;Tuscolano Sud;VII;1;no;metro;41,866013;12,535964;30;no;no;sì;no;82;8;5;5
+40;1;Via Metastasio;Via Metastasio;Centro Storico;I;2;no;strada;41,901873;12,47605;26;no;no;no;sì;16;8;25;51
+41;1;Libia;Viale Libia;Trieste;II;1;sì;metro;41,931863;12,519066;28;no;no;no;no;42;22;15;21
+42;1;Nomentana;Via Nomentana;Salario;II;1;sì;strada;41,912938;12,506385;26;no;sì;no;sì;33;14;28;24
+43;1;Marconi / Meucci;Viale Guglielmo Marconi;Marconi;XI;2;no;fermata;41,86608;12,468577;26;no;sì;no;sì;16;48;10;26
+44;1;Policlinico;Viale Regina Elena;Università;II;1;sì;metro;41,908551;12,51181;28;no;no;no;no;68;4;17;11
+45;1;Spagna;Piazza di Spagna;Centro Storico;I;1;sì;strada;41,906406;12,481634;28;no;no;no;no;20;5;22;52
+46;1;Trinità dei Monti;Viale della Trinità dei Monti;Centro Storico;I;2;sì;strada;41,906169;12,483304;28;no;no;no;no;20;5;22;52
+47;1;Metro Laurentina;Via di Vigna Murata;Villaggio Giuliano;IX;1;no;metro;41,827195;12,480635;30;no;no;sì;sì;83;6;4;7
+48;1;Prenestina / Tor de' Schiavi;Via Prenestina;Centocelle;V;2;no;fermata;41,894707;12,559918;26;no;sì;no;sì;35;37;9;19
+49;1;Metro Porta Furba - Quadraro;Via Tuscolana;Appio-Claudio;VII;1;no;metro;41,863832;12,548146;30;no;sì;sì;sì;59;20;9;13
+50;1;Stazione Trastevere;Via degli Orti di Cesare;Gianicolense;XII;2;no;fermata;41,873453;12,465755;26;no;no;no;sì;67;14;6;13
+51;1;Metro Garbatella;Ponte Settimia Spizzichino;Garbatella;VIII;1;no;metro;41,866492;12,48315;28;no;sì;sì;sì;57;18;12;13
+52;1;Metro Valle Aurelia;Via Angelo Emo;Aurelio Nord;XIII;1;no;metro;41,902771;12,441255;28;no;sì;sì;sì;79;10;4;7
+53;1;Giuliana / Pretura;Via della Giuliana;Della Vittoria;I;2;no;fermata;41,915208;12,453833;26;no;no;no;no;20;21;21;39
+54;1;Tor de' Schiavi / Robinie;Via Tor de' Schiavi;Centocelle;V;2;no;fermata;41,88353;12,5632;24;no;no;no;no;43;31;9;17
+55;1;Di Lauria;Via Ruggero di Lauria;Eroi;I;2;no;fermata;41,908625;12,450243;28;no;sì;sì;sì;28;19;13;40
+56;1;XX Settembre;Via Venti Settembre;XX Settembre;I;1;sì;strada;41,906379;12,497324;28;no;no;no;sì;25;6;36;32
+57;1;Dante;Piazza Dante;Esquilino;I;2;sì;strada;41,891677;12,503586;28;no;no;no;sì;39;16;15;30
+58;1;Ponte Vittorio Emanuele;Corso Vittorio Emanuele Secondo;Centro Storico;I;2;no;fermata;41,90046;12,465345;28;no;sì;sì;sì;47;7;14;32
+59;1;Conca d'Oro;Piazza Conca d'Oro;Conca d'Oro;III;1;sì;metro;41,938962;12,527482;28;no;sì;sì;sì;65;18;5;11
+60;1;Metro Malatesta;Piazza Roberto Malatesta;Torpignattara;V;1;no;metro;41,887275;12,540207;24;no;no;no;no;42;32;8;18
+61;1;Panisperna;Via Panisperna;Esquilino;I;2;sì;metro;41,896908;12,493056;32;no;no;no;no;31;9;25;35
+62;1;Annibaliano;Piazza Annibaliano;Trieste;II;1;sì;metro;41,924222;12,515959;24;no;no;no;no;58;16;12;14
+63;1;Metro Eur Magliana;Piazzale di Val Fiorita;Eur;IX;1;no;metro;41,839557;12,463531;28;no;no;sì;sì;92;1;4;3
+64;1;De Lollis / Irpini;Via Cesare De Lollis;Università;II;2;no;fermata;41,900987;12,515715;24;no;no;sì;sì;12;7;67;13
+65;1;Via Nicolò Terzo;Via Nicolò Terzo;Aurelio Sud;XIII;2;no;strada;41,897617;12,454316;22;no;no;no;sì;33;18;11;38
+66;1;Metro Circo Massimo;Viale Aventino;Aventino;I;1;no;metro;41,883405;12,48785;28;no;sì;no;sì;87;2;5;6
+67;1;Branca;Piazza di Santa Maria Liberatrice;Testaccio;I;2;no;fermata;41,880233;12,474633;22;no;sì;no;sì;32;25;14;29
+68;1;Oslavia / Mazzini;Via Oslavia;Della Vittoria;I;2;no;fermata;41,916602;12,462932;24;no;no;no;no;20;16;35;29
+69;1;Boncompagni / Abruzzi;Via Boncompagni;XX Settembre;I;2;no;fermata;41,908003;12,492587;26;no;no;no;sì;23;5;41;32
+70;1;Buenos Aires;Piazza Buenos Aires;Salario;II;1;sì;strada;41,917876;12,500109;24;no;no;no;sì;23;18;28;31
+71;1;Metro Pigneto;Via del Pigneto;Torpignattara;V;1;no;metro;41,888297;12,528641;24;no;no;no;sì;43;26;11;20
+72;1;Metro Lodi;Via La Spezia;Tuscolano Nord;VII;1;no;metro;41,886995;12,518803;26;no;no;sì;sì;45;21;15;20
+73;1;Porta Pia;Viale del Policlinico;Nomentano;II;1;sì;strada;41,909318;12,501968;28;no;sì;no;sì;41;6;35;18
+74;1;Gianicolense / San Camillo;Circonvallazione Gianicolense;Colli Portuensi;XII;2;no;fermata;41,87046;12,455352;24;no;no;no;sì;51;24;6;18
+75;1;Aeronautica;Viale Pretoriano;Università;II;2;sì;strada;41,90211;12,507973;26;no;sì;no;sì;11;7;53;29
+76;1;Marranella;Via di Acqua Bullicante;Casilino;V;2;no;fermata;41,880533;12,5427;22;no;no;no;sì;19;48;11;22
+77;1;Trastevere / Bernard. da Feltre;Viale di Trastevere;Gianicolense;XII;2;no;fermata;41,883132;12,469195;26;no;no;no;sì;62;9;12;16
+78;1;Ara Pacis;Lungotevere In Augusta;Centro Storico;I;1;sì;strada;41,906478;12,475289;24;no;sì;no;sì;18;7;24;51
+79;1;Stazione Tuscolana;Via Tuscolana;Tuscolano Sud;VII;1;no;treno;41,879388;12,523449;26;no;sì;no;sì;40;26;14;20
+80;1;Piazzale Jonio;Piazzale Jonio;Conca d'Oro;III;1;sì;strada;41,94579;12,525624;22;no;sì;sì;sì;45;31;10;15
+81;1;Prenestina / Irpinia;Via Prenestina;Gordiani;V;2;no;fermata;41,893828;12,55018;22;no;sì;no;sì;38;35;10;16
+82;1;Metro Marconi;Viale Guglielmo Marconi;Garbatella;VIII;1;no;metro;41,84882;12,475541;24;no;no;no;sì;72;9;16;4
+83;1;Conca d'Oro / Pelagosa;Via Conca d'Oro;Conca d'Oro;III;2;no;fermata;41,93678;12,531278;22;no;sì;sì;sì;40;32;7;21
+84;1;Metro Metronia;Via Farsalo;Appio;VII;1;no;metro;41,882649;12,503474;22;no;no;no;sì;44;21;16;19
+85;1;Mancini;Piazza Antonio Mancini;Flaminio;II;1;sì;strada;41,930739;12,464691;24;no;sì;no;no;49;16;15;20
+86;1;Nazionale;Traforo Umberto Primo;Esquilino;I;2;sì;strada;41,899011;12,490283;26;no;sì;no;sì;20;4;49;27
+87;1;Traspontina;Via della Traspontina;Prati;I;2;no;fermata;41,902892;12,462982;26;no;sì;no;sì;25;10;25;40
+88;1;Colosseo M;Via del Colosseo;Esquilino;I;1;sì;metro;41,891397;12,490904;34;no;no;sì;sì;61;3;21;14
+89;1;Province;Piazzale delle Provincie;Nomentano;II;2;sì;strada;41,909421;12,521086;24;no;no;sì;sì;31;26;16;27
+90;1;Immacolata;Piazza dell'Immacolata;San Lorenzo;II;2;sì;strada;41,896775;12,515088;22;no;no;sì;sì;16;22;29;33
+91;1;Renzo da Ceri / Sanseverino;Via Renzo da Ceri;Torpignattara;V;2;no;fermata;41,891418;12,538387;22;no;sì;no;sì;38;36;7;18
+92;1;Gregorio VII / Satolli;Via Gregorio Settimo;Aurelio Sud;XIII;2;no;fermata;41,895128;12,438998;22;no;sì;no;sì;27;26;13;35
+93;1;San Giovanni di Dio;Piazza San Giovanni di Dio;Colli Portuensi;XII;2;no;fermata;41,8745;12,446722;22;no;no;no;sì;45;29;8;18
+94;1;Trionfale / Santa Maria della Pieta';Via Trionfale;Santa Maria della Pietà;XIV;2;no;fermata;41,941027;12,421965;22;no;sì;no;sì;65;14;12;8
+95;1;Liegi / Bellini;Viale Liegi;Salario;II;2;no;fermata;41,920565;12,497023;22;no;no;no;sì;33;16;25;25
+96;1;Tor de' Schiavi / Rose;Via Tor de' Schiavi;Centocelle;V;2;no;fermata;41,888908;12,56141;22;no;no;no;no;31;37;10;21
+97;1;Piazza Armenia;Piazza Armenia;Appio;VII;2;no;strada;41,878325;12,508551;20;no;no;no;no;18;43;10;29
+98;1;Pascarella;Via Cesare Pascarella;Gianicolense;XII;2;no;fermata;41,876768;12,466582;22;no;sì;no;sì;31;20;17;31
+99;1;Matteucci / Bove;Via Pellegrino Matteucci;Ostiense;VIII;2;no;fermata;41,87193;12,482878;22;no;no;no;sì;41;25;10;24
+100;1;Beethoven / Civilta' del Lavoro;Viale Beethoven;Eur;IX;2;no;fermata;41,835277;12,468065;24;no;no;no;sì;42;2;46;11
+101;1;Metro Parco di Centocelle;Via Casilina;Centocelle;V;1;no;metro;41,874459;12,568415;22;no;sì;no;sì;68;22;3;7
+102;1;America;Viale America;Eur;IX;2;no;fermata;41,828558;12,471872;24;no;no;sì;sì;70;2;16;12
+103;1;Arenula / Min. G. Giustizia;Via Arenula;Centro Storico;I;2;no;fermata;41,892515;12,47487;24;no;no;no;sì;39;7;22;32
+104;1;Colombo / Bavastro;Via Cristoforo Colombo;Garbatella;VIII;2;no;fermata;41,868628;12,49593;22;no;sì;sì;sì;20;20;41;19
+105;1;Principe Umberto;Via Principe Umberto;Esquilino;I;2;no;fermata;41,894518;12,508942;28;no;sì;no;sì;33;18;13;36
+106;1;Via Gioacchino Gesmundo;Via Gioacchino Gesmundo;Della Vittoria;I;2;no;strada;41,913403;12,46009;26;no;sì;no;sì;18;16;34;32
+107;1;Magliana / Impruneta;Via della Magliana;Pian Due Torri;XI;2;no;fermata;41,846718;12,457093;22;no;no;sì;sì;25;56;7;12
+108;1;Euclide;Piazza Euclide;Parioli;II;1;sì;treno;41,926868;12,481139;22;no;sì;sì;sì;40;18;17;25
+109;1;Robinie / Azalee;Via delle Robinie;Centocelle;V;2;no;fermata;41,882428;12,569698;22;no;no;no;no;42;34;7;17
+110;1;Gianicolense / Colli Portuensi;Circonvallazione Gianicolense;Colli Portuensi;XII;2;no;fermata;41,87711;12,442223;22;no;no;no;sì;66;18;8;9
+111;1;Boccea / Urbano II;Via di Boccea;Val Cannuta;XIII;2;no;fermata;41,903273;12,421537;22;no;no;no;no;53;24;8;15
+112;1;Tritone;Via del Traforo;XX Settembre;I;2;sì;strada;41,902755;12,485591;34;no;sì;no;no;37;4;20;40
+113;1;Via Val d'Aosta;Via Val d'Aosta;Sacco Pastore;II;2;no;strada;41,93169;12,52571;20;no;sì;no;sì;27;44;9;20
+114;1;IV Novembre;Largo Magnanapoli;Esquilino;I;2;sì;strada;41,896488;12,486885;24;no;no;no;sì;40;7;25;28
+115;1;Piazza della Radio;Piazza della Radio;Marconi;XI;2;no;fermata;41,870137;12,467797;24;no;no;no;sì;32;31;14;22
+116;1;Porta Maggiore;Piazza di Porta Maggiore;Esquilino;I;1;sì;strada;41,891347;12,514567;20;no;sì;no;sì;44;17;18;21
+117;1;Somalia;Largo Somalia;Trieste;II;2;sì;strada;41,935983;12,515597;20;no;no;no;no;26;37;14;23
+118;1;Ambrosini / Leonori;Via Attilio Ambrosini;Tormarancia;VIII;2;no;fermata;41,847703;12,48845;20;no;no;no;sì;38;29;15;17
+119;1;Metro Cinecitta';Via Tuscolana;Appio-Claudio;VII;1;no;metro;41,849555;12,57399;22;no;no;no;sì;92;1;5;2
+120;1;Tupini / Europa;Viale Umberto Tupini;Eur;IX;2;no;fermata;41,833288;12,462122;24;no;no;no;sì;48;7;27;18
+121;1;Tiburtina / Bargellini;Via Tiburtina;Pietralata;IV;2;no;fermata;41,909628;12,54693;20;no;no;no;sì;26;35;20;19
+122;1;Duca di Genova / Mercato;Corso Duca di Genova;Ostia Nord;X;2;no;fermata;41,73257;12,275763;20;sì;no;no;sì;19;35;15;31
+123;1;Prenestina / Valente;Via Prenestina;Gordiani;V;2;no;fermata;41,895192;12,565247;22;no;sì;no;sì;25;41;15;19
+124;1;Via Pio Molajoni;Via Pio Molajoni;Casal Bertone;IV;2;no;strada;41,907222;12,538648;18;no;no;no;sì;21;40;10;29
+125;1;Togliatti / Molfetta;Viale Palmiro Togliatti;Alessandrina;V;2;no;fermata;41,89114;12,574607;20;no;sì;no;sì;61;26;5;7
+126;1;Via Giovanni De Calvi;Via Giovanni De Calvi;Colli Portuensi;XII;2;no;strada;41,868837;12,446034;20;no;no;no;sì;16;42;14;29
+127;1;Piazza Cavour;Piazza Cavour;Prati;I;1;no;fermata;41,905953;12,47005;30;no;sì;sì;sì;29;7;29;34
+128;1;Viale Angelico / Durazzo;Viale Angelico;Della Vittoria;I;2;no;fermata;41,920297;12,458543;22;no;sì;no;sì;20;24;23;32
+129;1;Piazza Giovenale;Piazza Giovenale;Medaglie d' Oro;XIV;2;no;strada;41,913259;12,441397;20;no;sì;no;sì;22;36;17;25
+130;1;Togliatti / D'Onofrio;Viale Palmiro Togliatti;Tiburtino Sud;IV;2;no;fermata;41,911533;12,571822;20;no;sì;no;sì;43;22;17;19
+131;1;Stazione Tiburtina;Circonvallazione Nomentana;Nomentano;II;1;sì;strada;41,910621;12,529482;18;no;sì;no;sì;65;14;6;15
+132;1;Salaria / Adda;Via Salaria;Salario;II;2;no;fermata;41,91452;12,497242;20;no;no;no;no;23;13;35;29
+133;1;Via Calpurnio Fiamma;Via Calpurnio Fiamma;Don Bosco;VII;2;no;strada;41,861104;12,56104;20;no;no;no;no;8;59;11;22
+134;1;Viale dei Quattro Venti;Viale dei Quattro Venti;Gianicolense;XII;2;no;strada;41,881247;12,458621;18;no;no;no;no;20;40;15;24
+135;1;Parioli / Oxilia;Viale Parioli;Parioli;II;2;no;fermata;41,925118;12,489598;18;no;no;no;sì;19;21;25;35
+136;1;Stazione Lido Nord;Via Ostiense;Ostia Sud;X;1;no;treno;41,740244;12,284411;20;sì;sì;no;no;38;31;23;8
+137;1;Verbano;Piazza Verbano;Trieste;II;2;sì;strada;41,923327;12,507114;18;no;no;no;no;24;33;18;26
+138;1;Via Latina;Via Latina;Latino;VII;2;no;strada;41,872376;12,516507;18;no;no;no;no;11;48;12;28
+139;1;Verano;Piazzale del Verano;San Lorenzo;II;1;sì;strada;41,902193;12,519131;22;no;sì;sì;sì;50;1;46;3
+140;1;Lanciani;Largo Rodolfo Lanciani;Nomentano;II;2;sì;strada;41,921276;12,525427;20;no;no;no;no;25;31;22;21
+141;1;Popolo;Via del Corso;Centro Storico;I;1;sì;strada;41,910013;12,476609;28;no;no;no;sì;33;5;26;36
+142;1;Esquilino;Piazza dell'Esquilino;Esquilino;I;2;sì;strada;41,898245;12,496872;36;no;no;no;sì;41;5;22;31
+143;1;Stazione Lido Centro;Via Alessandro Bertolini;Ostia Sud;X;1;no;treno;41,73308;12,284149;20;sì;no;no;no;54;28;6;13
+144;1;Val Padana;Viale Val Padana;Conca d'Oro;III;2;sì;strada;41,942954;12,523135;20;no;no;no;no;24;41;12;23
+145;1;Serenissima / Pisino;Viale della Serenissima;Gordiani;V;2;no;fermata;41,897477;12,558375;20;no;no;no;no;30;49;5;17
+146;1;Piazzale Enrico Dunant;Piazzale Enrico Dunant;Gianicolense;XII;2;no;strada;41,873033;12,458366;20;no;sì;no;sì;39;33;7;20
+147;1;Viale Pico della Mirandola;Viale Pico della Mirandola;Tormarancia;VIII;2;no;strada;41,845369;12,484729;20;no;sì;no;no;31;38;14;17
+148;1;Sirtori / Forte Portuense;Viale Giuseppe Sirtori;Portuense;XI;2;no;fermata;41,855467;12,447113;18;no;sì;no;sì;44;31;10;15
+149;1;Togliatti / Salvioli;Viale Palmiro Togliatti;Don Bosco;VII;2;no;fermata;41,859893;12,569908;18;no;no;no;no;27;38;24;12
+150;1;Merulana;Via Merulana;Celio;I;2;sì;strada;41,889182;12,503335;22;no;no;no;sì;46;13;17;25
+151;1;Monti Tiburtini;Via dei Monti Tiburtini;Tiburtino Nord;IV;1;sì;metro;41,915894;12,546597;20;no;no;no;no;57;23;9;11
+152;1;Gerani;Piazza dei Gerani;Centocelle;V;2;no;fermata;41,885927;12,566678;24;no;no;no;no;45;30;7;18
+153;1;Porta Pinciana;Via di Porta Pinciana;Centro Storico;I;2;no;fermata;41,908965;12,487718;22;no;no;no;sì;37;4;28;32
+154;1;Marconi / Gherardi;Viale Guglielmo Marconi;Marconi;XI;2;no;fermata;41,862712;12,470043;26;no;sì;no;sì;16;46;10;27
+155;1;Acquedotto del Peschiera;Via dell'Acquedotto del Peschiera;Primavalle;XIV;2;no;fermata;41,93647;12,425345;18;no;sì;no;sì;47;23;15;15
+156;1;C.Ne Aurelia / Madonna del Riposo;Circonvallazione Aurelia;Aurelio Sud;XIII;2;no;fermata;41,896407;12,428967;20;no;sì;no;sì;37;25;15;23
+157;1;Torrevecchia / Val Favara;Via di Torrevecchia;Primavalle;XIV;2;no;fermata;41,925308;12,414335;18;no;no;no;no;22;43;22;13
+158;1;Senato;Piazza delle Cinque Lune;Centro Storico;I;2;no;fermata;41,900265;12,473913;26;no;no;no;sì;16;9;22;53
+159;1;Colosseo;Via di San Giovanni In Laterano;Celio;I;1;sì;strada;41,890114;12,494246;18;no;no;sì;sì;31;10;20;40
+160;1;Labicana;Via dei Normanni;Celio;I;2;sì;strada;41,889912;12,496903;18;no;no;no;sì;31;10;20;40
+161;1;Giuliana / Grazioli Lante;Via della Giuliana;Della Vittoria;I;2;no;fermata;41,913178;12,454318;26;no;no;no;no;13;23;19;44
+162;1;Val Melaina;Via di Valle Melaina;Val Melaina;III;2;sì;strada;41,950075;12,526572;18;no;no;sì;sì;48;39;4;8
+163;1;Via Luisa Sanfelice;Via Luisa Sanfelice;Della Vittoria;I;2;no;strada;41,915819;12,467938;20;no;sì;no;sì;21;13;35;31
+164;1;Alessandrino;Via Alessandro Benetti;Torrespaccata;VII;2;no;fermata;41,871003;12,579065;18;no;no;no;no;50;36;6;9
+165;1;Lungotevere Farnesina / Trilussa;Lungotevere della Farnesina;Trastevere;I;2;no;fermata;41,892413;12,469458;20;no;sì;sì;sì;8;17;14;60
+166;1;Via Taranto;Via Taranto;Tuscolano Nord;VII;2;no;strada;41,882872;12,521186;20;no;sì;no;sì;14;41;15;30
+167;1;Via Paola Falconieri;Via Paola Falconieri;Gianicolense;XII;2;no;strada;41,877063;12,452204;18;no;no;no;no;11;52;17;21
+168;1;Nemorense;Via Nemorense;Trieste;II;2;sì;strada;41,928867;12,512303;18;no;no;no;no;32;32;15;21
+169;1;Trieste;Corso Trieste;Salario;II;2;sì;strada;41,91904;12,507027;20;no;no;no;no;25;21;37;18
+170;1;Via Muzio Scevola;Via Muzio Scevola;Tuscolano Sud;VII;2;no;strada;41,874506;12,527168;28;no;sì;no;sì;28;35;12;26
+171;1;Gregorio VII / San Silverio;Via Gregorio Settimo;Aurelio Sud;XIII;2;no;fermata;41,895682;12,449017;20;no;sì;no;sì;33;25;7;35
+172;1;Prenestina / Caballini;Via Prenestina;Torpignattara;V;2;no;fermata;41,89126;12,521737;18;no;sì;no;sì;35;21;32;12
+173;1;Ostiense / Lungotevere San Paolo;Via Ostiense;Ostiense;VIII;2;no;fermata;41,863353;12,478613;18;no;sì;sì;sì;18;11;50;21
+174;1;Via Lucio Elio Seiano;Via Lucio Elio Seiano;Appio-Claudio;VII;2;no;strada;41,855128;12,559398;18;no;sì;no;sì;6;49;13;32
+175;1;Boccea / Bra;Via di Boccea;Val Cannuta;XIII;2;no;fermata;41,903115;12,412132;18;no;no;no;no;66;19;8;7
+176;1;Colombo / Accademia Agiati;Via Cristoforo Colombo;Garbatella;VIII;2;no;fermata;41,852282;12,487312;18;no;sì;no;sì;29;22;30;19
+177;1;Teatro Marcello / Ara Coeli;Via del Teatro di Marcello;Centro Storico;I;2;no;fermata;41,893113;12,48116;28;no;no;no;sì;41;2;48;9
+178;1;Via Oreste Salomone;Via Oreste Salomone;Quadraro;V;2;no;strada;41,877046;12,544677;18;no;sì;sì;sì;20;56;7;17
+179;1;Colonna;Via dei Sabini;Centro Storico;I;1;sì;strada;41,900641;12,48074;30;no;no;no;no;30;4;33;33
+180;1;Colombo / Padre Semeria;Via Cristoforo Colombo;Navigatori;VIII;2;no;fermata;41,864267;12,497622;18;no;sì;no;sì;20;27;31;21
+181;1;Zampieri;Piazza Riccardo Balsamo Crivelli;Casal Bruciato;IV;2;no;fermata;41,905272;12,550008;18;no;no;no;no;29;50;8;13
+182;1;Marconi / Bortolotti;Viale Guglielmo Marconi;Valco San Paolo;VIII;2;no;fermata;41,855348;12,47207;16;no;no;no;sì;40;23;21;16
+183;1;Marina;Via Domenico Alberto Azuni;Flaminio;II;2;sì;strada;41,915492;12,473327;18;no;sì;no;sì;41;5;35;19
+184;1;Catania / Lecce;Via Catania;Nomentano;II;2;no;fermata;41,91068;12,516455;20;no;no;no;no;31;26;14;28
+185;1;Cipro / Ammiragli;Via Cipro;Eroi;I;2;no;fermata;41,905567;12,445357;28;no;no;sì;sì;40;23;8;30
+186;1;Marmorata / Vanvitelli;Via Marmorata;Testaccio;I;2;no;fermata;41,881017;12,477597;24;no;no;no;sì;52;18;8;22
+187;1;Metro Teano;Via Teano;Casilino;V;1;no;metro;41,889402;12,551365;18;no;no;no;no;51;26;12;12
+188;1;Togliatti / Alberini;Viale Palmiro Togliatti;Tiburtino Sud;IV;2;no;fermata;41,917915;12,567882;16;no;sì;sì;sì;63;21;8;8
+189;1;Dalmazia;Via Dalmazia;Salario;II;2;sì;strada;41,91475;12,504603;26;no;no;no;sì;32;16;31;22
+190;1;Via Alberto da Giussano;Via Alberto da Giussano;Torpignattara;V;2;no;strada;41,88902;12,534798;18;no;no;no;no;9;44;15;32
+191;1;Battistini / Albertini;Via Mattia Battistini;Primavalle;XIV;2;no;fermata;41,915451;12,418355;16;no;sì;no;no;31;45;13;11
+192;1;Santa Maria del Soccorso;Via delle Messi d'Oro;Tiburtino Nord;IV;1;sì;metro;41,916144;12,561623;18;no;no;no;sì;68;22;4;6
+193;1;Oderisi da Gubbio / Meucci;Via Oderisi da Gubbio;Marconi;XI;2;no;fermata;41,862703;12,464235;18;no;sì;no;sì;16;50;14;21
+194;1;Viale Jonio;Viale Jonio;Monte Sacro;III;2;sì;strada;41,943673;12,537114;16;no;sì;no;sì;33;32;18;16
+195;1;Istria;Piazza Istria;Trieste;II;2;sì;strada;41,923199;12,512444;24;no;no;no;no;42;22;14;21
+196;1;XXI Aprile;Largo Ventuno Aprile;Nomentano;II;2;sì;strada;41,918246;12,519844;18;no;no;sì;sì;29;26;24;21
+197;1;Via Costanzo Casana;Via Costanzo Casana;Ostia Nord;X;2;no;strada;41,73899;12,270256;16;sì;sì;no;sì;14;58;8;20
+198;1;Vescovio;Piazza Vescovio;Trieste;II;2;sì;strada;41,933279;12,51215;18;no;no;no;no;31;29;18;22
+199;1;Via delle Aleutine;Via delle Aleutine;Ostia Nord;X;2;no;strada;41,737571;12,278217;16;sì;sì;no;sì;12;47;9;31
+200;1;Sempione;Corso Sempione;Monte Sacro;III;1;sì;strada;41,935227;12,534358;24;no;no;sì;sì;59;17;8;16
+201;1;Albania;Piazza Albania;Aventino;I;2;no;fermata;41,880392;12,48423;18;no;sì;no;sì;34;22;22;22
+202;1;Aldo Moro;Piazzale Aldo Moro;Università;II;1;sì;strada;41,901872;12,512311;24;no;sì;no;no;5;8;75;11
+203;1;Aeronautica / Montagne Rocciose;Viale dell'Aeronautica;Eur;IX;2;no;fermata;41,826173;12,476008;18;no;no;sì;sì;54;12;18;15
+204;1;Magliana / Villa Bonelli;Via della Magliana;Pian Due Torri;XI;2;no;fermata;41,850013;12,45897;16;no;no;no;sì;31;44;10;15
+205;1;Via Asmara;Via Asmara;Trieste;II;2;no;strada;41,927139;12,519074;16;no;no;no;no;17;36;25;22
+206;1;Sartorio / Lotto;Via Giulio Aristide Sartorio;Tormarancia;VIII;2;no;fermata;41,85189;12,500055;16;no;sì;sì;no;50;25;16;9
+207;1;Via San Pio Quinto;Via San Pio Quinto;Aurelio Sud;XIII;2;no;strada;41,894746;12,434067;18;no;sì;no;sì;34;27;16;23
+208;1;Jonio / Monte Rocchetta;Viale Jonio;Tufello;III;2;no;fermata;41,945772;12,531717;16;no;sì;no;sì;39;36;10;14
+209;1;C.Ne Ostiense / Santa Galla;Circonvallazione Ostiense;Garbatella;VIII;2;no;fermata;41,867413;12,489173;18;no;no;sì;sì;18;40;20;23
+210;1;Portuense / Forlanini;Via Portuense;Portuense;XI;2;no;fermata;41,863028;12,45418;16;no;no;no;no;28;31;25;16
+211;1;Doria A. / Largo Trionfale;Via Andrea Doria;Eroi;I;1;no;fermata;41,910147;12,453608;34;no;sì;no;sì;30;14;13;43
+212;1;Largo Agosta;Largo Agosta;Gordiani;V;2;no;strada;41,891543;12,558068;22;no;no;no;no;23;45;13;19
+213;1;Torrevecchia / Diano Marina;Via di Torrevecchia;Primavalle;XIV;2;no;fermata;41,929842;12,418232;16;no;no;no;no;38;39;8;15
+214;1;Meli;Via dei Meli;Alessandrina;V;2;no;fermata;41,88088;12,575543;16;no;no;no;sì;47;38;5;10
+215;1;Duca di Genova / Agrippa;Corso Duca di Genova;Ostia Nord;X;2;no;fermata;41,735695;12,266102;16;sì;no;no;sì;23;47;9;21
+216;1;Colombo / Agricoltura;Via Cristoforo Colombo;Eur;IX;2;no;fermata;41,836332;12,471935;18;no;no;no;sì;70;0;25;5
+217;1;Bergamini A. / Borsa;Via Alberto Bergamini;Casal Bruciato;IV;2;no;fermata;41,905978;12,554798;16;no;no;no;no;45;27;21;8
+218;1;Gregorio VII / Di Pietro;Via Angelo di Pietro;Aurelio Sud;XIII;2;no;fermata;41,896303;12,442277;22;no;sì;no;sì;34;24;12;30
+219;1;Pietralata;Via di Pietralata;Tiburtino Nord;IV;1;sì;metro;41,914082;12,555523;16;no;no;no;sì;78;9;8;5
+220;1;Torrevecchia / Campo Ligure;Via di Torrevecchia;Primavalle;XIV;2;no;fermata;41,934125;12,420303;16;no;no;no;no;36;35;11;18
+221;1;Prenestina Aquila;Piazzale Prenestino;Torpignattara;V;2;sì;strada;41,890851;12,525755;24;no;sì;sì;sì;40;28;13;19
+222;1;Prenestina / Acqua Bullicante;Via Prenestina;Torpignattara;V;2;no;fermata;41,892767;12,543265;18;no;sì;no;sì;55;25;7;13
+223;1;Piazza Francesco Conteduca;Piazza Francesco Conteduca;Ostia Sud;X;2;no;strada;41,735371;12,288996;16;sì;no;no;no;11;52;19;18
+224;1;Via Astura;Via Astura;Appio;VII;2;no;strada;41,880415;12,509764;22;no;no;no;no;15;34;18;34
+225;1;Prati Fiscali;Via dei Prati Fiscali;Conca d'Oro;III;2;sì;strada;41,946491;12,517495;14;no;sì;no;sì;26;40;15;19
+226;1;Castro Pretorio;Viale Castro Pretorio;Università;I;1;sì;metro;41,906276;12,505641;34;no;sì;no;sì;54;3;27;16
+227;1;Portonaccio;Via di Portonaccio;Casal Bertone;IV;2;sì;strada;41,898981;12,537751;14;no;no;no;no;25;41;13;21
+228;1;Portuense / Venturi P.;Via Portuense;Colli Portuensi;XI;2;no;fermata;41,859992;12,451267;16;no;no;no;no;25;49;9;17
+229;1;Via Val di Fiemme;Via Val di Fiemme;Sacco Pastore;III;2;no;strada;41,933247;12,526965;20;no;sì;no;sì;32;43;7;18
+230;1;Laurentina / Sommozzatori;Via Laurentina;Eur;IX;2;no;fermata;41,82155;12,480352;14;no;sì;sì;sì;47;26;13;14
+231;1;Via dei Glicini;Via dei Glicini;Centocelle;V;2;no;strada;41,87964;12,5648;18;no;no;no;no;27;36;16;22
+232;1;Massaia / Oderico da Pordenone;Viale Guglielmo Massaia;Garbatella;VIII;2;no;fermata;41,860535;12,493968;14;no;no;no;sì;37;15;38;10
+233;1;Capecelatro;Piazza Alfonso Capecelatro;Primavalle;XIV;2;no;fermata;41,920265;12,415482;16;no;no;no;no;38;36;13;13
+234;1;Agnelli / Morelli;Via Virginia Agnelli;Colli Portuensi;XII;2;no;fermata;41,861295;12,443737;14;no;no;no;sì;37;34;11;19
+235;1;Benucci / Ribotti;Via Francesco Saverio Benucci;Portuense;XI;2;no;fermata;41,851142;12,450298;16;no;sì;no;sì;36;32;22;10
+236;1;Via Nocera Umbra;Via Nocera Umbra;Tuscolano Sud;VII;2;no;strada;41,878918;12,530244;16;no;sì;no;no;14;42;23;22
+237;1;Torlonia;Via Nomentana;Nomentano;II;2;sì;strada;41,915915;12,51124;16;no;sì;no;sì;30;22;28;21
+238;1;Gentile da Fabriano;Lungotevere Flaminio;Flaminio;II;2;sì;strada;41,92674;12,461106;16;no;sì;sì;sì;37;30;11;22
+239;1;Ponte Milvio;Ponte Milvio;Farnesina;XV;1;sì;strada;41,936395;12,466754;12;no;sì;no;sì;44;15;11;31
+240;1;Prenestina Giussano;Via Prenestina;Torpignattara;V;2;sì;strada;41,892262;12,534416;16;no;sì;no;sì;44;30;7;20
+241;1;Carso;Viale Carso;Della Vittoria;I;2;no;fermata;41,920298;12,464583;20;no;sì;no;sì;20;18;41;22
+242;1;Via Adolfo Omodeo;Via Adolfo Omodeo;Latino;VII;2;no;strada;41,870632;12,521506;16;no;no;no;no;14;41;23;23
+243;1;Villa Pamphili / Quattro Venti;Viale di Villa Pamphili;Gianicolense;XII;2;no;fermata;41,877423;12,457887;16;no;sì;no;no;28;36;22;15
+244;1;Vannutelli / Regina Pacis;Via Vincenzo Vannutelli;Ostia Sud;X;2;no;fermata;41,731497;12,280477;16;sì;no;no;no;28;23;16;33
+245;1;Monti di Primavalle / Mazzella;Via dei Monti di Primavalle;Primavalle;XIV;2;no;fermata;41,912192;12,413398;16;no;no;no;no;38;46;6;10
+246;1;Ungheria;Piazza Ungheria;Villa Ada;II;1;sì;strada;41,922619;12,492599;20;no;sì;no;sì;33;15;22;30
+247;1;Pitagora;Piazza Pitagora;Parioli;II;2;sì;strada;41,921872;12,489908;20;no;sì;no;sì;33;15;22;30
+248;1;Viale Palmiro Togliatti;Viale Palmiro Togliatti;Don Bosco;VII;2;no;strada;41,855339;12,571379;16;no;sì;no;no;31;19;41;9
+249;1;Bonnet / Quattro Venti;Via Fratelli Bonnet;Gianicolense;XII;2;no;fermata;41,885102;12,459107;16;no;no;no;no;26;30;18;27
+250;1;Giustiniano Imperatore / Tito;Viale Giustiniano Imperatore;Garbatella;VIII;2;no;fermata;41,855022;12,487672;14;no;no;sì;sì;27;40;15;18
+251;1;Via degli Olivi;Via degli Olivi;Centocelle;V;2;no;strada;41,887648;12,570776;16;no;no;no;sì;25;54;5;16
+252;1;Porto Fluviale;Via del Porto Fluviale;Ostiense;VIII;2;no;fermata;41,872383;12,477172;16;no;no;no;sì;22;19;29;31
+253;1;Vimercati / Ateneo Salesiano;Piazza Ottaviano Vimercati;Val Melaina;III;2;no;fermata;41,95869;12,524292;14;no;no;sì;sì;35;39;13;13
+254;1;Livorno;Via Livorno;Nomentano;II;2;sì;strada;41,915764;12,5247;16;no;no;no;no;10;41;22;27
+255;1;Tirreno;Viale Pantelleria;Monte Sacro;III;2;sì;strada;41,943448;12,529263;22;no;no;sì;sì;37;34;10;19
+256;1;Piazza Costaguti;Piazza Costaguti;Centro Storico;I;1;no;strada;41,893823;12,476562;32;no;no;no;sì;41;7;18;34
+257;1;Epiro;Piazza Epiro;Appio;VII;2;no;fermata;41,87866;12,504605;20;no;no;sì;sì;21;37;14;27
+258;1;Via dei Fiori;Via dei Fiori;Alessandrina;V;2;no;strada;41,875779;12,577678;14;no;no;no;no;19;56;10;15
+259;1;Vaglia;Via Vaglia;Val Melaina;III;2;sì;strada;41,95127;12,515633;14;no;no;no;no;21;35;27;17
+260;1;Tiburtina Stazione Bus;Via Guido Mazzoni;Nomentano;II;1;sì;strada;41,909629;12,528302;18;no;sì;no;sì;72;10;6;11
+261;1;Thorwaldsen;Via Palma Bucarelli;Parioli;II;1;sì;strada;41,917045;12,480978;14;no;sì;no;no;83;1;13;3
+262;1;Casilina / Zenodossio;Via Casilina;Torpignattara;V;2;no;fermata;41,882132;12,536973;16;no;no;no;sì;16;52;13;19
+263;1;Numanzia / Latina;Via Numanzia;Latino;VII;2;no;fermata;41,87389;12,511837;16;no;no;no;no;15;48;10;28
+264;1;Piazzale Caravaggio;Via Attilio Ambrosini;Tormarancia;VIII;2;no;fermata;41,850955;12,492468;16;no;no;sì;no;41;29;14;16
+265;1;Viale Leonardo da Vinci;Viale Leonardo da Vinci;Garbatella;VIII;2;no;strada;41,85133;12,479866;16;no;no;no;no;7;29;47;17
+266;1;Via Mario Ugo Guattari;Via Mario Ugo Guattari;Casilino;V;2;no;strada;41,881652;12,55983;16;no;no;no;no;17;35;31;18
+267;1;Brancaccio;Largo Brancaccio;Esquilino;I;2;sì;strada;41,895042;12,499871;20;no;no;no;sì;26;14;20;39
+268;1;Di Mattei;Via Eugenio di Mattei;Santa Maria della Pietà;XIV;2;no;fermata;41,944087;12,417822;14;no;sì;no;sì;69;19;5;7
+269;1;Forlanini;Via Bernardino Ramazzini;Colli Portuensi;XII;2;no;fermata;41,866492;12,450325;16;no;no;no;sì;38;18;30;14
+270;1;Via Agostino Bertani;Via Agostino Bertani;Trastevere;I;2;no;strada;41,887704;12,468991;24;no;no;no;no;28;17;15;41
+271;1;Via Vincenzo Morello;Via Vincenzo Morello;Pietralata;IV;2;no;strada;41,909394;12,539769;20;no;no;no;sì;26;37;7;29
+272;1;Pinciana;Viale dell'Uccelliera;Villa Borghese;II;2;sì;strada;41,91342;12,493062;18;no;no;no;sì;28;6;48;18
+273;1;Pineta Sacchetti / Montiglio;Via della Pineta Sacchetti;Primavalle;XIV;2;no;fermata;41,925082;12,425262;14;no;sì;no;no;33;35;11;20
+274;1;Gasparri L.;Piazzale Lorenzo Gasparri;Ostia Nord;X;2;no;fermata;41,736893;12,257897;14;sì;sì;no;sì;18;69;6;7
+275;1;Ippolito Nievo;Piazza Ippolito Nievo;Gianicolense;XII;2;no;fermata;41,880415;12,466933;20;no;no;no;sì;43;15;19;24
+276;1;Marsala;Via Marsala;Esquilino;I;1;sì;strada;41,901455;12,503601;30;no;sì;no;no;49;4;17;30
+277;1;Circonvallazione Appia;Circonvallazione Appia;Latino;VII;2;no;strada;41,876369;12,519521;24;no;no;no;no;30;33;14;24
+278;1;Via Sisto Quarto;Via Sisto Quarto;Val Cannuta;XIII;2;no;strada;41,910748;12,42115;14;no;no;no;no;21;47;16;16
+279;1;Via Alessandro Serpieri;Via Alessandro Serpieri;Parioli;II;2;no;strada;41,922226;12,484582;16;no;no;no;no;12;30;22;35
+280;1;Benedetto Croce;Via Benedetto Croce;Tormarancia;VIII;2;no;fermata;41,841583;12,48406;14;no;no;no;no;23;26;29;22
+281;1;Viale dei Colli Portuensi;Viale dei Colli Portuensi;Colli Portuensi;XII;2;no;strada;41,872819;12,44317;16;no;no;no;sì;15;48;9;28
+282;1;Piazzale 12 Ottobre 1492;Piazzale 12 Ottobre 1492;Garbatella;VIII;2;no;strada;41,871724;12,485259;22;no;no;no;no;64;17;7;13
+283;1;Viminale;Piazza del Viminale;Esquilino;I;2;sì;strada;41,899672;12,494229;36;no;no;no;sì;32;4;35;30
+284;1;Via Virgilio;Via Virgilio;Prati;I;1;no;strada;41,907785;12,465176;30;no;no;no;sì;14;11;27;48
+285;1;C.Ne Trionfale / Telesio;Circonvallazione Trionfale;Eroi;I;2;no;fermata;41,911657;12,449462;22;no;no;no;sì;25;25;14;36
+286;1;Veneto;Via Vittorio Veneto;XX Settembre;I;2;sì;strada;41,906229;12,490183;30;no;no;no;sì;30;3;40;27
+287;1;Galleria Principe Amedeo Savoia Aosta;Galleria Principe Amedeo Savoia Aosta;Prati;I;2;no;strada;41,89976;12,459194;16;no;sì;no;sì;34;14;23;29
+288;1;Tecnica / Ciclismo;Viale della Tecnica;Eur;IX;2;no;fermata;41,82741;12,459342;14;no;no;sì;no;58;15;19;8
+289;1;Trionfale / Pineta Sacchetti;Via Trionfale;Medaglie d' Oro;XIV;2;no;fermata;41,936542;12,429167;14;no;no;no;no;34;7;53;6
+290;1;Via Salvatore Talamo;Via Salvatore Talamo;Gordiani;V;2;no;strada;41,899575;12,563798;16;no;sì;no;no;9;65;8;19
+291;1;Pietralata / Casale Pietralata;Via di Pietralata;Tiburtino Nord;IV;2;no;fermata;41,920233;12,54791;14;no;no;no;no;33;45;11;11
+292;1;Santi / Togliatti;Viale Fernando Santi;Tiburtino Sud;IV;2;no;fermata;41,913553;12,569377;16;no;sì;no;sì;33;32;28;7
+293;1;Isole Curzolane;Piazza degli Euganei;Tufello;III;2;sì;strada;41,948768;12,532297;14;no;no;no;no;30;49;13;8
+294;1;Tintoretto / Serafico;Viale del Tintoretto;Tre Fontane;VIII;2;no;fermata;41,833207;12,493597;14;no;no;no;no;44;22;24;10
+295;1;San Giovanni;Piazza di Porta San Giovanni;Celio;I;1;sì;strada;41,886695;12,507694;26;no;no;no;sì;64;8;9;19
+296;1;Lungotevere Tebaldi / Armata;Lungotevere dei Tebaldi;Centro Storico;I;2;no;fermata;41,895078;12,46844;22;no;sì;sì;sì;20;14;21;44
+297;1;Via Giuseppe d'Avarna;Via Giuseppe d'Avarna;Colli Portuensi;XII;2;no;strada;41,85675;12,443763;16;no;no;no;sì;39;26;24;11
+298;1;Pavese / Ungaretti;Viale Cesare Pavese;Laurentino;IX;2;no;fermata;41,81704;12,469912;14;no;no;no;no;29;26;35;11
+299;1;Majorana / Fornetto;Via Quirino Majorana;Marconi;XI;2;no;fermata;41,869503;12,461583;14;no;no;no;sì;34;38;11;17
+300;1;Galeno;Piazza Galeno;Nomentano;II;2;sì;strada;41,910887;12,50893;24;no;no;no;sì;65;6;15;14
+301;1;Tardini / Albergotti;Via Domenico Tardini;Aurelio Nord;XIII;2;no;fermata;41,905367;12,425402;16;no;no;no;no;46;24;12;18
+302;1;Colli Portuensi / Fermi C.;Viale dei Colli Portuensi;Colli Portuensi;XII;2;no;fermata;41,864448;12,444042;14;no;no;no;sì;18;42;16;23
+303;1;Via Catone;Via Catone;Prati;I;1;no;strada;41,907632;12,458857;34;no;no;no;sì;23;10;16;51
+304;1;Provincie / Valerio Massimo;Viale delle Provincie;Università;II;2;no;fermata;41,906938;12,521303;22;no;sì;sì;sì;33;14;37;16
+305;1;Monte Cervialto;Largo Renato Angiolillo;Val Melaina;III;2;sì;strada;41,95501;12,522888;14;no;no;sì;sì;28;50;10;11
+306;1;Via Giovanni Giolitti;Via Giovanni Giolitti;Esquilino;I;2;no;strada;41,894575;12,510981;20;no;sì;no;sì;12;25;17;45
+307;1;Delpino;Via Federico Delpino;Centocelle;V;2;no;fermata;41,891277;12,563845;20;no;no;no;no;30;36;15;18
+308;1;Lungotevere Marzio;Lungotevere Marzio;Centro Storico;I;2;no;strada;41,903935;12,47454;26;no;sì;no;sì;34;7;21;39
+309;1;Passino;Via Francesco Passino;Garbatella;VIII;2;no;fermata;41,862352;12,486038;14;no;no;no;no;15;40;19;26
+310;1;Torrevecchia / Bernetti;Via di Torrevecchia;Primavalle;XIV;2;no;fermata;41,917148;12,408688;14;no;no;no;no;45;42;6;8
+311;1;Via Visconte Maggiolo;Via Visconte Maggiolo;Torpignattara;V;2;no;strada;41,883266;12,542743;20;no;no;no;no;18;54;9;20
+312;1;Universita' / Scienze;Viale dell'Università;Università;II;2;no;fermata;41,904112;12,511487;24;no;sì;no;no;14;0;82;3
+313;1;Via dei Sergii;Via dei Sergii;Appio-Claudio;VII;2;no;strada;41,860927;12,548268;16;no;sì;no;sì;7;47;21;25
+314;1;Tiburtina;Via Tiburtina;Casal Bertone;IV;2;sì;strada;41,90816;12,534689;20;no;no;no;sì;38;30;8;25
+315;1;Nomentana / Sannazzaro;Via Nomentana;Monte Sacro;III;2;no;fermata;41,937662;12,540723;12;no;sì;no;sì;38;36;10;16
+316;1;Gianicolense / Ravizza;Circonvallazione Gianicolense;Colli Portuensi;XII;2;no;fermata;41,871352;12,449888;22;no;no;no;sì;49;24;9;18
+317;1;Via Simone Martini;Via Simone Martini;Tre Fontane;VIII;2;no;strada;41,829234;12,488266;12;no;no;no;no;25;27;33;15
+318;1;Via Anicia;Via Anicia;Trastevere;I;2;no;strada;41,887631;12,475433;22;no;no;no;sì;28;11;27;34
+319;1;Metro Gardenie;Piazzale delle Gardenie;Centocelle;V;1;no;metro;41,886048;12,562074;26;no;no;no;no;50;27;9;15
+320;1;Via Ettore Rolli;Via Ettore Rolli;Gianicolense;XII;2;no;strada;41,873371;12,467976;22;no;no;no;sì;50;18;9;23
+321;1;Batteria Nomentana;Via Nomentana;Nomentano;II;2;sì;strada;41,927545;12,524562;14;no;sì;no;sì;27;40;12;21
+322;1;Val d'Ala;Via Val d'Ala;Conca d'Oro;III;2;sì;treno;41,942061;12,517087;14;no;sì;no;no;47;28;10;15
+323;1;Aurelia / Rampa Viale Vaticano;Via Aurelia;Aurelio Sud;XIII;2;no;fermata;41,899798;12,451237;16;no;sì;sì;sì;21;25;10;44
+324;1;Via Pian Due Torri;Via Pian Due Torri;Pian Due Torri;XI;2;no;strada;41,849409;12,462804;14;no;sì;no;sì;0;68;14;18
+325;1;Scalo San Lorenzo;Viale Dello Scalo San Lorenzo;San Lorenzo;II;2;sì;strada;41,894513;12,516979;20;no;sì;no;sì;38;19;20;23
+326;1;Nairobi / Sant'Eugenio;Via Nairobi;Eur;IX;2;no;fermata;41,822903;12,472765;14;no;no;no;sì;62;7;20;11
+327;1;Galvani / Ginori;Via Galvani;Testaccio;I;2;no;fermata;41,877728;12,476955;20;no;sì;no;sì;35;17;21;27
+328;1;Rossini;Viale del Giardino Zoologico;Villa Borghese;II;2;sì;strada;41,918948;12,490213;16;no;sì;no;no;48;9;21;21
+329;1;Muse;Piazza delle Muse;Parioli;II;1;sì;strada;41,93052;12,490687;12;no;sì;no;no;35;23;24;17
+330;1;Percoto;Via Giovanni Maria Percoto;Garbatella;VIII;2;no;fermata;41,86561;12,492243;20;no;no;sì;sì;19;27;36;18
+331;1;Sacco e Vanzetti / Alicata;Viale Sacco e Vanzetti;Tiburtino Sud;IV;2;no;fermata;41,90951;12,567978;14;no;no;no;no;40;27;20;14
+332;1;Torpignattara / Ciro da Urbino;Via di Tor Pignattara;Quadraro;V;2;no;fermata;41,877787;12,541743;18;no;no;no;sì;15;56;6;22
+333;1;Viale Giulio Cesare;Viale Giulio Cesare;Prati;I;2;no;strada;41,911847;12,468031;24;no;sì;no;sì;45;8;21;25
+334;1;Boccea / Gregorio XIII;Via di Boccea;Val Cannuta;XIII;2;no;fermata;41,903597;12,4181;20;no;no;no;no;59;23;6;12
+335;1;Cerbara / Carcano;Via Giuseppe Cerbara;Tormarancia;VIII;2;no;fermata;41,854718;12,50371;14;no;no;no;no;21;43;15;21
+336;1;Viale Angelico / Maresciallo Giardino;Viale Angelico;Della Vittoria;I;2;no;fermata;41,922173;12,458693;18;no;sì;no;sì;34;23;16;27
+337;1;Via dei Tulipani;Via dei Tulipani;Alessandrina;V;2;no;strada;41,877688;12,572713;14;no;sì;no;sì;19;59;6;16
+338;1;Pineta Sacchetti / Villa Maggiorani;Via della Pineta Sacchetti;Primavalle;XIV;2;no;fermata;41,930912;12,426313;12;no;no;no;sì;27;17;41;15
+339;1;Casal Bertone;Piazza di Santa Maria Consolatrice;Casal Bertone;IV;2;sì;strada;41,897901;12,53521;14;no;no;no;no;9;58;13;20
+340;1;Franceschini / Zanardi;Viale Ettore Franceschini;Tiburtino Sud;IV;2;no;fermata;41,913588;12,578172;14;no;sì;no;no;44;35;12;9
+341;1;Pincherle / Pisati;Via Salvatore Pincherle;Valco San Paolo;VIII;2;no;fermata;41,852727;12,469135;14;no;no;no;sì;43;24;25;7
+342;1;Lodi;Piazza Lodi;Tuscolano Nord;VII;2;sì;strada;41,887313;12,521183;20;no;no;sì;sì;36;24;17;23
+343;1;Saredo;Via Giuseppe Saredo;Don Bosco;VII;2;no;fermata;41,861895;12,572607;14;no;no;no;no;30;41;21;8
+344;1;Viale della Vittoria;Viale della Vittoria;Ostia Sud;X;2;no;strada;41,731473;12,28935;14;sì;no;no;no;14;56;9;21
+345;1;Lungotevere Tor di Nona;Lungotevere Tor di Nona;Centro Storico;I;2;no;strada;41,901671;12,470028;18;no;sì;sì;sì;15;12;19;54
+346;1;Anastasio II / Pieralice;Via Anastasio Secondo;Aurelio Nord;XIII;2;no;fermata;41,901177;12,442173;20;no;no;sì;sì;63;17;8;11
+347;1;Vigne Nuove;Via delle Vigne Nuove;Tufello;III;2;sì;strada;41,947411;12,537081;14;no;no;no;no;33;41;12;14
+348;1;Via Attilio Hortis;Via Attilio Hortis;Gordiani;V;2;no;strada;41,895351;12,548246;20;no;sì;no;sì;33;42;7;18
+349;1;Via delle Cave di Pietralata;Via delle Cave di Pietralata;Tiburtino Nord;IV;2;no;strada;41,913437;12,540012;12;no;no;no;no;46;25;16;13
+350;1;Circonvallazione Gianicolense;Circonvallazione Gianicolense;Colli Portuensi;XII;2;no;strada;41,877234;12,439687;20;no;no;no;sì;76;11;6;7
+351;1;Don Minzoni;Piazzale Don Giovanni Minzoni;Parioli;II;2;sì;strada;41,920728;12,48026;14;no;no;no;no;7;24;45;24
+352;1;Battistini / Suor Celestina Donati;Via Mattia Battistini;Primavalle;XIV;2;no;fermata;41,922699;12,421801;14;no;sì;no;no;30;40;19;11
+353;1;Romanisti / Giaquinto;Viale dei Romanisti;Torrespaccata;VII;2;no;fermata;41,868322;12,576677;12;no;no;no;sì;37;51;9;3
+354;1;Nemorense / Crati;Via Nemorense;Trieste;II;2;no;fermata;41,92704;12,510735;18;no;no;no;no;32;29;17;23
+355;1;Balzani / Ferraironi;Via Romolo Balzani;Casilino;V;2;no;fermata;41,878608;12,554237;12;no;no;no;sì;44;35;14;8
+356;1;Via dei Colli Albani;Via dei Colli Albani;Tuscolano Sud;VII;2;no;strada;41,866702;12,533974;22;no;no;sì;no;63;15;11;11
+357;1;Via delle Sette Chiese;Via delle Sette Chiese;Tormarancia;VIII;2;no;strada;41,859528;12,501207;12;no;no;no;sì;16;33;31;20
+358;1;Via Canzone del Piave;Via Canzone del Piave;Villaggio Giuliano;IX;2;no;strada;41,821073;12,485687;12;no;no;no;no;14;38;34;14
+359;1;Bolognetti A.;Via Alberto Bolognetti;Val Cannuta;XIV;2;no;fermata;41,915633;12,422425;14;no;no;no;no;38;35;13;15
+360;1;Magliana / Grottoni;Via della Magliana;Pian Due Torri;XI;2;no;fermata;41,855592;12,458737;14;no;sì;no;sì;36;41;10;13
+361;1;Ostiense / San Paolo;Via Ostiense;Garbatella;VIII;2;no;fermata;41,859015;12,478283;14;no;sì;no;sì;26;20;42;12
+362;1;Via Appia Nuova;Via Appia Nuova;Tuscolano Sud;VII;2;no;strada;41,870617;12,527563;28;no;no;no;no;28;38;10;24
+363;1;Via dei Crispolti;Via dei Crispolti;Casal Bruciato;IV;2;no;strada;41,909305;12,549788;16;no;no;no;sì;22;42;19;17
+364;1;Togliatti / Prenestina;Viale Palmiro Togliatti;Alessandrina;V;2;no;fermata;41,896307;12,575812;12;no;sì;sì;sì;68;18;10;4
+365;1;Ponte Mammolo;Via Tiburtina;Tiburtino Nord;IV;1;sì;metro;41,921212;12,565105;14;no;sì;sì;sì;95;2;2;1
+366;1;Via della Greca;Via della Greca;Aventino;I;2;no;strada;41,887832;12,481472;22;no;sì;no;sì;51;4;35;10
+367;1;Ferrari / Ricciotti;Via Giuseppe Ferrari;Della Vittoria;I;1;no;fermata;41,914322;12,46429;30;no;sì;no;no;40;9;30;22
+368;1;Adriatico;Viale Adriatico;Monte Sacro;III;2;sì;strada;41,941029;12,536506;16;no;no;no;no;35;31;15;19
+369;1;Solario;Via Andrea Solario;Tre Fontane;VIII;2;no;fermata;41,838033;12,489078;12;no;no;no;no;24;30;36;10
+370;1;Torrevecchia / Greco;Via di Torrevecchia;Primavalle;XIV;2;no;fermata;41,921632;12,411067;14;no;no;no;no;33;41;9;17
+371;1;Cassia / Nepi;Via Cassia;Farnesina;XV;2;no;fermata;41,94036;12,466215;12;no;no;no;no;27;26;18;29
+372;1;Piazza Fonteiana;Via Fonteiana;Gianicolense;XII;2;no;fermata;41,88046;12,45442;18;no;no;no;no;20;37;22;22
+373;1;Parioli;Piazza Santiago del Cile;Parioli;II;2;sì;strada;41,925895;12,486765;16;no;no;no;sì;13;26;23;37
+374;1;Via Piero Foscari;Via Piero Foscari;Val Melaina;III;2;no;strada;41,951366;12,521266;14;no;no;no;sì;19;52;16;13
+375;1;Via Giambattista Soria;Via Giambattista Soria;Primavalle;XIV;2;no;strada;41,906342;12,411223;22;no;no;no;no;75;14;6;6
+376;1;Sant'Emerenziana;Piazza Santa Emerenziana;Trieste;II;2;sì;strada;41,929058;12,516055;22;no;no;no;no;28;28;18;26
+377;1;Via Caio Canuleio;Via Caio Canuleio;Appio-Claudio;VII;2;no;strada;41,85129;12,562977;12;no;sì;sì;sì;7;46;19;27
+378;1;Torre Rossa / Domus Pacis;Via di Torre Rossa;Aurelio Sud;XIII;2;no;fermata;41,892057;12,427373;12;no;no;no;no;68;11;14;7
+379;1;Via Florio;Via Florio;Testaccio;I;2;no;strada;41,879548;12,472428;18;no;sì;no;sì;21;28;22;29
+380;1;Taranto / Rimini;Via Taranto;Tuscolano Nord;VII;1;no;fermata;41,884855;12,513217;32;no;sì;no;sì;48;14;13;25
+381;1;Via Antonio Sala;Via Antonio Sala;Aurelio Nord;XIII;2;no;strada;41,90088;12,429306;22;no;no;no;sì;47;21;12;20
+382;1;Largo Messico;Largo Messico;Salario;II;2;no;strada;41,922464;12,497594;18;no;no;no;sì;21;22;33;25
+383;1;Foro Traiano;Foro Traiano;Esquilino;I;2;sì;strada;41,895365;12,484109;26;no;sì;no;sì;61;3;21;14
+384;1;Nizza / Mantova;Via Nizza;Salario;II;2;no;fermata;41,912785;12,500962;26;no;no;no;sì;25;16;28;32
+385;1;Via Rovigno d'Istria;Via Rovigno d'Istria;Gordiani;V;2;no;strada;41,897575;12,556275;16;no;sì;sì;no;34;47;6;14
+386;1;Olevano Romano;Via Olevano Romano;Gordiani;V;2;no;fermata;41,89217;12,555273;18;no;sì;sì;sì;17;48;17;18
+387;1;Via Zanzur;Via Zanzur;Trieste;II;2;no;strada;41,931346;12,522004;24;no;no;no;no;29;35;14;23
+388;1;Via di San Giovanni In Laterano;Via di San Giovanni In Laterano;Celio;I;2;no;strada;41,888263;12,500266;16;no;no;no;sì;26;20;17;37
+389;1;Salaria;Via Carlo Zecchi;Salario;II;2;sì;strada;41,9172;12,496366;20;no;no;no;no;25;17;30;28
+390;1;Via Angelo Fava;Via Angelo Fava;Trionfale;XIV;2;no;strada;41,943312;12,425931;12;no;no;no;no;18;59;11;12
+391;1;Via Costantino;Via Costantino;Garbatella;VIII;2;no;strada;41,857354;12,484209;14;no;no;sì;sì;24;49;12;14
+392;1;Psg Gianicolo / Collegio Ucraino;Passeggiata del Gianicolo;Trastevere;I;2;no;fermata;41,895203;12,460147;14;no;no;no;no;51;13;19;18
+393;1;Palazzetto;Piazza Apollodoro;Villaggio Olimpico;II;2;sì;strada;41,929161;12,469757;12;no;sì;sì;sì;45;14;20;21
+394;1;Gianturco;Via Emanuele Gianturco;Flaminio;II;2;no;fermata;41,913665;12,47432;24;no;sì;no;sì;51;4;27;18
+395;1;Via Roberto Malatesta;Via Roberto Malatesta;Torpignattara;V;2;no;strada;41,88715;12,542581;20;no;no;no;no;39;37;7;18
+396;1;Grotta Perfetta / Bargellini;Via di Grotta Perfetta;Tormarancia;VIII;2;no;fermata;41,84292;12,493832;12;no;sì;sì;sì;18;43;31;8
+397;1;Bardanzellu / Balabanoff;Viale Battista Bardanzellu;Tiburtino Sud;IV;2;no;fermata;41,915122;12,572638;14;no;sì;no;sì;39;22;29;11
+398;1;Via Casilina;Via Casilina;Quadraro;V;2;no;strada;41,877259;12,550806;12;no;sì;sì;sì;48;23;22;7
+399;1;Via Giuseppe Pianigiani;Via Giuseppe Pianigiani;Portuense;XI;2;no;strada;41,859144;12,457293;12;no;no;no;sì;16;56;9;19
+400;1;Stazione Campi Sportivi;Via del Pentathlon;Villa Ada;II;1;no;treno;41,934027;12,492845;12;no;sì;no;no;86;5;6;2
+401;1;Via Ennio Quirino Visconti;Via Ennio Quirino Visconti;Prati;I;2;no;strada;41,908085;12,471189;28;no;sì;no;sì;17;9;32;42
+402;1;Clodio;Piazzale Clodio;Della Vittoria;I;2;no;fermata;41,917523;12,455418;24;no;no;no;sì;25;20;24;31
+403;1;Largo Amba Aradam;Largo dell'Amba Aradam;Celio;I;2;no;fermata;41,883088;12,499492;18;no;sì;sì;sì;49;17;20;14
+404;1;Via Antonio Toscani;Via Antonio Toscani;Gianicolense;XII;2;no;strada;41,875119;12,453906;18;no;no;no;no;7;57;13;23
+405;1;Filattiera;Piazza Filattiera;Val Melaina;III;2;sì;strada;41,958366;12,51795;10;no;no;no;no;30;44;15;10
+406;1;Conti / De Curtis;Via Giovanni Conti;Val Melaina;III;2;no;fermata;41,953857;12,530847;12;no;no;no;no;30;46;21;2
+407;1;Ebridi / Mercato;Via delle Ebridi;Ostia Nord;X;2;no;fermata;41,739313;12,263595;12;sì;no;no;no;25;48;9;18
+408;1;Via Tuscolana;Via Tuscolana;Tuscolano Sud;VII;2;no;strada;41,872802;12,532234;20;no;sì;no;sì;26;36;16;22
+409;2;Ojetti / Tosatti;Via Ugo Ojetti;Monte Sacro Alto;III;2;no;fermata;41,943945;12,550008;20;no;sì;no;sì;38;28;11;24
+410;2;Rebibbia;Piazzale della Stazione di Rebibbia;Casal de' Pazzi;IV;1;sì;metro;41,925668;12,572482;20;no;no;no;sì;78;11;7;4
+411;2;Stadio Flaminio;Viale Tiziano;Villaggio Olimpico;II;1;sì;strada;41,924651;12,471785;18;no;no;sì;sì;24;19;24;33
+412;2;De Carolis / Damiano Chiesa;Via Ugo De Carolis;Medaglie d' Oro;XIV;2;no;fermata;41,919878;12,43821;16;no;sì;no;sì;22;45;9;24
+413;2;Lgo Pugliese;Largo Sergio Pugliese;Monte Sacro Alto;III;2;no;fermata;41,946303;12,553862;18;no;sì;no;sì;42;32;11;16
+414;2;Ciamarra / Rizzieri;Viale Antonio Ciamarra;Osteria del Curato;VII;2;no;fermata;41,853365;12,590255;18;no;sì;no;no;33;34;21;11
+415;2;Via Luciano Zuccoli;Via Luciano Zuccoli;Monte Sacro Alto;III;2;no;strada;41,950055;12,544775;16;no;no;no;no;12;45;19;24
+416;2;Francia;Via di Villa Severini;Farnesina;XV;2;sì;strada;41,946825;12,469679;16;no;no;no;sì;23;37;16;24
+417;2;Pisana / Bentivoglio;Via della Pisana;Buon Pastore;XII;2;no;fermata;41,884298;12,420363;16;no;no;no;no;32;39;14;15
+418;2;Torre Maura;Via Walter Tobagi;Torre Maura;VI;2;no;fermata;41,866884;12,596841;16;no;no;no;no;49;29;12;10
+419;2;Collatina / De Cupis;Via Collatina;Tor Sapienza;V;2;no;fermata;41,904093;12,588832;16;no;no;no;sì;40;27;19;14
+420;2;Metro Grotte Celoni;Via Antonio Civelli;Torre Angela;VI;1;no;metro;41,862897;12,646085;16;sì;no;no;no;70;17;4;8
+421;2;Metro Finocchio;Via Mandanici;Borghesiana;VI;1;no;metro;41,865485;12,6879;18;sì;no;no;sì;67;19;6;8
+422;2;Stazione Acilia;Via della Stazione di Acilia;Acilia Sud;X;1;no;treno;41,783359;12,360544;16;sì;no;no;sì;75;13;5;7
+423;2;Metro Torre Angela;Via Giuseppe Toraldo;Torre Angela;VI;1;no;metro;41,864336;12,625512;16;sì;no;no;no;71;22;3;4
+424;2;Silone / Lucini;Viale Ignazio Silone;Laurentino;IX;2;no;fermata;41,813133;12,484003;16;no;sì;no;sì;52;29;10;9
+425;2;Torre Spaccata;Via Casilina;Casetta Mistica;VI;2;no;fermata;41,868247;12,587927;16;no;no;no;no;52;17;26;5
+426;2;Baseggio;Viale Cesco Baseggio;Serpentara;III;2;no;fermata;41,96701;12,53399;14;no;no;no;no;61;28;4;7
+427;2;Via Flaminia;Via Flaminia;Tor di Quinto;XV;2;no;strada;41,942346;12,471963;14;no;no;no;sì;21;28;25;26
+428;2;Metro Torrenova;Via Casilina;Torre Angela;VI;1;no;metro;41,86332;12,616725;16;sì;no;no;no;79;14;4;4
+429;2;Stazione Stella Polare;Via Giuseppe Andrè;Ostia Sud;X;1;no;treno;41,727337;12,29506;16;sì;no;no;no;57;21;15;7
+430;2;Ciamarra / Ruffo;Viale Antonio Ciamarra;Osteria del Curato;VII;2;no;fermata;41,850307;12,590755;16;no;sì;no;no;35;36;19;10
+431;2;Metro Giardinetti;Via Casilina;Torre Angela;VI;1;no;metro;41,864039;12,610268;16;sì;no;no;no;79;10;6;4
+432;2;Metro Torre Gaia;Via Casilina;Torre Angela;VI;1;no;metro;41,864122;12,635628;14;sì;no;no;no;66;20;8;6
+433;2;Silvestri / Min. G. Giustizia;Via Silvestri;Buon Pastore;XII;2;no;fermata;41,87693;12,428175;14;no;no;no;sì;50;17;21;11
+434;2;Prisciano / Medaglie d'Oro;Via Prisciano;Medaglie d' Oro;XIV;2;no;fermata;41,924043;12,445952;14;no;sì;no;no;19;42;16;23
+435;2;Orti Farnesina / Del Golf;Via degli Orti della Farnesina;Farnesina;XV;2;no;fermata;41,943737;12,461695;14;no;no;no;no;25;36;24;15
+436;2;De Finetti / Segre;Via Bruno De Finetti;Vallerano Castel di Leva;IX;2;no;fermata;41,792655;12,48629;14;sì;no;no;no;22;64;4;11
+437;2;Radicofani;Via Radicofani;Fidene;III;2;sì;strada;41,972249;12,516014;14;no;no;no;sì;38;37;14;11
+438;2;Metro Bolognetta;Via Bolognetta;Borghesiana;VI;1;no;metro;41,865175;12,680959;16;sì;no;no;no;65;24;6;5
+439;2;Stazione Ottavia;Via Trionfale;Ottavia;XIV;1;no;treno;41,96091;12,409601;14;no;no;no;sì;49;28;10;12
+440;2;Cassia Grottarossa;Via di Grottarossa;Tomba di Nerone;XV;2;sì;strada;41,971736;12,433741;14;no;no;no;sì;32;30;21;18
+441;2;Quaglia / Tor Bella Monaca;Viale Paolo Ferdinando Quaglia;Torre Angela;VI;2;no;fermata;41,867237;12,63915;14;sì;no;no;no;40;38;13;9
+442;2;Viale Città d'Europa;Viale Città d'Europa;Torrino;IX;2;no;strada;41,822062;12,449988;12;no;sì;no;no;11;39;30;20
+443;2;Igea;Via Igea;Medaglie d' Oro;XIV;2;sì;strada;41,934913;12,442508;12;no;no;no;no;40;38;9;14
+444;2;Metro Graniti;Via Tortorici;Borghesiana;VI;1;no;metro;41,865638;12,697799;14;sì;no;no;no;78;12;5;5
+445;2;Via Giunio Antonio Resti;Via Giunio Antonio Resti;Cecchignola;IX;2;no;strada;41,825602;12,507422;12;no;no;sì;sì;35;20;25;20
+446;2;Bravetta / Guidi;Via di Bravetta;Buon Pastore;XII;2;no;fermata;41,88174;12,425663;14;no;no;no;no;46;30;10;14
+447;2;Via dell'Orsa Maggiore;Via dell'Orsa Maggiore;Torrino;IX;2;no;strada;41,813815;12,447188;12;no;no;no;no;18;47;21;13
+448;2;Vigne Nuove / Pasinetti;Via delle Vigne Nuove;Casal Boccone;III;2;no;fermata;41,961545;12,536273;12;no;no;no;no;56;35;5;4
+449;2;Porta di Roma;Viale Carmelo Bene;Serpentara;III;1;sì;strada;41,972365;12,537301;14;no;sì;no;no;57;26;8;9
+450;2;Archeologia / Biscarra;Via dell'Archeologia;Torre Angela;VI;2;no;fermata;41,877733;12,629893;14;sì;sì;no;no;46;47;4;4
+451;2;Portuense / Trullo;Via Portuense;Trullo;XI;2;no;fermata;41,852298;12,43585;12;no;no;no;no;59;23;4;14
+452;2;Sansotta;Piazzale Ezio Tarantelli;Torrino;IX;2;no;fermata;41,817585;12,436941;12;no;sì;no;no;59;20;17;4
+453;2;Metro Fontana Candida;Via Casilina;Torre Angela;VI;1;no;metro;41,864906;12,658102;14;sì;no;no;no;88;8;1;3
+454;2;Grottarossa / Montefiascone;Via di Grottarossa;Tomba di Nerone;XV;2;no;fermata;41,972892;12,440195;12;no;no;no;no;22;53;11;13
+455;2;Fleming;Via Flaminia;Tor di Quinto;XV;2;sì;strada;41,946829;12,47381;14;no;no;no;no;14;39;22;25
+456;2;Montegiberto / Piagge;Via Monte Giberto;Serpentara;III;2;no;fermata;41,979643;12,517727;12;no;no;no;sì;41;39;11;8
+457;2;Beata Vergine del Carmelo / Monte Tai;Viale Beata Vergine del Carmelo;Torrino;IX;2;no;fermata;41,807114;12,43615;12;no;sì;no;no;40;33;19;8
+458;2;Via Celso Ulpiani;Via Celso Ulpiani;Casal de' Pazzi;IV;2;no;strada;41,929982;12,567833;12;no;no;no;no;30;48;9;14
+459;2;Via di Torrenova;Via di Torrenova;Torre Angela;VI;2;no;strada;41,872477;12,618395;12;sì;no;no;no;18;47;20;14
+460;2;Caduti Liberazione / Cad. Civili;Viale dei Caduti Nella Guerra di Liberazione;Spinaceto;IX;2;no;fermata;41,786927;12,44303;12;sì;no;no;no;50;31;11;8
+461;2;Silone / Drigo;Viale Ignazio Silone;Laurentino;IX;2;no;fermata;41,814362;12,479495;12;no;no;no;no;44;32;18;6
+462;2;Via Dario Niccodemi;Via Dario Niccodemi;Monte Sacro Alto;III;2;no;strada;41,954037;12,548463;12;no;no;no;no;18;42;26;14
+463;2;Viale della Grande Muraglia;Viale della Grande Muraglia;Torrino;IX;2;no;strada;41,820487;12,454326;12;no;no;no;no;19;40;27;14
+464;2;Prenestina / Staderini;Via Prenestina;Tor Tre Teste;V;2;no;fermata;41,893985;12,58769;12;no;no;no;no;39;28;20;13
+465;2;Via Giovanni Verga;Via Giovanni Verga;Monte Sacro Alto;III;2;no;strada;41,948079;12,55918;12;no;no;no;sì;23;53;8;17
+466;2;Grotta Perfetta / Granai Nerva;Via di Grotta Perfetta;Grottaperfetta;VIII;2;no;fermata;41,834885;12,511835;12;no;no;no;sì;20;33;40;7
+467;2;Macchia Saponara / Posta;Via di Macchia Saponara;Acilia Sud;X;2;no;fermata;41,776127;12,351998;12;sì;no;no;sì;43;32;17;8
+468;2;Torre Maura / Ghiandaie;Viale di Torre Maura;Torre Maura;VI;2;no;fermata;41,862933;12,593367;12;no;sì;no;sì;30;41;13;16
+469;2;Tor Sapienza / Michetti;Via di Tor Sapienza;Tor Sapienza;V;2;no;fermata;41,90077;12,590573;12;no;no;no;no;36;32;20;12
+470;2;Boccea / Don Gnocchi;Via di Boccea;Fogaccia;XIII;2;no;fermata;41,910542;12,394515;12;no;no;no;no;48;32;9;11
+471;2;Torrenova / Giuturna;Via di Torrenova;Torre Angela;VI;2;no;fermata;41,879938;12,617577;12;sì;no;no;no;33;45;8;13
+472;2;Casale San Basilio / Corinaldo;Via del Casale di San Basilio;San Basilio;IV;2;no;fermata;41,935618;12,582515;12;no;no;no;no;51;30;11;8
+473;2;Via Antonio da Gaeta;Via Antonio da Gaeta;Acilia Sud;X;2;no;strada;41,78417;12,366855;12;sì;no;no;no;34;24;24;18
+474;2;Viale degli Eroi di Cefalonia;Viale degli Eroi di Cefalonia;Spinaceto;IX;2;no;strada;41,779566;12,440437;10;sì;no;no;no;29;39;23;8
+475;2;Balduina / San M. del Cenacolo;Via della Balduina;Medaglie d' Oro;XIV;2;no;fermata;41,924235;12,439115;12;no;no;no;sì;22;49;12;16
+476;2;Metro Borghesiana;Via Biancavilla;Borghesiana;VI;1;no;metro;41,864761;12,666587;12;sì;no;no;no;87;9;1;3
+477;2;Aurelia / Pironti;Via Aurelia;Val Cannuta;XIII;2;no;fermata;41,892853;12,414722;12;no;no;no;sì;30;34;19;16
+478;2;Radicofani / San Gennaro;Via Radicofani;Fidene;III;2;no;fermata;41,97586;12,51166;12;no;no;no;sì;32;55;4;9
+479;2;Carnevale / Lettere;Via Emanuele Carnevale;Romanina;VII;2;no;fermata;41,847795;12,60408;12;sì;sì;no;no;44;5;39;13
+480;2;Tor Vergata / Salmoiraghi;Via di Tor Vergata;Giardinetti-Tor Vergata;VI;2;no;fermata;41,86055;12,621692;12;sì;no;no;no;41;35;9;15
+481;2;Casal Boccone / Deledda;Via di Casal Boccone;Monte Sacro Alto;IV;2;no;fermata;41,94687;12,565375;12;no;no;no;no;35;29;15;20
+482;2;Giardinetti / Fratelli Poggini;Via di Giardinetti;Giardinetti-Tor Vergata;VI;2;no;fermata;41,859692;12,602808;12;sì;no;no;no;24;50;13;13
+483;2;Pisana / Sorbolonghi;Via della Pisana;Buon Pastore;XII;2;no;fermata;41,881433;12,417757;12;no;no;no;no;28;36;10;26
+484;2;Fabriano;Via Fabriano;San Basilio;IV;2;no;fermata;41,940508;12,58411;12;no;no;no;no;45;42;9;3
+485;2;Oceano Indiano / Decima;Viale dell'Oceano Indiano;Torrino;IX;2;no;fermata;41,821243;12,44405;12;no;sì;no;no;37;29;23;10
+486;2;Via di Vigna Consorti;Via di Vigna Consorti;Trullo;XI;2;no;strada;41,84651;12,432707;10;no;no;no;no;18;65;5;12
+487;2;Rapagnano / Petritoli;Via Rapagnano;Serpentara;III;2;no;fermata;41,982173;12,513022;12;no;no;no;sì;32;38;10;20
+488;2;Tovaglieri / Civico 237;Via Francesco Tovaglieri;Tor Tre Teste;V;2;no;fermata;41,880743;12,588203;12;no;no;no;no;31;49;13;7
+489;2;Tiburtina / Nasini;Via Tiburtina;Casal de' Pazzi;IV;2;no;fermata;41,929325;12,577245;12;no;no;sì;no;74;6;14;6
+490;2;Tuscolana / Ponte Sette Miglia;Via Tuscolana;Gregna;VII;2;no;fermata;41,836112;12,601352;12;sì;no;no;no;40;27;15;18
+491;2;Kant;Viale Kant;Casal de' Pazzi;IV;2;sì;strada;41,935688;12,553623;10;no;no;no;sì;43;32;18;7
+492;2;Via Alfredo Blasi;Via Alfredo Blasi;Torre Angela;VI;2;no;strada;41,868757;12,624512;12;sì;no;no;no;7;73;6;13
+493;2;Marx / Lessing;Viale Marx;Casal de' Pazzi;IV;2;no;fermata;41,939452;12,561778;12;no;sì;no;no;32;43;14;10
+494;2;Via Flaminia Nuova;Via Flaminia Nuova;Tor di Quinto;XV;2;no;strada;41,950421;12,471263;12;no;no;no;sì;22;40;11;27
+495;2;Colombi / Canarini;Via dei Colombi;Torre Maura;VI;2;no;fermata;41,871502;12,594153;10;no;no;no;no;21;63;6;10
+496;2;Pelizzi / Rizzieri;Viale Bruno Pelizzi;Osteria del Curato;VII;2;no;fermata;41,854028;12,583225;12;no;sì;no;no;32;50;13;5
+497;2;Cechov;Viale Molière;Grottaperfetta;VIII;2;no;fermata;41,839157;12,50719;10;no;sì;no;sì;39;34;17;9
+498;2;Giochi Delfici;Via Nemea;Farnesina;XV;2;sì;strada;41,948019;12,462427;12;no;no;no;no;32;36;16;17
+499;2;Beata Vergine del Carmelo;Viale Beata Vergine del Carmelo;Torrino;IX;2;no;fermata;41,808189;12,443453;12;no;no;no;no;37;39;11;14
+500;2;Bene / Maggio;Viale Carmelo Bene;Serpentara;III;2;no;fermata;41,976938;12,533395;12;no;sì;no;no;66;29;0;5
+501;2;Saponara / Cardi;Via di Saponara;Acilia Sud;X;2;no;fermata;41,778063;12,356288;12;sì;no;no;sì;45;43;6;6
+502;2;Via Riposto;Via Riposto;Torre Angela;VI;2;no;strada;41,867189;12,651259;10;sì;no;no;no;9;70;12;10
+503;2;Via Villarosa;Via Villarosa;Borghesiana;VI;2;no;strada;41,861834;12,687516;12;sì;no;no;sì;12;44;18;26
+504;2;Marinetti / Joyce;Viale Filippo Tommaso Marinetti;Laurentino;IX;2;no;fermata;41,80893;12,482018;12;no;sì;no;sì;40;34;14;12
+505;2;Viale dell'Oceano Indiano;Viale dell'Oceano Indiano;Torrino;IX;2;no;strada;41,826867;12,451948;10;no;sì;sì;no;24;15;55;6
+506;2;Cambellotti;Viale Duilio Cambellotti;Torre Angela;VI;2;no;fermata;41,869437;12,631973;12;sì;no;no;no;31;35;12;21
+507;2;Via dei Sesami;Via dei Sesami;Centocelle;V;2;no;strada;41,88388;12,571038;18;no;sì;no;sì;42;34;11;12
+508;2;Portonaccio / De Dominicis;Largo Domenico De Dominicis;Casal Bertone;IV;2;no;fermata;41,903423;12,536108;12;no;no;no;no;47;16;22;16
+509;2;Via Luca Valerio;Via Luca Valerio;Marconi;XI;2;no;strada;41,863364;12,473413;20;no;sì;no;sì;6;49;18;26
+510;2;Viale del Muro Torto;Viale del Muro Torto;Villa Borghese;II;2;no;strada;41,910161;12,482188;14;no;no;no;no;59;3;17;20
+511;2;Via Tazio Nuvolari;Via Tazio Nuvolari;Grottaperfetta;VIII;2;no;strada;41,835505;12,502151;10;no;no;no;no;29;29;21;22
+512;2;Medaglie d'Oro / Publio Stazio;Viale delle Medaglie d'Oro;Medaglie d' Oro;XIV;2;no;fermata;41,916847;12,442942;12;no;no;no;no;17;44;13;25
+513;2;Colombo / Laurentina;Via Cristoforo Colombo;Tormarancia;VIII;2;no;fermata;41,846277;12,479648;12;no;sì;sì;sì;33;32;16;19
+514;2;Tolomeo;Via Adriano Balbi;Torpignattara;V;2;sì;strada;41,885784;12,531912;12;no;no;no;sì;26;43;9;22
+515;2;Via Borgorose;Via Borgorose;Tomba di Nerone;XV;2;no;strada;41,966226;12,445614;10;no;no;no;sì;9;43;26;22
+516;2;Quaglia / Santa Rita da Cascia;Viale Paolo Ferdinando Quaglia;Torre Angela;VI;2;no;fermata;41,869435;12,642708;12;sì;no;no;no;32;47;12;9
+517;2;Ostiense / Garbatella;Via Ostiense;Ostiense;VIII;2;no;fermata;41,868155;12,479613;12;no;sì;sì;sì;29;7;40;24
+518;2;Via Papiria;Via Papiria;Centro Direzionale Centocelle;V;2;no;strada;41,862773;12,565222;12;no;sì;no;sì;22;61;10;8
+519;2;Romanisti / Togliatti;Viale dei Romanisti;Torrespaccata;VII;2;no;fermata;41,869295;12,569772;10;no;sì;no;sì;51;38;3;9
+520;2;Vicolo Vicinale;Vicolo Vicinale;Gianicolense;XII;2;no;strada;41,87903;12,447137;14;no;sì;no;no;18;49;14;19
+521;2;Via di Centocelle;Via di Centocelle;Centro Direzionale Centocelle;V;2;no;strada;41,8646;12,557222;12;no;no;no;no;8;54;17;21
+522;2;Via Antonio Tacconi;Via Antonio Tacconi;Villaggio Giuliano;IX;2;no;strada;41,817074;12,488946;10;no;no;no;no;24;35;26;16
+523;2;Tor Marancia / Arcadia;Viale di Tor Marancia;Tormarancia;VIII;2;no;fermata;41,855423;12,497542;12;no;no;no;no;44;31;17;8
+524;2;Nuovo Salario;Via Molazzana;Aeropoprto dell' Urbe;III;2;sì;treno;41,955329;12,51096;12;no;no;no;no;84;8;5;2
+525;2;Via Dino Frescobaldi;Via Dino Frescobaldi;Monte Sacro Alto;III;2;no;strada;41,948001;12,549397;12;no;no;no;no;20;45;16;19
+526;2;Viale della Civiltà Romana;Viale della Civiltà Romana;Eur;IX;2;no;strada;41,83289;12,472672;14;no;no;no;sì;34;1;50;15
+527;2;Romagnoli / Nomentana;Via Ettore Romagnoli;Monte Sacro Alto;III;2;no;fermata;41,939542;12,546388;12;no;no;no;sì;37;28;23;13
+528;2;Decima / Pianeta Terra;Via di Decima;Torrino;IX;2;no;fermata;41,81885;12,446172;12;no;sì;no;no;20;43;14;22
+529;2;Cimone / Monte Acero;Via Cimone;Monte Sacro;III;2;no;fermata;41,931033;12,537362;10;no;sì;no;no;27;41;11;21
+530;2;Pietralata / Pomona;Via di Pietralata;Tiburtino Nord;IV;2;no;fermata;41,916785;12,555393;12;no;no;no;no;36;48;5;11
+531;2;Via Giovanni Miani;Via Giovanni Miani;Aventino;I;2;no;strada;41,87611;12,48803;12;no;no;sì;no;16;41;18;25
+532;2;Boccea / Nazareth;Via di Boccea;Primavalle;XIV;2;no;fermata;41,907857;12,407527;12;no;no;no;no;65;18;11;7
+533;2;Belle Arti;Viale Tiziano;Flaminio;II;2;sì;strada;41,919072;12,473196;16;no;sì;sì;sì;44;8;29;20
+534;2;Tagliamento / Clitunno;Via Tagliamento;Salario;II;2;no;fermata;41,91986;12,502868;18;no;no;no;sì;21;24;25;30
+535;2;Aurelia Antica / Don Guanella;Via Aurelia Antica;Buon Pastore;XII;2;no;fermata;41,888807;12,4233;12;no;no;no;no;68;10;16;7
+536;2;Olimpico;Viale del Foro Italico;Foro Italico;XV;1;sì;strada;41,931883;12,458463;10;no;sì;no;sì;57;0;38;5
+537;2;Archeologia / Cochi;Via dell'Archeologia;Torre Angela;VI;2;no;fermata;41,880883;12,625977;12;sì;sì;no;no;50;39;7;3
+538;2;Romagnoli / Donati;Via del Mare;Acilia Nord;X;2;no;fermata;41,777093;12,343768;10;sì;no;no;no;50;36;5;9
+539;2;Milizie / Angelico;Viale delle Milizie;Della Vittoria;I;1;no;fermata;41,911345;12,458535;30;no;sì;no;sì;37;12;18;32
+540;2;Via Nomentana;Via Nomentana;Casal de' Pazzi;III;2;no;strada;41,941985;12,554659;12;no;no;no;sì;27;48;6;19
+541;2;Marinetti / Melville;Viale Filippo Tommaso Marinetti;Laurentino;IX;2;no;fermata;41,808317;12,473733;10;no;no;no;no;55;35;8;2
+542;2;Gregorio VII / Pio XI;Piazza Pio Undicesimo;Aurelio Sud;XIII;2;no;fermata;41,893838;12,437042;20;no;sì;no;sì;34;26;12;28
+543;2;Val Cannuta / Conforti;Via di Val Cannuta;Val Cannuta;XIII;2;no;fermata;41,897072;12,409858;10;no;no;no;no;50;23;18;8
+544;2;Fontanella Borghese;Largo della Fontanella di Borghese;Centro Storico;I;2;no;fermata;41,903597;12,476968;28;no;no;no;sì;10;7;27;56
+545;2;Via Orazio Raimondo;Via Orazio Raimondo;Romanina;VII;2;no;strada;41,847727;12,597404;10;sì;sì;no;no;20;25;42;13
+546;2;Via Marsala;Via Marsala;XX Settembre;I;2;no;strada;41,898831;12,508003;14;no;sì;no;sì;8;15;44;33
+547;2;Oderisi da Gubbio / Grimaldi;Via Oderisi da Gubbio;Marconi;XI;2;no;fermata;41,865715;12,465505;24;no;no;no;sì;17;51;11;21
+548;2;Emo;Via Angelo Emo;Eroi;I;2;no;fermata;41,906738;12,449068;28;no;no;sì;sì;44;16;9;31
+549;2;Vigna Murata / Di Bonaiuto;Via di Vigna Murata;Villaggio Giuliano;IX;2;no;fermata;41,82633;12,492235;10;no;no;no;sì;45;27;20;8
+550;2;Auditorium;Viale Pietro De Coubertin;Villaggio Olimpico;II;1;sì;strada;41,929792;12,474597;10;no;no;sì;sì;46;16;26;12
+551;2;Barzilai / Scimonelli;Via Salvatore Barzilai;Romanina;VII;2;no;fermata;41,840614;12,598896;10;sì;no;no;no;31;44;11;13
+552;2;Casilina / Eriche;Via Casilina;Torrespaccata;VII;2;no;fermata;41,869752;12,583077;12;no;no;no;no;65;24;4;7
+553;2;Porta Portese;Piazzale Portuense;Trastevere;I;2;no;fermata;41,883813;12,474315;18;no;sì;no;sì;60;11;13;16
+554;2;Giordani I. / Trivento;Via Igino Giordani;Casal Bruciato;IV;2;no;fermata;41,907085;12,56399;10;no;sì;no;no;31;48;12;8
+555;2;Sanniti;Via dei Volsci;San Lorenzo;II;2;sì;strada;41,898645;12,516535;22;no;no;sì;sì;23;19;27;31
+556;2;Mar Rosso / Stadio;Via Mar Rosso;Ostia Sud;X;2;no;fermata;41,732845;12,300703;10;sì;no;no;no;33;48;6;13
+557;2;Via Albenga;Via Albenga;Appio;VII;2;no;strada;41,878566;12,514788;22;no;no;no;no;38;23;15;24
+558;2;Talli;Via Virgilio Talli;Serpentara;III;2;sì;strada;41,964406;12,524162;10;no;no;sì;sì;41;35;14;10
+559;2;Borghesiana;Via Casilina;Borghesiana;VI;2;no;fermata;41,863947;12,670793;10;sì;no;no;no;35;39;6;19
+560;2;Casilina / Tor de' Schiavi;Via Casilina;Centro Direzionale Centocelle;V;2;no;fermata;41,87455;12,562282;12;no;no;no;sì;52;32;6;9
+561;2;Via Valentino Mazzola;Via Valentino Mazzola;Grottaperfetta;VIII;2;no;strada;41,831577;12,511599;10;no;no;no;sì;26;35;28;12
+562;2;Galbani / Rech;Viale Egidio Galbani;Casal de' Pazzi;IV;2;no;fermata;41,929422;12,562328;10;no;no;no;sì;41;29;20;11
+563;2;Via Fiume Bianco;Via Fiume Bianco;Torrino;IX;2;no;strada;41,814074;12,44165;10;no;sì;no;no;29;44;14;13
+564;2;Tor Sapienza / Rucellai;Via di Tor Sapienza;Tor Sapienza;V;2;no;fermata;41,896683;12,591818;10;no;no;no;no;24;21;45;10
+565;2;Torrenova / Bitonto;Via di Torrenova;Torre Angela;VI;2;no;fermata;41,884961;12,619225;10;sì;no;no;no;29;52;9;10
+566;2;Salaria Somalia;Via Salaria;Villa Ada;II;2;sì;strada;41,935764;12,508638;16;no;sì;sì;sì;31;34;14;22
+567;2;Via Portuense;Via Portuense;Portuense;XI;2;no;strada;41,865117;12,45887;12;no;no;no;no;19;31;30;20
+568;2;Via Achille Benedetti;Via Achille Benedetti;Pietralata;IV;2;no;strada;41,911485;12,544705;16;no;no;no;sì;18;30;34;18
+569;2;Via Pagoda Bianca;Via Pagoda Bianca;Torrino;IX;2;no;strada;41,809497;12,431485;10;no;no;no;no;31;39;19;11
+570;2;Largo Preneste;Largo Preneste;Torpignattara;V;2;no;strada;41,893191;12,540784;20;no;sì;no;sì;68;18;4;10
+571;2;Metro Jonio;Via del Gran Paradiso;Tufello;III;1;no;metro;41,947265;12,527813;22;no;sì;sì;sì;57;26;8;8
+572;2;Boccea / Quartaccio;Via di Boccea;Fogaccia;XIII;2;no;fermata;41,913923;12,387917;10;no;no;no;no;67;13;6;14
+573;2;Viale delle Mura Gianicolensi;Viale delle Mura Gianicolensi;Gianicolense;XII;2;no;strada;41,883503;12,463112;12;no;no;no;no;26;31;12;31
+574;2;Prenestina / Prampolini;Via Bruno Visentini;Centocelle;V;2;no;fermata;41,895315;12,570772;12;no;sì;no;sì;62;19;17;2
+575;2;Via Gregorio Undicesimo;Via Gregorio Undicesimo;Val Cannuta;XIII;2;no;strada;41,898709;12,418223;10;no;no;no;sì;19;37;29;16
+576;2;Via di Torre Argentina;Via di Torre Argentina;Centro Storico;I;2;no;strada;41,897871;12,476426;26;no;no;no;no;18;9;25;48
+577;2;Rezzato / Sabbioneta;Via Rezzato;Castelluccia;XIV;2;no;fermata;41,95134;12,37852;10;sì;no;no;no;46;40;2;12
+578;2;Nomentana / Val d'Ossola;Via Nomentana Nuova;Sacco Pastore;III;2;no;fermata;41,93381;12,530232;22;no;sì;sì;sì;39;33;8;20
+579;2;Via Archimede;Via Archimede;Parioli;II;2;no;strada;41,924316;12,480307;18;no;no;no;no;20;30;19;30
+580;2;Resistenza / Grani;Viale dei Caduti Per La Resistenza;Spinaceto;IX;2;no;fermata;41,782997;12,441397;10;sì;no;no;no;36;44;7;13
+581;2;Collatina / Tor Sapienza;Via Collatina;Omo;V;2;no;fermata;41,904803;12,59579;10;no;no;no;sì;50;23;19;7
+582;2;Via Achille Campanile;Via Achille Campanile;Laurentino;IX;2;no;strada;41,817184;12,482565;12;no;sì;no;sì;42;23;27;8
+583;2;Tiburtina / Tor Cervara;Via Tiburtina;San Basilio;IV;2;no;fermata;41,932657;12,587122;10;no;no;no;no;48;4;36;12
+584;2;Via dei Colli della Farnesina;Via dei Colli della Farnesina;Farnesina;XV;2;no;strada;41,940125;12,460143;10;no;no;no;no;17;40;23;20
+585;2;Via delle Quinqueremi;Via delle Quinqueremi;Ostia Sud;X;2;no;strada;41,723514;12,295822;12;sì;sì;no;sì;18;26;49;7
+586;2;Viale Oceania;Viale Oceania;Eur;IX;2;no;strada;41,828461;12,463365;14;no;no;no;sì;70;4;17;9
+587;2;Casilina / Tor Bella Monaca;Via Casilina;Torre Angela;VI;2;no;fermata;41,863058;12,639482;12;sì;no;no;no;53;27;14;5
+588;2;Via Prospero Santacroce;Via Prospero Santacroce;Val Cannuta;XIII;2;no;strada;41,906633;12,42126;12;no;no;no;no;4;63;13;20
+589;2;Via San Marino;Via San Marino;Trieste;II;2;no;strada;41,920977;12,511428;18;no;no;no;no;19;29;24;28
+590;2;Via del Mascherino;Via del Mascherino;Prati;I;2;no;strada;41,903585;12,458632;20;no;no;no;no;13;12;23;53
+591;2;Arco di Travertino / Tuscolana;Via dell'Arco di Travertino;Tuscolano Sud;VII;2;no;fermata;41,868718;12,537362;20;no;sì;no;sì;69;14;8;9
+592;2;Cassia / Sesto Miglio;Via Cassia;Tomba di Nerone;XV;2;no;fermata;41,967437;12,439547;10;no;no;no;sì;21;47;12;19
+593;2;Via Galazia;Via Galazia;Appio;VII;2;no;strada;41,87619;12,507207;18;no;no;no;no;19;46;11;24
+594;2;Fracassini;Lungotevere Flaminio;Flaminio;II;2;sì;strada;41,92335;12,468245;16;no;sì;no;sì;21;24;21;34
+595;2;Ragusa;Piazza Ragusa;Tuscolano Nord;VII;2;no;fermata;41,881658;12,523207;22;no;sì;no;sì;32;29;16;22
+596;2;Boccea / Framura;Via di Boccea;Fogaccia;XIII;2;no;fermata;41,909378;12,402605;10;no;no;no;no;58;26;8;8
+597;2;Valle Aurelia / Gandino;Viale di Valle Aurelia;Aurelio Nord;XIII;2;no;fermata;41,902318;12,437785;18;no;no;no;no;56;23;7;15
+598;2;Centocelle / Menas;Via di Centocelle;Centro Direzionale Centocelle;V;2;no;fermata;41,866272;12,553325;12;no;no;no;no;15;45;19;20
+599;2;Oceano Atlantico / Colombo;Viale dell'Oceano Atlantico;Laurentino;IX;2;no;fermata;41,818343;12,46434;10;no;no;sì;sì;54;20;20;6
+600;2;Torrenova / Casetta Mistica;Via di Torrenova;Torre Angela;VI;2;no;fermata;41,875908;12,619113;10;sì;no;no;no;24;52;9;16
+601;2;Cassia / San Godenzo;Via Cassia;Tomba di Nerone;XV;2;no;fermata;41,960033;12,452652;10;no;no;no;sì;26;39;23;12
+602;2;Via Casal Tidei;Via Casal Tidei;San Basilio;IV;2;no;strada;41,94256;12,576464;10;no;no;no;no;19;44;24;13
+603;2;Via Maso Finiguerra;Via Maso Finiguerra;Barcaccia;VII;2;no;strada;41,8421;12,608179;10;sì;no;no;no;23;56;5;16
+604;2;Romanisti / Cicconetti;Viale dei Romanisti;Torrespaccata;VII;2;no;fermata;41,865287;12,58203;10;no;no;no;sì;43;39;11;7
+605;2;Consalvi;Piazzale Cardinal Consalvi;Flaminio;II;2;sì;strada;41,934502;12,467664;12;no;sì;no;sì;42;26;10;22
+606;2;Via della Tenuta di Sant'Agata;Via della Tenuta di Sant'Agata;Trionfale;XIV;2;no;strada;41,939312;12,429531;12;no;no;no;no;27;39;19;15
+607;2;Somalia / Mascagni;Viale Somalia;Trieste;II;2;no;fermata;41,934423;12,51936;16;no;sì;no;no;29;35;15;21
+608;2;Via Matteo Bandello;Via Matteo Bandello;Tufello;III;2;no;strada;41,945916;12,542368;12;no;no;no;sì;30;22;33;15
+609;2;Via Mar Giallo;Via Mar Giallo;Ostia Sud;X;2;no;strada;41,735602;12,295639;10;sì;no;no;no;15;50;15;20
+610;2;Tedone;Via Gaetano Scorza;Vallerano Castel di Leva;IX;2;no;fermata;41,794718;12,490037;10;sì;sì;no;sì;28;57;9;7
+611;2;Nomentana / Sant'Agnese;Via Nomentana;Trieste;II;2;no;fermata;41,922993;12,51948;16;no;sì;no;sì;51;17;16;16
+612;2;Fratelli Lumiere;Via Giovanni Conti;Val Melaina;III;2;sì;strada;41,957884;12,535215;10;no;no;sì;no;35;46;15;5
+613;2;Ospedale Pertini;Via dei Monti Tiburtini;Tiburtino Nord;IV;2;sì;strada;41,918482;12,539868;10;no;no;no;no;85;6;7;3
+614;2;Via Paestum;Via Paestum;Appio-Claudio;VII;2;no;strada;41,856806;12,551451;10;no;no;no;no;16;63;7;14
+615;2;Viale Alessandrino;Viale Alessandrino;Alessandrina;V;2;no;strada;41,887863;12,576619;10;no;no;no;sì;44;47;6;3
+616;2;Trionfale / Ciampoli;Via Trionfale;Ottavia;XIV;2;no;fermata;41,95803;12,412495;10;no;no;no;sì;50;25;15;10
+617;2;Fidene;Via Incisa Val d'Arno;Fidene;III;1;sì;treno;41,97913;12,508845;10;no;sì;no;sì;83;12;2;3
+618;2;Riserva Grande / Cusino;Via della Riserva Grande;Castelluccia;XIV;2;no;fermata;41,947332;12,374477;10;sì;sì;no;no;53;38;2;6
+619;2;Via Cesare De Fabritiis;Via Cesare De Fabritiis;Medaglie d' Oro;XIV;2;no;strada;41,90915;12,437976;10;no;sì;no;sì;24;55;9;12
+620;2;Via Giangiorgio Trissino;Via Giangiorgio Trissino;Monte Sacro Alto;III;2;no;strada;41,944335;12,558989;12;no;no;no;no;7;57;12;24
+621;2;Carnaro;Viale Carnaro;Monte Sacro;III;2;no;fermata;41,939775;12,532293;18;no;no;no;sì;49;28;8;15
+622;2;Stazione Gemelli;Via Giuseppe Moscati;Pineto;XIV;1;no;treno;41,927945;12,42865;10;no;sì;no;sì;63;8;16;13
+623;2;Vigna Murata / Casale Solaro;Via di Vigna Murata;Cecchignola;IX;2;no;fermata;41,8264;12,50074;10;no;no;no;sì;43;23;20;14
+624;2;Via Silvestro Lega;Via Silvestro Lega;Acilia Sud;X;2;no;strada;41,77996;12,363741;10;sì;no;no;sì;24;41;16;19
+625;2;Bravetta / Scrovegni;Via di Bravetta;Buon Pastore;XII;2;no;fermata;41,872498;12,422615;10;no;no;no;sì;38;36;16;9
+626;2;C.Ne Ostiense / Caffaro;Circonvallazione Ostiense;Garbatella;VIII;2;no;fermata;41,86703;12,48551;24;no;sì;sì;sì;36;29;18;17
+627;2;Via Anton Domenico Gabbiani;Via Anton Domenico Gabbiani;Torre Angela;VI;2;no;strada;41,872469;12,627289;10;sì;no;no;no;26;59;6;8
+628;2;Medaglie d'Oro / Montezemolo;Viale delle Medaglie d'Oro;Eroi;XIV;2;no;fermata;41,910443;12,44676;16;no;no;no;sì;26;30;13;31
+629;2;Corso Regina Maria Pia;Corso Regina Maria Pia;Ostia Sud;X;2;no;strada;41,729428;12,284716;12;sì;no;no;sì;20;39;13;29
+630;2;Via Paolo Savi;Via Paolo Savi;Torre Maura;VI;2;no;strada;41,872289;12,599574;10;no;no;no;no;30;50;9;12
+631;2;Lungotevere degli Inventori;Lungotevere degli Inventori;Pian Due Torri;XI;2;no;strada;41,86116;12,46846;18;no;sì;no;sì;25;39;12;24
+632;2;Via dell'Imbrecciato;Via dell'Imbrecciato;Portuense;XI;2;no;strada;41,848378;12,446567;10;no;no;no;sì;40;31;18;11
+633;2;Via Umberto Natale Bertoletti;Via Umberto Natale Bertoletti;Acilia Sud;X;2;no;strada;41,77338;12,346883;10;sì;no;no;no;29;47;18;6
+634;2;Via degli Orti della Magliana;Via degli Orti della Magliana;Trullo;XI;2;no;strada;41,844085;12,428544;10;no;no;no;no;7;75;5;13
+635;2;Bettini / Enriquez;Via Amalia Bettini;Serpentara;III;2;no;fermata;41,964452;12,529442;10;no;sì;sì;no;62;32;4;3
+636;2;Via Ambrogio Traversari;Via Ambrogio Traversari;Gianicolense;XII;2;no;strada;41,877333;12,464655;20;no;no;no;sì;46;19;13;21
+637;2;Morandi / Carra';Viale Giorgio Morandi;Tor Sapienza;V;2;no;fermata;41,899027;12,58516;10;no;no;no;no;54;30;10;7
+638;2;Viale Ave Ninchi;Viale Ave Ninchi;Casal Boccone;III;2;no;strada;41,952033;12,562114;10;no;sì;no;sì;13;29;56;1
+639;2;Via Metaponto;Via Metaponto;Appio;VII;2;no;strada;41,882272;12,505266;18;no;no;no;no;26;28;15;31
+640;2;Pievebovigliana;Via Pievebovigliana;San Basilio;IV;2;no;fermata;41,938805;12,587635;10;no;no;no;no;42;52;5;1
+641;2;Via Davide Campari;Via Davide Campari;Tor Tre Teste;V;2;no;strada;41,888155;12,586226;10;no;no;no;no;11;48;29;12
+642;2;Massa Carrara;Piazza Massa Carrara;Nomentano;II;2;sì;strada;41,918162;12,525166;16;no;no;no;no;17;40;18;24
+643;2;Orafi / Maggiolini;Via degli Orafi;Giardinetti-Tor Vergata;VI;2;no;fermata;41,861162;12,60849;10;sì;no;no;no;25;52;10;14
+644;2;Via Casilina (Alessandrina);Via Casilina;Alessandrina;V;2;no;strada;41,873306;12,572697;12;no;no;no;sì;24;56;8;12
+645;2;Via Alfonso Gallo;Via Alfonso Gallo;Ottavia;XIV;2;no;strada;41,959292;12,403787;10;no;no;no;no;25;49;8;17
+646;2;Brunetti;Via Rita Brunetti;Vallerano Castel di Leva;IX;2;no;fermata;41,787918;12,490122;10;sì;sì;sì;sì;76;24;0;1
+647;2;Fiorentini F. / Zincone;Via Filippo Fiorentini;Casal Bruciato;IV;2;no;fermata;41,909233;12,55604;10;no;no;no;no;44;23;27;7
+648;2;Via Ida Baccini;Via Ida Baccini;Casal Boccone;III;2;no;strada;41,957586;12,547291;10;no;no;no;no;35;35;11;19
+649;2;Forte Bravetta;Via di Bravetta;Buon Pastore;XII;2;no;fermata;41,86691;12,423262;10;no;sì;no;sì;57;28;4;11
+650;2;Laurentina / Linati;Via Laurentina;Laurentino;IX;2;no;fermata;41,804998;12,48331;10;no;sì;no;sì;57;11;17;15
+651;2;Piazza Vincenzo Simoncelli;Piazza Vincenzo Simoncelli;Barcaccia;VII;2;no;strada;41,837733;12,60564;10;sì;sì;no;no;15;60;4;20
+652;2;Castani / Gelsi;Via dei Castani;Centocelle;V;2;no;fermata;41,888773;12,565207;20;no;no;no;no;27;43;8;22
+653;2;Casilina / Casale Finocchio;Via Casilina;Borghesiana;VI;2;no;fermata;41,863437;12,691002;10;sì;no;no;sì;19;42;15;23
+654;2;Ospedale San Pietro;Via Cassia;Tomba di Nerone;XV;2;sì;strada;41,962812;12,447882;10;no;no;no;sì;35;35;19;11
+655;2;Via di Santa Croce In Gerusalemme;Via di Santa Croce In Gerusalemme;Esquilino;I;2;no;strada;41,890698;12,511305;20;no;no;no;sì;36;18;17;29
+656;2;Via Domenico Jachino;Via Domenico Jachino;Torrino;IX;2;no;strada;41,809974;12,447179;10;no;no;no;no;29;42;13;17
+657;2;Oceano Pacifico / Avignone;Viale dell'Oceano Pacifico;Eur;IX;2;no;fermata;41,822018;12,459177;10;no;no;sì;no;50;11;29;11
+658;2;Acilia / Prato Cornelio;Via di Acilia;Acilia Sud;X;2;no;fermata;41,77671;12,36932;10;sì;no;no;no;41;38;5;17
+659;2;Riserva Grande / Menguzzato;Via della Riserva Grande;Castelluccia;XIV;2;no;fermata;41,943397;12,371812;10;sì;no;no;no;63;29;2;5
+660;2;Via Bartolomeo Centogatti;Via Bartolomeo Centogatti;Quadraro;V;2;no;strada;41,878914;12,53662;12;no;no;no;no;7;53;19;21
+661;2;Marx / Hegel;Viale Marx;Casal de' Pazzi;IV;2;no;fermata;41,936718;12,558718;10;no;sì;no;no;37;36;12;15
+662;2;Val Cannuta / Ago;Via di Val Cannuta;Val Cannuta;XIII;2;no;fermata;41,893654;12,403657;10;no;sì;no;no;51;38;9;2
+663;2;Via Rodolfo Fumagalli;Via Rodolfo Fumagalli;Torre Angela;VI;2;no;strada;41,868344;12,618217;10;sì;no;no;no;11;51;25;14
+664;2;Via Firmico Materno;Via Firmico Materno;Medaglie d' Oro;XIV;2;no;strada;41,915025;12,436705;10;no;sì;no;sì;4;57;11;28
+665;2;Via Edoardo Bassini;Via Edoardo Bassini;Colli Portuensi;XII;2;no;strada;41,868848;12,439966;10;no;no;no;sì;15;48;23;15
+666;2;Via Antonio degli Effetti;Via Antonio degli Effetti;Latino;VII;2;no;strada;41,874429;12,517735;20;no;no;no;no;13;48;10;29
+667;2;Via Filippo Ermini;Via Filippo Ermini;Aurelio Nord;XIII;2;no;strada;41,899326;12,437009;20;no;no;no;no;50;21;9;20
+668;2;Pilsudski;Piazzale del Parco della Rimembranza;Villaggio Olimpico;II;2;sì;strada;41,928967;12,482604;16;no;sì;sì;sì;40;16;20;24
+669;2;Viale Manlio Gelsomini;Viale Manlio Gelsomini;Aventino;I;2;no;strada;41,879744;12,48182;16;no;sì;no;sì;40;20;20;20
+670;2;Fiume Giallo / Civico 257;Via Fiume Giallo;Torrino;IX;2;no;fermata;41,814217;12,433076;10;no;no;no;no;46;34;13;7
+671;2;Via Paolo di Dono;Via Paolo di Dono;Tre Fontane;VIII;2;no;strada;41,829386;12,494939;10;no;no;no;no;28;15;42;15
+672;2;Torrevecchia / Torriglia;Via di Torrevecchia;Fogaccia;XIII;2;no;fermata;41,913568;12,405608;10;no;sì;no;no;42;42;5;10
+673;2;Carucci;Via Mario Carucci;Cecchignola;IX;2;no;fermata;41,799128;12,490468;10;no;sì;no;sì;41;1;55;3
+674;2;Merulana / Mecenate;Via Merulana;Esquilino;I;2;no;fermata;41,893098;12,501218;20;no;no;no;sì;19;21;18;42
+675;2;Via dei Quintili;Via dei Quintili;Quadraro;V;2;no;strada;41,871028;12,546389;10;no;no;sì;no;16;54;16;14
+676;2;Silone / Vergani;Viale Ignazio Silone;Laurentino;IX;2;no;fermata;41,812935;12,473065;10;no;no;no;no;42;38;17;3
+677;2;Via dell'Uva;Via dell'Uva;Alessandrina;V;2;no;strada;41,879864;12,580617;10;no;no;no;no;21;52;14;13
+678;2;Trionfale;Via Trionfale;Medaglie d' Oro;XIV;2;sì;strada;41,93434;12,439395;12;no;no;no;no;48;32;7;13
+679;2;Lorenzo il Magnifico;Via Giovanni da Procida;Nomentano;II;2;sì;strada;41,912198;12,525093;24;no;no;no;no;33;27;17;23
+680;2;Borghesiana / Petralia Sottana;Via Borghesiana;Borghesiana;VI;2;no;fermata;41,86831;12,674433;10;sì;no;no;no;27;57;6;10
+681;2;Gregorio VII / Villa Carpegna;Via Gregorio Settimo;Aurelio Sud;XIII;2;no;fermata;41,894733;12,430163;20;no;sì;no;sì;39;23;19;19
+682;2;Ostiense / Mercati Generali;Via Ostiense;Ostiense;VIII;2;no;fermata;41,871723;12,480193;20;no;no;sì;sì;22;26;17;34
+683;2;Via Cristoforo Colombo;Via Cristoforo Colombo;Eur;IX;2;no;strada;41,826546;12,46901;12;no;no;no;sì;84;1;13;3
+684;2;Via Libero Leonardi;Via Libero Leonardi;Osteria del Curato;VII;2;no;strada;41,851766;12,59401;10;no;no;no;no;8;60;22;10
+685;2;Battistini / Lucio II;Via Mattia Battistini;Val Cannuta;XIV;2;no;fermata;41,907883;12,41711;18;no;sì;no;no;63;25;5;6
+686;2;Circonvallazione Gianicolense (Gianicolense);Circonvallazione Gianicolense;Gianicolense;XII;2;no;strada;41,871104;12,457109;22;no;no;no;sì;48;24;7;21
+687;2;Via Andrea Verga;Via Andrea Verga;Primavalle;XIV;2;no;strada;41,932947;12,415587;10;no;no;no;no;20;44;28;7
+688;2;Via Alberese;Via Alberese;Trullo;XI;2;no;strada;41,850199;12,439266;10;no;no;no;no;35;49;7;9
+689;2;Tenuta Torrenova / San Gaudenzio;Via della Tenuta di Torrenova;Giardinetti-Tor Vergata;VI;2;no;fermata;41,858367;12,616513;10;sì;no;no;sì;34;43;16;7
+690;2;Clivo delle Mura Vaticane;Clivo delle Mura Vaticane;Eroi;I;2;no;strada;41,903595;12,446456;18;no;no;no;sì;39;23;9;29
+691;2;Via dei Frassini;Via dei Frassini;Centocelle;V;2;no;strada;41,879584;12,567936;20;no;no;no;no;30;38;11;21
+692;2;Largo Montalto delle Marche;Largo Montalto delle Marche;Serpentara;III;2;no;strada;41,985857;12,512558;10;no;no;no;no;30;47;9;15
+693;2;Via Fanfulla da Lodi;Via Fanfulla da Lodi;Torpignattara;V;2;no;strada;41,890952;12,530092;20;no;sì;no;sì;32;37;9;22
+694;2;Via Renzo Bertani;Via Renzo Bertani;Spinaceto;IX;2;no;strada;41,775608;12,440619;10;sì;no;no;no;29;49;10;11
+695;2;Via della Stazione Tuscolana;Via della Stazione Tuscolana;Tuscolano Nord;VII;2;no;strada;41,884764;12,525479;10;no;no;no;sì;11;48;20;22
+696;2;San Luca Evangelista;Via Roberto Malatesta;Torpignattara;V;2;no;fermata;41,887633;12,53776;22;no;no;no;no;23;36;13;28
+697;2;Ponte Testaccio;Largo Giovanni Battista Marzi;Testaccio;I;2;no;fermata;41,876052;12,471285;12;no;sì;no;sì;36;19;10;35
+698;2;Via Fiuggi;Via Fiuggi;Casilino;V;2;no;strada;41,889542;12,559712;20;no;no;no;no;29;37;16;18
+699;2;Lungotevere Sassia / San Spirito;Lungotevere In Sassia;Prati;I;2;no;fermata;41,900667;12,462927;22;no;sì;no;sì;47;5;23;24
+700;2;Forte Trionfale;Via del Forte Trionfale;Medaglie d' Oro;XIV;2;no;fermata;41,937427;12,433273;10;no;no;no;no;48;19;22;11
+701;2;Baffigo / Mastrangelo;Via Domenico Baffigo;Ostia Nord;X;2;no;fermata;41,739375;12,255055;10;sì;no;no;sì;38;42;15;5
+702;2;Via Giorgio Zoega;Via Giorgio Zoega;Buon Pastore;XII;2;no;strada;41,876467;12,432012;10;no;no;no;sì;32;26;31;11
+703;2;Via Giuseppe Trabacchi;Via Giuseppe Trabacchi;Giardinetti-Tor Vergata;VI;2;no;strada;41,856087;12,60326;10;sì;sì;no;sì;21;55;15;9
+704;2;Via dei Monti di Pietralata;Via dei Monti di Pietralata;Pietralata;IV;2;no;strada;41,923463;12,531507;10;no;no;no;no;30;33;26;11
+705;2;Via Peccioli;Via Peccioli;Val Melaina;III;2;no;strada;41,947287;12,511905;10;no;no;no;sì;24;46;16;14
+706;2;Monti;Piazza della Madonna dei Monti;Esquilino;I;2;sì;strada;41,894919;12,490704;28;no;no;no;no;19;10;28;42
+707;2;Via Silicella;Via Silicella;Torre Maura;VI;2;no;strada;41,864018;12,598717;10;no;no;no;no;29;41;12;18
+708;2;Grottarossa / Stefanini;Via di Grottarossa;Grottarossa Ovest;XV;2;no;fermata;41,972843;12,448155;10;no;no;no;no;65;25;7;3
+709;2;Bufalotta / Scuola;Via della Bufalotta;Casal Boccone;III;2;no;fermata;41,963587;12,548692;10;no;no;no;no;52;9;31;9
+710;2;Bufalotta / Dalmistro;Via della Bufalotta;Casal Boccone;III;2;no;fermata;41,968707;12,55013;10;no;no;no;no;37;39;12;11
+711;2;Fosso Santa Maura / Rondini;Via del Fosso di Santa Maura;Torre Maura;VI;2;no;fermata;41,85719;12,596402;10;no;sì;no;sì;59;28;8;5
+712;2;Gregorio VII / San Damaso;Via Gregorio Settimo;Aurelio Sud;XIII;2;no;fermata;41,89566;12,4449;20;no;sì;no;sì;29;23;16;32
+713;2;Via Filottrano;Via Filottrano;San Basilio;IV;2;no;strada;41,938892;12,579545;10;no;no;no;no;30;52;8;10
+714;2;Via Greve;Via Greve;Pian Due Torri;XI;2;no;strada;41,842872;12,458136;10;no;sì;sì;sì;23;48;15;14
+715;2;Rezzato / Cislago;Via Rezzato;Castelluccia;XIV;2;no;fermata;41,955282;12,38196;10;sì;no;no;no;50;44;2;5
+716;2;Via Abruzzi;Via Abruzzi;Salario;II;2;no;strada;41,910384;12,491561;20;no;no;no;sì;29;5;39;28
+717;2;Via Armando Lodolini;Via Armando Lodolini;Santa Maria della Pietà;XIV;2;no;strada;41,955476;12,400252;10;no;no;no;no;30;35;29;7
+718;2;Corso Vittorio Emanuele / Tassoni;Corso Vittorio Emanuele Secondo;Centro Storico;I;2;no;fermata;41,898943;12,467087;28;no;no;sì;sì;29;11;19;42
+719;2;Londra;Viale Londra;Grottaperfetta;VIII;2;no;fermata;41,841702;12,512185;10;no;no;no;no;31;28;29;12
+720;2;Farnesina;Piazzale della Farnesina;Foro Italico;XV;2;sì;strada;41,936529;12,45904;10;no;no;no;no;31;0;66;3
+721;2;Via Montemonaco;Via Montemonaco;San Basilio;IV;2;no;strada;41,944377;12,571626;10;no;no;sì;no;13;55;18;15
+722;2;Via Laurentina;Via Laurentina;Cecchignola;IX;2;no;strada;41,810986;12,487637;10;no;no;no;sì;53;18;15;14
+723;2;Platina;Via Bartolomeo Platina;Latino;VII;2;no;fermata;41,86941;12,516908;10;no;no;no;no;16;48;10;26
+724;2;Tintoretto / Gozzoli;Viale del Tintoretto;Tre Fontane;VIII;2;no;fermata;41,833843;12,489167;10;no;no;no;no;32;15;46;6
+725;2;Via Augusto Conti;Via Augusto Conti;Trionfale;XIV;2;no;strada;41,947507;12,425611;10;no;no;no;no;20;63;5;11
+726;2;Pavese / Scotellaro;Viale Cesare Pavese;Laurentino;IX;2;no;fermata;41,817605;12,474883;10;no;no;no;no;22;43;22;14
+727;2;Via Villa di Faonte;Via Villa di Faonte;Val Melaina;III;2;no;strada;41,951171;12,540441;10;no;no;no;no;16;37;33;14
+728;2;Santa Maria Maggiore;Piazza di Santa Maria Maggiore;Esquilino;I;1;sì;strada;41,897193;12,499076;28;no;no;no;sì;21;13;17;49
+729;2;Romagnoli / Garessio;Via del Mare;Acilia Nord;X;2;no;fermata;41,782265;12,356673;10;sì;no;no;sì;60;22;12;6
+730;2;Via di Vallelunga;Via di Vallelunga;Fogaccia;XIII;2;no;strada;41,90813;12,391488;10;no;no;no;no;26;54;5;15
+731;2;Via Trionfale;Via Trionfale;Medaglie d' Oro;XIV;2;no;strada;41,927905;12,446325;10;no;sì;no;no;31;41;10;19
+732;2;Via Calvi;Via Calvi;Ostia Sud;X;2;no;strada;41,727364;12,289712;10;sì;no;no;sì;14;53;9;24
+733;2;Via Quinto Publicio;Via Quinto Publicio;Don Bosco;VII;2;no;strada;41,85657;12,576929;10;no;sì;no;no;20;26;49;5
+734;2;Via dei Granai di Nerva;Via dei Granai di Nerva;Grottaperfetta;VIII;2;no;strada;41,833754;12,507083;10;no;no;no;no;25;38;18;20
+735;2;Santa Susanna;Largo di Santa Susanna;XX Settembre;I;2;sì;strada;41,904369;12,494012;32;no;no;no;sì;37;2;38;23
+736;2;Via Val Santerno;Via Val Santerno;Conca d'Oro;III;2;no;strada;41,94161;12,526234;22;no;sì;no;sì;45;31;7;17
+737;2;Via delle Capannelle;Via delle Capannelle;Quarto Miglio;VII;2;no;strada;41,83156;12,573827;10;no;sì;no;no;71;14;6;9
+738;2;Via Castroregio;Via Castroregio;Quarto Miglio;VII;2;no;strada;41,830949;12,566656;10;no;no;no;no;58;23;15;4
+739;2;San Severina;Via Santa Severina;Quarto Miglio;VII;2;no;fermata;41,832088;12,559598;10;no;no;no;no;32;36;23;9
+740;2;Taurianova / Oppido Mamertina;Via Taurianova;Quarto Miglio;VII;2;no;fermata;41,836952;12,556072;10;no;no;no;sì;29;42;12;17
+741;2;Via Menofilo;Via Menofilo;Pignatelli;VII;2;no;strada;41,840702;12,54935;10;no;no;no;sì;21;35;22;21
+742;2;Quarto Miglio / Appia;Via Al Quarto Miglio;Pignatelli;VII;2;no;fermata;41,84462;12,550053;12;no;no;no;no;37;30;11;22
+743;2;Appia Pignatelli / Carvilii;Via Appia Pignatelli;Pignatelli;VII;2;no;fermata;41,841703;12,543145;10;no;no;no;sì;44;33;9;14
+744;2;Via di San Paolo della Croce;Via di San Paolo della Croce;Zona Archeologica;I;2;no;strada;41,886266;12,492521;10;no;no;no;sì;51;9;17;23
+745;2;Fontanile Carcaricola / Caproni;Via del Fontanile di Carcaricola;Giardinetti-Tor Vergata;VI;2;no;fermata;41,8529;12,609377;10;sì;sì;no;sì;50;28;16;5
+746;2;Vicolo di Pietra Papa;Vicolo di Pietra Papa;Marconi;XI;2;no;strada;41,867332;12,469779;20;no;sì;no;sì;16;44;17;24
+747;2;Alimena B.;Via Bernardino Alimena;Romanina;VII;2;no;fermata;41,845678;12,609645;10;sì;sì;no;no;24;13;44;20
+748;2;Via Laurentina (Eur);Via Laurentina;Eur;IX;2;no;strada;41,843298;12,480591;10;no;sì;no;sì;23;33;17;27
+749;2;Frascati;Via Frascati;Tuscolano Sud;VII;2;no;fermata;41,865488;12,541812;10;no;sì;sì;sì;24;41;15;20
+750;2;Costamagna;Via Giacomo Costamagna;Tuscolano Sud;VII;2;no;fermata;41,875583;12,530645;18;no;sì;no;sì;13;41;21;26
+751;2;Vigna Murata / Corazzieri;Via di Vigna Murata;Villaggio Giuliano;IX;2;no;fermata;41,825593;12,486797;10;no;no;no;sì;28;30;30;12
+752;2;Via Camporgiano;Via Camporgiano;Tomba di Nerone;XV;2;no;strada;41,976154;12,440407;10;no;no;no;no;4;71;12;14
+753;2;Via Vincenzo Tomassini;Via Vincenzo Tomassini;Primavalle;XIV;2;no;strada;41,928892;12,412599;10;no;no;no;no;0;74;11;15
+754;2;Portuense / Vicolo Clementi;Via Portuense;Trullo;XI;2;no;fermata;41,851033;12,429045;10;no;no;no;no;62;28;6;4
+755;2;Corso Francia / Ponte Flaminio;Ponte Flaminio;Farnesina;XV;2;no;fermata;41,937902;12,471218;10;no;sì;no;sì;45;18;13;24
+756;2;Via Francesco Lemmi;Via Francesco Lemmi;Tuscolano Sud;VII;2;no;strada;41,868758;12,526297;20;no;sì;no;no;27;37;13;23
+757;2;Via Nesazio;Via Nesazio;Tormarancia;VIII;2;no;strada;41,856254;12,507755;10;no;no;no;no;22;41;24;13
+758;2;Carucci / Anagrafe Tributaria;Via Mario Carucci;Cecchignola;IX;2;no;fermata;41,797105;12,486198;10;sì;sì;no;no;47;25;26;2
+759;2;Via dei Baullari;Via dei Baullari;Centro Storico;I;2;no;strada;41,895686;12,471884;28;no;no;sì;sì;21;11;19;50
+760;2;Prati Fiscali / Salaria;Via dei Prati Fiscali;Aeropoprto dell' Urbe;III;2;no;fermata;41,94121;12,507893;10;no;sì;no;sì;67;6;18;9
+761;2;Vicolo Savini;Vicolo Savini;Valco San Paolo;VIII;2;no;strada;41,857082;12,46863;10;no;no;no;sì;31;5;56;8
+762;2;Croce Rossa;Viale del Policlinico;Nomentano;II;2;no;fermata;41,908045;12,504278;24;no;sì;no;sì;44;4;42;10
+763;2;Via Nicola Lombardi;Via Nicola Lombardi;Val Cannuta;XIII;2;no;strada;41,894491;12,418476;10;no;no;no;sì;14;36;33;17
+764;2;Mozart / Sibelius;Via Mozart;Tiburtino Sud;IV;2;no;fermata;41,912182;12,563843;10;no;sì;no;no;40;36;16;8
+765;2;Viale dei Santi Pietro e Paolo;Viale dei Santi Pietro e Paolo;Eur;IX;2;no;strada;41,830639;12,458628;10;no;no;sì;no;37;12;31;19
+766;2;Vigna Murata / Valles;Via di Vigna Murata;Cecchignola;VIII;2;no;fermata;41,827097;12,513498;10;no;no;no;sì;55;17;27;1
+767;2;Via Matera;Via Matera;Tuscolano Nord;VII;2;no;strada;41,882858;12,518069;24;no;sì;no;sì;32;23;17;28
+768;2;Via Laterina;Via Laterina;Fidene;III;2;no;strada;41,975619;12,517257;10;no;no;no;sì;22;60;10;8
+769;2;Via dei Riari;Via dei Riari;Trastevere;I;2;no;strada;41,893211;12,464219;10;no;no;no;sì;21;20;22;37
+770;2;Via Tor de' Cenci;Via Tor de' Cenci;Spinaceto;IX;2;no;strada;41,779301;12,433939;10;sì;no;no;no;26;45;20;9
+771;2;Via di Decima;Via di Decima;Torrino;IX;2;no;strada;41,816259;12,451393;10;no;no;no;no;24;33;32;11
+772;2;Boccea / Galeotti;Via di Boccea;Val Cannuta;XIII;2;no;fermata;41,902497;12,424407;28;no;no;no;no;65;15;7;13
+773;2;Via Siculiana;Via Siculiana;Torre Angela;VI;2;no;strada;41,869391;12,656154;10;sì;no;no;no;27;49;12;12
+774;2;Trastevere / Min. P. Istruzione;Viale di Trastevere;Trastevere;I;2;no;fermata;41,884965;12,47077;28;no;no;no;sì;55;10;14;22
+775;2;Via dei Monti Tiburtini;Via dei Monti Tiburtini;Pietralata;IV;2;no;fermata;41,919783;12,534827;10;no;no;no;no;82;6;11;1
+776;2;Tiburtina / Valerio Massimo;Via Tiburtina;Verano;II;2;no;fermata;41,906152;12,522788;18;no;sì;sì;sì;55;12;19;15
+777;2;Pampanini;Via Gianna Pederzini;Serpentara;III;2;sì;strada;41,970068;12,519751;12;no;no;no;sì;59;26;10;6
+778;2;Gianicolense / Dunant;Circonvallazione Gianicolense;Gianicolense;XII;2;no;fermata;41,87241;12,460677;20;no;sì;no;sì;60;23;5;13
+779;2;Via Arcangelo Ilvento;Via Arcangelo Ilvento;Colli Portuensi;XII;2;no;strada;41,862868;12,447473;10;no;no;no;sì;25;38;24;13
+780;2;Via Andrea Moneta;Via Andrea Moneta;Osteria del Curato;VII;2;no;strada;41,846171;12,589306;10;no;sì;no;no;55;13;27;5
+781;2;Cassia / Bracciano;Via Cassia;Tomba di Nerone;XV;2;no;fermata;41,97385;12,428852;10;no;no;no;sì;37;32;16;14
+782;2;Meattini;Via Francesco Meattini;Osteria del Curato;VII;2;no;fermata;41,849852;12,580867;10;no;sì;no;no;28;47;19;6
+783;2;Via Ragazzi del 99;Via Ragazzi del 99;Villaggio Giuliano;IX;2;no;strada;41,820123;12,492311;10;no;no;no;no;11;23;57;8
+784;2;Tor Cervara / Costi;Via Alessandro Magnasco;Tor Sapienza;V;2;no;fermata;41,909188;12,588406;10;no;no;no;no;56;8;26;10
+785;2;Piazza Giovanni Agnelli;Piazza Giovanni Agnelli;Eur;IX;2;no;strada;41,831384;12,477658;10;no;no;sì;sì;10;8;65;17
+786;2;Via della Farnesina;Via della Farnesina;Farnesina;XV;2;no;strada;41,945988;12,455579;10;no;no;no;no;19;54;20;7
+787;2;Via Castelfidardo;Via Castelfidardo;XX Settembre;I;1;no;strada;41,90643;12,500994;30;no;no;no;sì;36;7;28;30
+788;2;Via Giovanni Battista Canobi;Via Giovanni Battista Canobi;Colli Portuensi;XII;2;no;strada;41,871051;12,447634;18;no;no;no;sì;22;39;11;28
+789;2;Via Degas;Via Degas;Torre Angela;VI;2;no;strada;41,859176;12,654891;10;sì;no;no;no;31;41;21;7
+790;2;Via Gagliano del Capo;Via Gagliano del Capo;Torre Angela;VI;2;no;strada;41,855005;12,651777;10;sì;no;no;no;27;48;10;15
+791;2;Mura Gianicolensi;Viale delle Mura Gianicolensi;Gianicolense;I;2;no;fermata;41,887945;12,4615;10;no;no;no;no;44;21;17;19
+792;2;Via San Giuliano Terme;Via San Giuliano Terme;Trullo;XI;2;no;strada;41,840439;12,434114;10;no;no;no;no;43;44;7;6
+793;2;Via Gabriella degli Esposti;Via Gabriella degli Esposti;Castelluccia;XIV;2;no;strada;41,942002;12,366654;10;sì;no;no;no;33;58;3;7
+794;2;Salaria / Aniene;Via Salaria;Salario;II;2;no;fermata;41,911855;12,497858;26;no;no;no;sì;24;14;28;35
+795;2;Via Prenestina;Via Prenestina;Gordiani;V;2;no;fermata;41,894725;12,557222;24;no;sì;no;sì;39;36;7;19
+796;2;Belli;Piazza Giuseppe Gioachino Belli;Trastevere;I;2;no;fermata;41,890158;12,474415;26;no;sì;no;sì;42;8;18;33
+797;2;Ballarin / Maroso;Viale Aldo Ballarin;Tre Fontane;VIII;2;no;fermata;41,839552;12,492175;10;no;sì;no;no;28;38;28;6
+798;2;Crescenzio / Terenzio;Via Crescenzio;Prati;I;2;no;fermata;41,905763;12,464055;28;no;no;no;sì;19;11;24;46
+799;2;Via dei Salentini;Via dei Salentini;San Lorenzo;II;2;no;strada;41,898619;12,511032;18;no;sì;sì;sì;10;22;42;26
+800;2;Via Luisa Spagnoli;Via Luisa Spagnoli;Ottavia;XIV;2;no;strada;41,960702;12,399117;10;no;no;no;no;33;48;5;14
+801;3;Metro Anagnina;Via Tuscolana;Osteria del Curato;VII;1;no;metro;41,842919;12,585827;28;no;sì;no;sì;91;1;8;0
+802;3;Stazione Prima Porta;Via Felice Cettomai;Labaro;XV;1;no;treno;41,999834;12,492201;16;sì;no;no;no;78;12;5;5
+803;3;Cavalieri;Viale Lina Cavalieri;Serpentara;III;2;sì;strada;41,964474;12,515643;14;no;no;no;sì;55;30;7;8
+804;3;Poggio Verde / Casetta Mattei;Via Poggio Verde;Corviale;XI;2;no;fermata;41,856697;12,41964;14;no;no;no;sì;58;26;5;11
+805;3;Heidelberg;Viale Heidelberg;Giardinetti-Tor Vergata;VI;2;no;fermata;41,856045;12,629523;14;sì;sì;no;sì;76;0;22;2
+806;3;Tor Vergata / Pisoni;Via di Tor Vergata;Giardinetti-Tor Vergata;VI;2;no;fermata;41,851042;12,62645;14;sì;no;no;no;16;4;77;3
+807;3;Monte Cucco;Via di Monte Cucco;Trullo;XI;2;no;fermata;41,841483;12,439785;12;no;no;no;no;59;30;5;6
+808;3;Pisana / Facchinetti;Via della Pisana;Buon Pastore;XII;2;no;fermata;41,875317;12,414033;12;no;no;no;no;45;25;20;10
+809;3;Casalotti / Ormea;Via di Casalotti;Casalotti di Boccea;XIII;2;no;fermata;41,91591;12,369805;12;sì;no;no;no;25;34;22;19
+810;3;Stazione Labaro;Via Flaminia;Labaro;XV;1;no;treno;41,988515;12,494616;14;sì;no;no;sì;80;9;3;8
+811;3;Stazione Centro Rai;Via Carlo Emery;Grottarossa Est;XV;1;no;treno;41,980894;12,493681;14;no;sì;no;no;68;2;27;4
+812;3;Due Ponti;Via Vitorchiano;Grottarossa Est;XV;2;sì;treno;41,95707;12,485396;14;no;sì;no;sì;78;5;12;5
+813;3;Via Cornelia;Via Cornelia;Fogaccia;XIII;2;no;strada;41,904165;12,391381;12;no;no;no;no;36;45;9;10
+814;3;Resistenza / Annarumma;Viale dei Caduti Per La Resistenza;Spinaceto;IX;2;no;fermata;41,792563;12,448022;12;sì;no;no;no;50;27;10;13
+815;3;Stazione La Celsa;Via Flaminia;Labaro;XV;1;no;treno;41,997951;12,496894;14;sì;no;no;no;80;12;4;4
+816;3;Portuense / Casetta Mattei;Via Portuense;Trullo;XI;2;no;fermata;41,850835;12,424242;12;no;no;no;no;56;22;12;10
+817;3;Anagnina / Casale Ferranti;Via Anagnina;Lucrezia Romana;VII;2;no;fermata;41,839468;12,588442;12;no;no;no;sì;75;10;8;6
+818;3;Via Guido Biagi;Via Guido Biagi;Malafede;X;2;no;strada;41,78809;12,378917;10;sì;no;no;no;55;27;12;6
+819;3;Stazione Togliatti;Viale Palmiro Togliatti;Alessandrina;V;1;no;treno;41,903288;12,574784;12;no;no;sì;sì;78;6;9;7
+820;3;Boccea / Casalotti;Via di Boccea;Casalotti di Boccea;XIII;2;no;fermata;41,919663;12,376823;10;sì;no;no;no;27;42;9;21
+821;3;Stazione Saxa Rubra;Via Carlo Emery;Grottarossa Est;XV;1;no;treno;41,974471;12,493133;12;no;no;no;no;95;1;2;2
+822;3;Via Villata;Via Villata;Fogaccia;XIII;2;no;strada;41,900361;12,388298;10;no;no;no;no;24;59;10;7
+823;3;Via Alberto Asquini;Via Alberto Asquini;San Basilio;IV;2;no;strada;41,946732;12,585655;10;no;no;no;no;20;55;7;17
+824;3;Tuozzi;Via Pasquale Tuozzi;San Basilio;IV;2;no;fermata;41,951712;12,582463;14;no;no;no;sì;29;41;13;16
+825;3;Via Carovilli;Via Carovilli;La Rustica;V;2;no;strada;41,911101;12,609039;10;no;no;no;no;36;45;8;11
+826;3;Via dei Monti della Valchetta;Via dei Monti della Valchetta;Labaro;XV;2;no;strada;41,993338;12,486753;10;sì;no;no;no;36;42;12;11
+827;3;Via Nerviano;Via Nerviano;Santa Maria della Pietà;XIV;2;no;strada;41,946395;12,388664;10;no;no;no;no;17;61;6;16
+828;3;Stazione Ipogeo degli Ottavi;Via Trionfale;Ottavia;XIV;2;no;fermata;41,967846;12,408575;10;no;no;no;sì;65;22;9;5
+829;3;Poggio Verde / Tabacchi;Via Poggio Verde;Corviale;XI;2;no;fermata;41,85184;12,412747;10;no;no;no;sì;60;33;3;4
+830;3;Tor di Quinto;Via della Stazione di Tor di Quinto;Tor di Quinto;XV;2;sì;treno;41,950389;12,489708;12;no;sì;no;sì;92;0;3;5
+831;3;Grottarossa;Via della Stazione di Grottarossa;Grottarossa Est;XV;2;sì;strada;41,963873;12,4898;10;no;no;no;no;74;4;16;6
+832;3;Anagnina / Gasperina;Via Anagnina;Gregna;VII;2;no;fermata;41,830298;12,59788;10;sì;no;no;sì;36;35;8;21
+833;3;Ipogeo degli Ottavi;Via Ipogeo degli Ottavi;Ottavia;XIV;2;no;fermata;41,965794;12,403235;10;no;no;no;no;47;33;11;9
+834;3;Delia;Via Delia;La Rustica;V;2;no;fermata;41,91452;12,610368;10;no;no;no;no;32;48;10;10
+835;3;Via Arturo Viligiardi;Via Arturo Viligiardi;Palocco;X;2;no;strada;41,771611;12,35793;10;sì;no;no;sì;18;48;9;25
+836;3;Piazza Eschilo;Piazza Eschilo;Palocco;X;2;no;fermata;41,769643;12,373383;10;sì;no;no;no;27;36;11;25
+837;3;Sette Metri / Acqua Mariana;Via dei Sette Metri;Morena;VII;2;no;fermata;41,816342;12,607783;10;sì;no;no;no;24;45;10;21
+838;3;Viale Luigi Schiavonetti;Viale Luigi Schiavonetti;Romanina;VII;2;no;strada;41,846301;12,614683;10;sì;sì;no;no;3;7;72;18
+839;3;Via Marcello Piacentini;Via Marcello Piacentini;Buon Pastore;XII;2;no;strada;41,870404;12,410391;10;no;no;no;no;40;50;3;6
+840;3;Via dell'Oratorio Damasiano;Via dell'Oratorio Damasiano;Trullo;XI;2;no;strada;41,836013;12,428726;10;no;no;no;no;47;33;15;6
+841;3;Armandi / Dragoncello;Via Giovanni Armandi;Acilia Nord;X;2;no;fermata;41,784225;12,350002;10;sì;sì;no;sì;57;24;12;7
+842;3;Mazzacurati;Via Marino Mazzacurati;Corviale;XI;2;no;fermata;41,846528;12,411328;10;no;no;no;sì;74;20;4;2
+843;3;Chianesi / De Vitis;Via Elio Chianesi;Torrino;IX;2;no;fermata;41,800295;12,447545;10;sì;no;no;no;50;18;17;15
+844;3;Gorgia di Leontini / Diofanto;Viale Gorgia di Leontini;Palocco;X;2;no;fermata;41,758098;12,358705;10;sì;sì;no;sì;60;26;9;5
+845;3;Via Apelle;Via Apelle;Palocco;X;2;no;strada;41,753504;12,354467;10;sì;no;no;no;35;24;25;17
+846;3;Ruspoli A. / Scuola;Viale Alessandro Ruspoli;Acilia Nord;X;2;no;fermata;41,786708;12,34495;10;sì;sì;no;sì;45;32;16;7
+847;3;Casal del Marmo / Abbiategrasso;Via di Casal del Marmo;Santa Maria della Pietà;XIV;2;no;fermata;41,949517;12,394402;10;no;no;no;no;39;42;2;17
+848;3;Casal Bernocchi / Asl;Via Casal Bernocchi;Malafede;X;2;no;fermata;41,784306;12,380363;10;sì;no;no;no;36;22;39;3
+849;3;Via Gigi Chessa;Via Gigi Chessa;Malafede;X;2;no;strada;41,77387;12,378384;10;sì;no;no;no;39;38;9;13
+850;3;Via Vincenzo Comparini;Via Vincenzo Comparini;Labaro;XV;2;no;strada;41,991352;12,482024;10;sì;no;no;no;22;51;16;11
+851;3;Anagnina / Servilia;Via Anagnina;Morena;VII;2;no;fermata;41,818308;12,6142;10;sì;no;no;sì;35;40;12;13
+852;3;Via Itala;Via Itala;Borghesiana;VI;2;no;strada;41,857553;12,67188;10;sì;no;no;no;3;58;28;11
+853;3;Broglio / Capizzano;Via Mario Broglio;Lucrezia Romana;VII;2;no;fermata;41,833916;12,581579;10;no;no;no;no;29;52;6;12
+854;3;Tempio Arvali / Trullo;Via del Tempio degli Arvali;Trullo;XI;2;no;fermata;41,83457;12,43429;10;no;no;no;no;67;21;5;7
+855;3;Cambridge;Via Cambridge;Giardinetti-Tor Vergata;VI;2;no;fermata;41,853795;12,623342;10;sì;no;no;sì;57;0;40;2
+856;3;Casetta Mattei / Cantelmo;Via della Casetta Mattei;Corviale;XI;2;no;fermata;41,860857;12,419807;10;no;no;no;sì;36;36;16;12
+857;3;Chiodelli / Corbellini;Via Raoul Chiodelli;Lunghezza;VI;2;no;fermata;41,908452;12,662867;10;sì;no;no;no;33;61;0;6
+858;3;Chiodelli / Ponte di Nona;Via Raoul Chiodelli;Lunghezza;VI;2;no;fermata;41,903103;12,660573;10;sì;no;no;no;36;55;1;8
+859;3;Caltagirone / Muggia;Viale Francesco Caltagirone;Lunghezza;VI;2;no;fermata;41,908865;12,65522;10;sì;no;no;no;39;50;1;10
+860;3;Via Inverigo;Via Inverigo;Labaro;XV;2;no;strada;42,003374;12,481617;10;sì;no;no;no;33;43;7;17
+861;3;Via di Mezzocammino;Via di Mezzocammino;Spinaceto;IX;2;no;strada;41,787379;12,434057;10;sì;no;no;no;23;47;9;20
+862;3;Via Serafino Soldano;Via Serafino Soldano;Acilia Nord;X;2;no;strada;41,781503;12,337043;10;sì;no;no;sì;16;65;6;14
+863;3;Via Bedizzole;Via Bedizzole;Acilia Nord;X;2;no;strada;41,785362;12,33061;10;sì;no;no;no;28;45;15;12
+864;3;Pindaro / Fonte degli Acilii;Via Pindaro;Palocco;X;2;no;fermata;41,756378;12,367727;10;sì;no;no;sì;48;11;12;29
+865;3;Via Alessandro Castelli;Via Alessandro Castelli;La Rustica;V;2;no;strada;41,907376;12,609049;10;no;no;no;sì;56;29;11;4
+866;3;Clauzetto;Via Clauzetto;Labaro;XV;2;no;fermata;41,995632;12,481056;10;sì;no;no;no;54;33;7;6
+867;3;Via Enrico Theodoli;Via Enrico Theodoli;Tomba di Nerone;XV;2;no;strada;41,966408;12,454939;10;no;no;no;no;5;73;10;12
+868;3;Viale Luigi Guglielmi;Viale Luigi Guglielmi;Mezzocammino;IX;2;no;strada;41,799673;12,433337;10;sì;sì;no;no;37;44;6;12
+869;3;Pontina / Tumiati;Via Pontina;Torrino;IX;2;no;fermata;41,795457;12,452242;10;sì;sì;no;no;53;22;8;17
+870;3;Andersen / Podere Trieste;Via Andersen;Santa Maria della Pietà;XIV;2;no;fermata;41,924238;12,403077;10;no;no;no;no;48;41;5;6
+871;3;Anagnina / Sette Metri;Via Anagnina;Morena;VII;2;no;fermata;41,820448;12,610893;10;sì;no;no;sì;42;32;9;16
+872;3;Trionfale / Pasolini;Via Trionfale;Trionfale;XIV;2;no;fermata;41,949593;12,413668;10;no;no;no;sì;81;9;8;2
+873;3;Pane A.;Via Antonio Pane;Fogaccia;XIII;2;no;fermata;41,89688;12,386072;10;no;no;no;no;21;69;5;6
+874;3;Sette Metri / Casale Agostinelli;Via dei Sette Metri;Morena;VII;2;no;fermata;41,812908;12,604207;10;sì;no;no;no;28;43;11;18
+875;3;Via Carmelo Maestrini;Via Carmelo Maestrini;Torrino;IX;2;no;strada;41,795274;12,445209;10;sì;sì;no;no;23;50;8;19
+876;3;Via della Stazione di Ciampino;Via della Stazione di Ciampino;Morena;VII;2;no;strada;41,811532;12,614497;10;sì;no;no;no;18;55;10;18
+877;3;Viale Antonio Gandin;Viale Antonio Gandin;Castelluccia;XIV;2;no;strada;41,94238;12,381986;10;no;no;no;no;30;57;3;10
+878;3;San Gabriele;Viale Cortina d'Ampezzo;Acquatraversa;XV;2;sì;strada;41,950084;12,443731;10;no;no;no;no;16;60;17;7
+879;3;Via di Casal Palocco;Via di Casal Palocco;Palocco;X;2;no;strada;41,748912;12,353672;10;sì;sì;no;no;53;15;11;20
+880;3;Via Gian Francesco Malipiero;Via Gian Francesco Malipiero;Infernetto;X;2;no;strada;41,751673;12,371175;10;sì;no;no;sì;31;41;13;15
+881;3;Boccea / Mombaruzzo;Via di Boccea;Casalotti di Boccea;XIII;2;no;fermata;41,922318;12,370467;10;sì;no;no;no;39;37;10;13
+882;3;Giustiniana / Valle Muricana;Via della Giustiniana;Labaro;XV;2;no;fermata;42,002262;12,485337;10;sì;no;no;no;37;23;23;17
+883;3;Rustica / Naide;Via della Rustica;La Rustica;V;2;no;fermata;41,911088;12,601475;10;no;sì;no;no;51;27;15;7
+884;3;Andersen / Mann;Via Andersen;Santa Maria della Pietà;XIV;2;no;fermata;41,922847;12,399392;10;no;no;no;no;36;53;6;4
+885;3;Via Cortale;Via Cortale;Morena;VII;2;no;strada;41,825926;12,615274;10;sì;no;no;no;12;62;15;11
+886;3;Via di Casal Morena;Via di Casal Morena;Morena;VII;2;no;strada;41,830101;12,617983;10;sì;no;no;no;47;25;23;6
+887;3;Via Rosa Agazzi;Via Rosa Agazzi;Palocco;X;2;no;strada;41,767446;12,354967;10;sì;no;no;sì;28;56;7;10
+888;3;Tonino Bello;Via Don Tonino Bello;Lunghezza;VI;2;no;fermata;41,90683;12,669222;10;sì;no;no;no;46;50;0;4
+889;3;Corti / Fiorini;Via Piero Corti;Lunghezza;VI;2;no;fermata;41,901077;12,669707;10;sì;no;no;no;39;53;6;2
+890;3;Mazzolari / Usai;Via Don Primo Mazzolari;Lunghezza;VI;2;no;fermata;41,895145;12,673172;10;sì;no;no;no;63;28;6;4
+891;3;Mazzolari / Follereau;Via Don Primo Mazzolari;Lunghezza;VI;2;no;fermata;41,892332;12,677705;10;sì;no;no;sì;62;32;2;5
+892;3;Via della Mendola;Via della Mendola;Acquatraversa;XV;2;no;strada;41,945744;12,440131;10;no;no;no;no;8;69;12;11
+893;3;San Giorgio Morgeto;Via San Giorgio Morgeto;Lucrezia Romana;VII;2;no;fermata;41,835194;12,586134;10;no;no;no;no;28;51;8;13
+894;3;Via Gerocarne;Via Gerocarne;Malafede;X;2;no;strada;41,792181;12,378742;10;sì;sì;no;no;65;27;3;5
+895;3;Casalotti / Maretto;Via di Casalotti;Boccea;XIII;2;no;fermata;41,916248;12,374985;10;sì;no;no;no;28;38;11;23
+896;3;Via Achille Vertunni;Via Achille Vertunni;La Rustica;V;2;no;strada;41,909053;12,614041;10;no;no;no;no;40;34;14;12
+897;3;Pietralata / Casale Rocchi;Via di Pietralata;Tiburtino Nord;IV;2;no;fermata;41,926082;12,544167;10;no;no;no;no;35;38;6;20
+898;3;Via Sesto San Giovanni;Via Sesto San Giovanni;Acilia Nord;X;2;no;strada;41,789434;12,330348;10;sì;no;no;no;27;52;14;7
+899;3;Selva Candida / Grezzago;Via di Selva Candida;Castelluccia;XIV;2;no;fermata;41,938727;12,378692;10;sì;no;no;no;53;34;3;10
+900;3;Via Valentino Fioravanti;Via Valentino Fioravanti;Trieste;II;2;no;strada;41,938999;12,511704;10;no;sì;no;sì;13;56;14;17
+901;3;Via Valentino Banal;Via Valentino Banal;Casilino;V;2;no;strada;41,883507;12,555078;10;no;no;sì;no;33;50;8;9
+902;3;Via Arta Terme;Via Arta Terme;Labaro;XV;2;no;strada;41,995705;12,491245;10;sì;no;no;no;22;40;32;6
+903;3;Via Santorre di Santarosa;Via Santorre di Santarosa;Portuense;XI;2;no;strada;41,852643;12,443875;10;no;no;no;no;31;49;9;11
+904;3;Tuscolana / Amelia;Via Tuscolana;Tuscolano Sud;VII;2;no;fermata;41,877458;12,524662;28;no;sì;no;sì;34;31;12;23
+905;3;Via Casilina (Borghesiana);Via Casilina;Borghesiana;VI;2;no;strada;41,863543;12,676498;10;sì;no;no;no;17;51;11;20
+906;3;Via Ildebrando Vivanti;Via Ildebrando Vivanti;Torrino;IX;2;no;strada;41,803489;12,439618;10;no;no;no;no;26;49;12;13
+907;3;Via Vincenzo Tardani;Via Vincenzo Tardani;Acilia Sud;X;2;no;strada;41,786024;12,374585;10;sì;no;no;no;37;49;6;9
+908;3;Via dei Correr;Via dei Correr;Buon Pastore;XII;2;no;strada;41,877928;12,42299;10;no;no;no;sì;21;52;14;13
+909;3;Via Francesco Patrizio da Cherso;Via Francesco Patrizio da Cherso;Cecchignola;IX;2;no;strada;41,821713;12,507818;10;no;no;sì;no;17;30;22;31
+910;3;Castello della Cecchignola;Via Beata Savina Petrilli;Cecchignola;IX;2;no;fermata;41,815093;12,505595;10;no;no;no;no;28;56;4;12
+911;3;Romagnoli / Dragoncello;Viale dei Romagnoli;Acilia Nord;X;2;no;fermata;41,779065;12,348532;10;sì;no;no;no;44;42;6;8
+912;3;Boccea / Val Cannuta;Via di Boccea;Val Cannuta;XIII;2;no;fermata;41,903367;12,415248;18;no;no;no;no;63;22;7;8
+913;3;Via Tiburtina;Via Tiburtina;San Basilio;IV;2;no;strada;41,932737;12,594074;10;no;no;no;no;38;1;40;21
+914;3;Via Carlo Pesenti;Via Carlo Pesenti;San Basilio;IV;2;no;strada;41,930672;12,59821;10;no;no;no;no;16;1;70;13
+915;3;Casilina / Primavera;Via Casilina;Casilino;V;2;no;fermata;41,875915;12,556298;10;no;no;no;sì;70;17;8;5
+916;3;Dameta;Via Dameta;Tor Cervara;V;2;no;fermata;41,918468;12,605352;10;no;no;no;no;39;48;5;8
+917;3;Via Gino Frontali;Via Gino Frontali;Fogaccia;XIII;2;no;strada;41,912172;12,391255;10;no;no;no;no;58;26;7;8
+918;3;Prenestina / Telese;Via Prenestina;Gordiani;V;2;no;fermata;41,893337;12,546212;22;no;sì;no;sì;40;33;9;17
+919;3;Via Guido Banti;Via Guido Banti;Tor di Quinto;XV;2;no;strada;41,940405;12,475233;10;no;no;no;no;4;45;24;26
+920;3;Avanzini / Quartiere Incis;Via Bartolomeo Avanzini;Buon Pastore;XII;2;no;fermata;41,86659;12,410422;10;no;sì;no;no;55;31;4;10
+921;3;Via dei Rangoni;Via dei Rangoni;Corviale;XI;2;no;strada;41,849345;12,417217;10;no;no;no;sì;37;47;8;9
+922;3;Via Mario Fani;Via Mario Fani;Farnesina;XV;2;no;strada;41,939629;12,441394;10;no;no;no;no;23;60;9;9
+923;3;Viale del Martirio di San Paolo;Viale del Martirio di San Paolo;Tre Fontane;VIII;2;no;strada;41,834396;12,483021;10;no;no;no;no;26;17;49;8
+924;3;Piazza Cinque Giornate;Piazza delle Cinque Giornate;Prati;I;2;no;fermata;41,913855;12,46922;20;no;sì;no;sì;34;10;28;28
+925;3;Via del Casale Ninfeo;Via del Casale Ninfeo;Buon Pastore;XII;2;no;strada;41,872267;12,415243;10;no;no;no;no;52;25;14;8
+926;3;Via Portuense (Marconi);Via Portuense;Marconi;XI;2;no;strada;41,87166;12,466121;26;no;no;no;sì;60;18;7;15
+927;3;Cambridge / Columbia;Via Cambridge;Giardinetti-Tor Vergata;VI;2;no;fermata;41,853173;12,619728;10;sì;no;no;no;35;1;63;0
+928;3;Via dei Monti di Pietralata (Pietralata);Via dei Monti di Pietralata;Pietralata;IV;2;no;strada;41,913359;12,533195;10;no;no;no;no;52;21;12;14
+929;3;Via Padre Angelo Cerbara;Via Padre Angelo Cerbara;Lunghezza;VI;2;no;strada;41,897919;12,676426;10;sì;no;no;no;12;81;4;3
+930;3;Via di Dragone;Via di Dragone;Acilia Nord;X;2;no;strada;41,777268;12,337573;10;sì;no;no;no;23;44;7;25
+931;3;Santa Croce in Gerusalemme;Piazza di Santa Croce In Gerusalemme;Esquilino;I;2;sì;strada;41,888336;12,51483;18;no;sì;no;sì;43;18;22;18
+932;3;Mazzini / Monte Grappa;Viale Giuseppe Mazzini;Della Vittoria;I;2;no;fermata;41,917912;12,467548;20;no;sì;no;sì;12;13;49;26
+933;3;Via Stefano Vaj;Via Stefano Vaj;Fogaccia;XIII;2;no;strada;41,905953;12,395425;10;no;no;no;no;28;40;19;14
+934;3;Via Ignazio Persico;Via Ignazio Persico;Garbatella;VIII;2;no;strada;41,865753;12,490188;16;no;no;sì;sì;15;47;18;20
+935;3;Tuscolana / Filogaso;Via Torre di Mezzavia;Gregna;VII;2;no;fermata;41,838008;12,59647;10;sì;no;no;no;32;23;25;19
+936;3;Albano;Via Albano;Tuscolano Sud;VII;2;no;fermata;41,869997;12,532545;20;no;no;no;sì;28;35;15;22
+937;3;Via dei Buonvisi;Via dei Buonvisi;Corviale;XI;2;no;strada;41,854178;12,423312;10;no;no;no;sì;20;51;13;16
+938;3;Borgosesia;Via Borgosesia;Casalotti di Boccea;XIII;2;no;fermata;41,911772;12,366653;10;sì;no;no;no;38;49;9;4
+939;3;Tiburtina / Castel Madama;Via Tiburtina;Settecamini;IV;2;no;fermata;41,933813;12,60502;10;sì;no;no;no;49;0;37;14
+940;3;Giulio Cesare / Fabio Massimo;Viale Giulio Cesare;Prati;I;1;no;fermata;41,910405;12,462445;32;no;sì;no;no;33;10;18;39
+941;3;Cassia;Via Monte Virginio;Tomba di Nerone;XV;2;sì;strada;41,957494;12,456794;10;no;no;no;sì;75;11;7;7
+942;3;Viale Bruno Pelizzi;Viale Bruno Pelizzi;Osteria del Curato;VII;2;no;strada;41,857514;12,582732;10;no;no;no;no;36;45;9;10
+943;3;Via Salvatore d'Amelio;Via Salvatore d'Amelio;Aurelio Nord;XIII;2;no;strada;41,904342;12,431903;10;no;no;no;no;13;50;29;8
+944;3;Via Roberto Scott;Via Roberto Scott;Navigatori;VIII;2;no;strada;41,86549;12,502239;10;no;sì;sì;no;17;40;17;26
+945;3;Via Annibale Maria di Francia;Via Annibale Maria di Francia;Fidene;III;2;no;strada;41,969482;12,506656;10;no;no;no;no;45;12;33;10
+946;3;Macchia Saponara / Pescatori;Via di Macchia Saponara;Palocco;X;2;no;fermata;41,761868;12,360893;10;sì;sì;no;sì;47;34;9;10
+947;3;Selva Candida / Agosti;Via di Selva Candida;Casalotti di Boccea;XIII;2;no;fermata;41,923348;12,374935;10;sì;no;no;no;37;38;8;17
+948;3;Via Filoteo Alberini;Via Filoteo Alberini;Casal Boccone;III;2;no;strada;41,960041;12,53981;10;no;no;no;no;16;58;17;9
+949;3;Serenissima;Viale della Serenissima;Gordiani;V;1;sì;treno;41,899988;12,558117;18;no;sì;sì;no;44;44;4;8
+950;3;Via Clelia Bertini Attilj;Via Clelia Bertini Attilj;Monte Sacro Alto;III;2;no;strada;41,94078;12,542204;10;no;no;no;no;18;28;43;11
+951;3;Via Costantiniana;Via Costantiniana;Labaro;XV;2;no;strada;41,989406;12,490033;10;sì;no;no;no;24;55;8;13
+952;3;Via Francesco Baracca;Via Francesco Baracca;Quadraro;V;2;no;strada;41,879052;12,542892;22;no;no;no;sì;22;47;8;23
+953;3;Via Lorenzo Nerucci;Via Lorenzo Nerucci;Acilia Nord;X;2;no;strada;41,787793;12,357237;10;sì;no;no;no;27;58;5;10
+954;3;Via della Pineta Sacchetti;Via della Pineta Sacchetti;Val Cannuta;XIV;2;no;strada;41,908777;12,42508;10;no;no;no;no;53;28;7;12
+955;3;Anagnina / Calpurnio Bellico;Via Anagnina;Morena;VII;2;no;fermata;41,823602;12,606072;10;sì;no;no;sì;37;32;21;11
+956;3;Via Monterosi;Via Monterosi;Tor di Quinto;XV;2;no;strada;41,950749;12,477384;10;no;no;no;no;17;59;11;13
+957;3;Via Basicò;Via Basicò;Borghesiana;VI;2;no;strada;41,860022;12,692226;10;sì;no;no;no;0;57;31;12
+958;3;Via di Generosa;Via di Generosa;Trullo;XI;2;no;strada;41,838293;12,424562;10;no;no;no;no;40;40;15;6
+959;3;Sperlonga;Largo Sperlonga;Tomba di Nerone;XV;2;sì;strada;41,968868;12,450744;10;no;no;no;no;16;65;10;9
+960;3;Lungotevere della Magliana;Lungotevere della Magliana;Pian Due Torri;XI;2;no;strada;41,845183;12,462517;10;no;sì;no;sì;1;80;10;9
+961;3;Marco Polo / Roncinotto;Viale Marco Polo;Aventino;I;2;no;fermata;41,872408;12,490487;10;no;no;no;no;39;29;12;20
+962;3;Via Giacomo da Breno;Via Giacomo da Breno;Acilia Nord;X;2;no;strada;41,785466;12,336919;10;sì;no;no;no;26;64;5;5
+963;3;Aurelia / Via della Stazione Aurelia;Via Aurelia;Pisana;XIII;2;no;fermata;41,887167;12,404098;10;no;no;no;sì;50;19;14;17
+964;3;Amba Aradam / Villa Fonseca;Via dell'Amba Aradam;Celio;I;2;no;fermata;41,884373;12,50133;18;no;no;no;sì;33;16;33;17
+965;3;Via Binetto;Via Binetto;Giardinetti-Tor Vergata;VI;2;no;strada;41,85666;12,634513;10;sì;sì;no;no;5;11;79;4
+966;3;Largo Febo;Largo Febo;Centro Storico;I;2;no;strada;41,899794;12,471629;28;no;no;no;sì;18;10;15;56
+967;3;Via Castelmauro;Via Castelmauro;Lunghezza;VI;2;no;strada;41,902469;12,682931;10;sì;no;no;no;40;39;4;17
+968;3;Fosso Osa / Fara San Martino;Via del Fosso dell'Osa;Lunghezza;VI;2;no;fermata;41,908998;12,681442;10;sì;no;no;no;64;17;16;4
+969;3;Massa San Giuliano / Roccamorice;Via Massa di San Giuliano;Lunghezza;VI;2;no;fermata;41,913327;12,686378;10;sì;no;no;no;69;23;4;5
+970;3;Massa San Giuliano / Pianella;Via Massa di San Giuliano;Lunghezza;VI;2;no;fermata;41,907611;12,690566;10;sì;no;no;no;56;24;1;18
+971;3;Via Massa di San Giuliano;Via Massa di San Giuliano;Lunghezza;VI;2;no;strada;41,916451;12,683983;10;sì;no;no;no;60;22;8;10
+972;3;Massa San Giuliano / Alanno;Via Massa di San Giuliano;Lunghezza;VI;2;no;fermata;41,904334;12,693781;10;sì;no;no;no;45;30;1;23
+973;3;Massa San Giuliano / Collepietro;Via Massa di San Giuliano;Lunghezza;VI;2;no;fermata;41,900047;12,7;10;sì;no;no;no;60;29;2;9
+974;3;Fosso Osa / Villamagna;Via del Fosso dell'Osa;Lunghezza;VI;2;no;fermata;41,914905;12,677837;10;sì;no;no;no;56;30;9;4
+975;3;Salita di Castel Giubileo;Salita di Castel Giubileo;Aeropoprto dell' Urbe;III;2;no;strada;41,987519;12,507512;10;no;no;no;no;41;29;20;11
+976;3;Viale Filippo Tommaso Marinetti;Viale Filippo Tommaso Marinetti;Laurentino;IX;2;no;strada;41,806811;12,478378;10;no;no;no;no;35;47;5;12
+977;3;Via Imperia;Via Imperia;Nomentano;II;2;no;strada;41,908944;12,515257;20;no;no;no;no;43;17;20;20
+978;3;Via Placanica;Via Placanica;Morena;VII;2;no;strada;41,809689;12,618984;10;sì;no;no;no;17;58;9;16
+979;3;Via Filippo Cremonesi;Via Filippo Cremonesi;Centocelle;V;2;no;strada;41,899996;12,570205;10;no;no;no;no;9;47;23;20
+980;3;Via Fulvio Bernardini;Via Fulvio Bernardini;Grottaperfetta;VIII;2;no;strada;41,829955;12,515931;10;no;no;no;sì;54;20;18;8
+981;3;Boccea / Battistini;Via di Boccea;Val Cannuta;XIII;2;no;fermata;41,904;12,40999;18;no;no;no;no;70;14;9;7
+982;3;Via del Casaletto;Via del Casaletto;Colli Portuensi;XII;2;no;strada;41,862489;12,437943;10;no;no;no;no;15;41;21;23
+983;3;Via Santa Maria di Licodia;Via Santa Maria di Licodia;Torre Angela;VI;2;no;strada;41,871193;12,651188;10;sì;no;no;no;17;62;11;9
+984;3;Via Siculiana (Torre Angela);Via Siculiana;Torre Angela;VI;2;no;strada;41,877392;12,64976;10;sì;no;no;no;22;62;9;7
+985;3;Via Vittorio Caprioli;Via Vittorio Caprioli;Serpentara;III;2;no;strada;41,980746;12,522223;10;no;sì;no;no;21;57;18;4
+986;3;Grotta Perfetta / Shaw;Via di Grotta Perfetta;Grottaperfetta;VIII;2;no;fermata;41,840168;12,50314;10;no;sì;no;sì;48;17;22;13
+987;3;Via Appia Nuova (Tuscolano Sud);Via Appia Nuova;Tuscolano Sud;VII;2;no;strada;41,866636;12,530848;20;no;no;no;no;40;26;14;19
+988;3;Circonvallazione Cornelia;Circonvallazione Cornelia;Aurelio Nord;XIII;2;no;strada;41,898759;12,427627;24;no;no;no;sì;55;15;9;21
+989;3;Via Umberto Calosso;Via Umberto Calosso;Tiburtino Sud;IV;2;no;strada;41,910028;12,577353;10;no;sì;no;no;16;55;18;11
+990;3;Via Agostino Magliani;Via Agostino Magliani;Trullo;XI;2;no;strada;41,846103;12,423749;10;no;no;no;no;15;56;17;13
+991;3;Porta Furba;Via di Porta Furba;Quadraro;V;2;no;fermata;41,872192;12,541015;10;no;no;no;no;40;32;14;14
+992;3;Via Guardiagrele;Via Guardiagrele;San Vittorino;VI;2;no;strada;41,918605;12,691754;10;sì;no;no;no;4;86;2;8
+993;3;Casal del Marmo / Bernezzo;Via di Casal del Marmo;Casalotti di Boccea;XIII;2;no;fermata;41,917217;12,383809;10;sì;no;no;no;47;26;16;11
+994;3;Viale Timocle;Viale Timocle;Palocco;X;2;no;strada;41,745105;12,347921;10;sì;no;no;no;55;26;6;13
+995;3;Via Sergio Forti;Via Sergio Forti;Torrino;IX;2;no;strada;41,80624;12,44729;10;no;no;no;sì;28;39;16;17
+996;3;Via di Torre Spaccata;Via di Torre Spaccata;Torre Maura;VI;2;no;strada;41,863929;12,586167;10;no;sì;no;sì;41;40;8;11
+997;3;Via Viagrande;Via Viagrande;Borghesiana;VI;2;no;strada;41,861583;12,681375;10;sì;no;no;no;4;65;14;17
+998;3;Papa Leone / Newton;Vicolo di Papa Leone;Portuense;XI;2;no;fermata;41,844028;12,444705;10;no;no;no;no;65;25;7;3
+999;3;Mazzini / Angelico;Viale Giuseppe Mazzini;Della Vittoria;I;2;no;fermata;41,915442;12,457835;26;no;sì;no;sì;18;20;25;37
+1000;3;Piazzale dei Militari Caduti Nei Lager;Piazzale dei Militari Caduti Nei Lager;Cecchignola;IX;2;no;strada;41,800616;12,483275;10;no;no;no;sì;21;1;73;5
+1001;3;San Marcello al Corso;Via del Corso;Centro Storico;I;2;sì;strada;41,898782;12,481507;26;no;no;no;sì;41;5;29;24
+1002;3;Via Dionisio;Via Dionisio;Torre Angela;VI;2;no;strada;41,874863;12,623181;10;sì;no;no;no;2;74;12;12
+1003;3;Via Francesco Lojacono;Via Francesco Lojacono;Malafede;X;2;no;strada;41,778047;12,378023;10;sì;no;no;no;36;47;8;9
+1004;3;Colombo / Marco Polo;Via Cristoforo Colombo;Aventino;I;2;no;fermata;41,872475;12,496242;10;no;sì;sì;sì;48;1;47;4
+1005;3;Via Laurentina (Vallerano Castel di Leva);Via Laurentina;Vallerano Castel di Leva;IX;2;no;strada;41,79259;12,480699;10;sì;no;no;no;13;45;38;4
+1006;3;Viale Giorgio Ribotta;Viale Giorgio Ribotta;Torrino;IX;2;no;strada;41,818466;12,459194;10;no;no;no;sì;36;14;19;32
+1007;3;Bene / Calindri;Viale Carmelo Bene;Serpentara;III;2;no;fermata;41,977258;12,528777;10;no;sì;no;no;45;52;0;3
+1008;3;Via Osoppo;Via Osoppo;Università;II;2;no;strada;41,904694;12,509008;18;no;sì;no;sì;12;4;68;16
+1009;3;Viale Indro Montanelli;Viale Indro Montanelli;Santa Maria della Pietà;XIV;2;no;strada;41,928742;12,397534;10;no;no;no;no;21;64;2;13
+1010;3;Frattini / Ribotti;Via Pietro Frattini;Pian Due Torri;XI;2;no;fermata;41,84568;12,45251;10;no;sì;sì;sì;31;44;17;8
+1011;3;Via Alessandro Etolo;Via Alessandro Etolo;Palocco;X;2;no;strada;41,757414;12,353963;10;sì;sì;no;sì;38;42;13;7
+1012;3;Via Tromello;Via Tromello;Santa Maria della Pietà;XIV;2;no;strada;41,942512;12,388457;10;no;no;no;no;24;54;6;16
+1013;3;Via di Tor Bella Monaca;Via di Tor Bella Monaca;Torre Angela;VI;2;no;strada;41,870866;12,635555;10;sì;sì;no;no;61;13;21;4
+1014;3;Via Torbole;Via Torbole;Acquatraversa;XV;2;no;strada;41,952108;12,45041;10;no;no;no;no;28;52;9;11
+1015;3;Grecia;Piazza Grecia;Villaggio Olimpico;II;2;sì;strada;41,932885;12,474405;10;no;no;no;no;41;25;22;11
+1016;3;Mare dei Caraibi / Mare dei Coralli;Via Mar dei Caraibi;Ostia Sud;X;2;no;fermata;41,730087;12,302195;10;sì;no;no;no;43;17;35;4
+1017;3;Circonvallazione Orientale;Circonvallazione Orientale;Lucrezia Romana;VII;2;no;strada;41,829059;12,584525;10;sì;no;no;no;30;32;11;27
+1018;3;Via Francesco Bonafede;Via Francesco Bonafede;Alessandrina;V;2;no;strada;41,873812;12,582198;10;no;no;no;no;37;38;9;16
+1019;3;Viale Luigi Schiavonetti (Barcaccia);Viale Luigi Schiavonetti;Barcaccia;VII;2;no;strada;41,842007;12,620355;10;sì;sì;no;no;38;21;15;27
+1020;3;Via Antonino Pagliaro;Via Antonino Pagliaro;Barcaccia;VII;2;no;strada;41,838238;12,624235;10;sì;no;no;no;20;48;8;24
+1021;3;Viale Galvano della Volpe;Viale Galvano della Volpe;Barcaccia;VII;2;no;strada;41,83629;12,629017;10;sì;no;no;no;20;68;4;8
+1022;3;Via Diego Angeli;Via Diego Angeli;Casal Bruciato;IV;2;no;strada;41,907598;12,551261;16;no;no;no;no;18;56;10;16
+1023;3;Tiburtina / Sambuci;Via Tiburtina;Settecamini;IV;2;no;fermata;41,934917;12,609725;10;sì;no;no;no;53;0;41;6
+1024;3;Via Zoe Fontana;Via Zoe Fontana;Settecamini;IV;2;no;strada;41,929133;12,609857;10;sì;no;no;no;1;0;56;43
+1025;3;Tiburtina / Morolo;Via Tiburtina;Settecamini;IV;2;no;fermata;41,9373;12,61781;10;sì;no;no;no;63;19;10;8
+1026;3;Via di Settecamini;Via di Settecamini;Settecamini;IV;2;no;strada;41,941338;12,625187;10;sì;sì;no;no;18;43;29;10
+1027;3;Bertolucci;Viale Attilio Bertolucci;Sant'Alessandro;IV;2;no;fermata;41,943684;12,628486;10;sì;no;no;no;35;47;10;8
+1028;3;Via Raffaele Fabretti;Via Raffaele Fabretti;Buon Pastore;XII;2;no;strada;41,881209;12,429387;10;no;no;no;no;18;42;24;17
+1029;3;Capannelle / Scilla;Via delle Capannelle;Quarto Miglio;VII;2;no;fermata;41,826998;12,564445;10;no;no;no;no;64;4;25;7
+1030;3;Via Cardinal Domenico Ferrata;Via Cardinal Domenico Ferrata;Aurelio Sud;XIII;2;no;strada;41,890739;12,440175;10;no;no;no;sì;20;35;17;27
+1031;3;Via di Prato Cornelio;Via di Prato Cornelio;Palocco;X;2;no;strada;41,773737;12,362499;10;sì;no;no;no;11;63;9;16
+1032;3;Via di Grotte Celoni;Via di Grotte Celoni;Torre Angela;VI;2;no;strada;41,858821;12,642658;10;sì;no;no;no;16;55;23;6
+1033;3;Valbondione;Via Valbondione;Labaro;XV;2;no;fermata;41,995575;12,474999;10;sì;no;no;no;31;40;22;7
+1034;3;Comandini;Via Ubaldo Comandini;Romanina;VII;2;no;fermata;41,844109;12,594019;10;sì;no;no;no;30;47;9;14
+1035;3;Villa Ada;Via Salaria;Villa Ada;II;2;sì;strada;41,927864;12,506629;12;no;sì;no;no;23;33;22;22
+1036;3;Lungotevere Vittoria / Timavo;Via Fagarè;Della Vittoria;I;2;no;fermata;41,921893;12,463348;16;no;sì;no;sì;34;25;21;20
+1037;3;Via Aristofane;Via Aristofane;Palocco;X;2;no;strada;41,763615;12,370952;10;sì;no;no;no;16;21;25;38
+1038;3;Via Cesare Pascoletti;Via Cesare Pascoletti;Buon Pastore;XII;2;no;strada;41,873081;12,403426;10;no;no;no;no;44;34;15;8
+1039;3;Selva Candida / Vil. San Giuseppe;Via di Selva Candida;Castelluccia;XIV;2;no;fermata;41,947013;12,381753;10;sì;no;no;no;48;42;3;8
+1040;3;Piazza della Fontana;Piazza della Fontana;Santa Maria della Pietà;XIV;2;no;strada;41,939024;12,416919;10;no;sì;no;no;68;6;22;4
+1041;3;Via San Biagio Platani;Via San Biagio Platani;Torre Angela;VI;2;no;strada;41,874839;12,644428;10;sì;no;no;no;13;64;9;14
+1042;3;Via Giuseppe Prinotti;Via Giuseppe Prinotti;Labaro;XV;2;no;strada;42,007337;12,478315;10;sì;no;no;no;12;66;7;15
+1043;3;Via Pio Semeghini;Via Pio Semeghini;Omo;V;2;no;strada;41,902907;12,606244;10;no;no;no;sì;44;26;23;7
+1044;3;Longoni / Centro Commerciale;Via Emilio Longoni;Omo;V;2;no;fermata;41,896657;12,60438;10;no;no;no;no;51;13;28;9
+1045;3;Via della Consolazione;Via della Consolazione;Zona Archeologica;I;2;no;strada;41,891763;12,484274;16;no;no;no;sì;41;4;46;9
+1046;3;Via Licia;Via Licia;Appio;VII;2;no;strada;41,880166;12,503082;22;no;no;no;sì;30;31;11;28
+1047;3;Via di San Filippo Martire;Via di San Filippo Martire;Villa Ada;II;2;no;strada;41,928953;12,494884;10;no;no;no;no;13;31;38;17
+1048;3;Via Ostiense;Via Ostiense;Torrino;IX;2;no;strada;41,826763;12,445732;10;no;sì;no;sì;29;12;47;12
+1049;3;Terme Caracalla / Valle Camene;Viale delle Terme di Caracalla;Zona Archeologica;I;2;no;fermata;41,880692;12,494615;10;no;sì;sì;sì;58;2;37;3
+1050;3;Via Aventina;Via Aventina;Aventino;I;2;no;strada;41,881882;12,486426;20;no;sì;no;sì;60;10;13;17
+1051;3;Via Tommaso Vallauri;Via Tommaso Vallauri;Colli Portuensi;XII;2;no;strada;41,854487;12,43896;10;no;no;no;no;39;40;9;11
+1052;3;Viale Bartolomeo Cavaceppi;Viale Bartolomeo Cavaceppi;Mezzocammino;IX;2;no;strada;41,795251;12,433008;10;sì;sì;no;sì;43;37;5;15
+1053;3;Pratt / Bonelli;Viale Hugo Pratt;Mezzocammino;IX;2;no;fermata;41,793897;12,426703;10;sì;sì;no;no;22;55;0;23
+1054;3;Bonelli / Albertarelli;Viale Gianluigi Bonelli;Mezzocammino;IX;2;no;fermata;41,797533;12,422975;10;sì;sì;no;no;27;48;12;13
+1055;3;Via Nanchino;Via Nanchino;Torrino;IX;2;no;strada;41,805509;12,431445;10;no;no;no;no;19;37;31;12
+1056;3;Piazza dei Ravennati;Piazza dei Ravennati;Ostia Nord;X;2;no;strada;41,729289;12,275955;10;sì;sì;no;sì;5;23;21;52
+1057;3;Giolitti;Via Giovanni Giolitti;Esquilino;I;2;no;fermata;41,897565;12,505323;24;no;no;no;no;11;15;17;57
+1058;3;Borgarello / Bereguardo;Via Borgarello;Castelluccia;XIV;2;no;fermata;41,958557;12,380061;10;sì;no;no;no;48;47;1;3
+1059;3;Via Paolo Emilio Sfondrati;Via Paolo Emilio Sfondrati;Fogaccia;XIII;2;no;strada;41,918651;12,405014;10;no;no;no;no;37;48;11;4
+1060;3;Via Massimi;Via Massimi;Medaglie d' Oro;XIV;2;no;strada;41,92762;12,438818;10;no;no;no;no;12;43;33;12
+1061;3;Silone / Morante;Viale Ignazio Silone;Laurentino;IX;2;no;fermata;41,813053;12,467053;10;no;sì;no;no;61;18;17;4
+1062;3;Via Aversa;Via Aversa;Torpignattara;V;2;no;strada;41,891132;12,54244;22;no;sì;no;sì;41;34;8;17
+1063;3;Tiburtina / Galla Placidia;Via Tiburtina;Casal Bruciato;IV;2;no;fermata;41,908577;12,543423;20;no;no;no;sì;31;35;11;22
+1064;3;Cassia / Cortina d'Ampezzo;Via Cassia;Farnesina;XV;2;no;fermata;41,952462;12,457453;10;no;no;no;no;63;18;12;6
+1065;3;Via Ponderano;Via Ponderano;Castelluccia;XIV;2;no;strada;41,936134;12,374398;10;sì;no;no;no;33;60;3;4
+1066;3;Galline Bianche / Offanengo;Viale delle Galline Bianche;Labaro;XV;2;no;fermata;41,997192;12,487402;10;sì;no;no;no;46;35;15;5
+1067;3;Piazza Baldassarre Avanzini;Piazza Baldassarre Avanzini;Pietralata;IV;2;no;strada;41,913602;12,546272;16;no;sì;no;no;29;24;35;12
+1068;3;Via Tuscolana (Morena);Via Tuscolana;Morena;VII;2;no;strada;41,828082;12,623082;10;sì;sì;no;no;9;37;48;7
+1069;3;Lungotevere Dante;Lungotevere Dante;Valco San Paolo;VIII;2;no;strada;41,853546;12,463645;10;no;no;no;no;27;31;30;13
+1070;3;Camilluccia / Gandolfi;Via della Camilluccia;Della Vittoria;I;2;no;fermata;41,930623;12,445568;10;no;sì;no;no;51;30;6;13
+1071;3;Colombo / C.Ne Ostiense;Via Cristoforo Colombo;Garbatella;VIII;2;no;fermata;41,866502;12,496353;20;no;sì;sì;sì;21;18;41;20
+1072;3;Via di Ponte Mammolo;Via di Ponte Mammolo;Casal de' Pazzi;IV;2;no;strada;41,922095;12,570352;10;no;no;no;sì;53;16;15;16
+1073;3;Santa Costanza;Via Nomentana;Trieste;II;2;sì;strada;41,921214;12,517568;20;no;sì;sì;sì;55;14;17;14
+1074;3;Massa San Giuliano / Calascio;Via Massa di San Giuliano;Lunghezza;VI;2;no;fermata;41,895872;12,702261;10;sì;no;no;no;70;22;3;6
+1075;3;Selva Candida / Oldenico;Via di Selva Candida;Casalotti di Boccea;XIII;2;no;fermata;41,92727;12,376037;10;sì;no;no;no;43;40;4;13
+1076;3;Pietralata / Torba;Via di Pietralata;Tiburtino Nord;IV;2;no;fermata;41,923872;12,546462;10;no;no;no;no;23;51;15;11
+1077;3;Via Alessandro Cialdi;Via Alessandro Cialdi;Garbatella;VIII;2;no;strada;41,863782;12,482241;18;no;no;no;sì;37;19;26;18
+1078;3;Rocca Cencia / Sellia;Via di Rocca Cencia;Borghesiana;VI;2;no;fermata;41,87097;12,690492;10;sì;no;no;sì;49;34;4;13
+1079;3;Via Santa Seconda;Via Santa Seconda;Casalotti di Boccea;XIII;2;no;strada;41,919536;12,365814;10;sì;no;no;no;15;57;15;12
+1080;3;Viale Alessandro Ruspoli;Viale Alessandro Ruspoli;Acilia Nord;X;2;no;strada;41,783961;12,345479;10;sì;sì;no;sì;39;31;15;15
+1081;3;Via Bovegno;Via Bovegno;Acilia Nord;X;2;no;strada;41,787275;12,325789;10;sì;no;no;no;18;37;38;7
+1082;3;Via Giarre;Via Giarre;Borghesiana;VI;2;no;strada;41,859636;12,667666;10;sì;no;no;no;21;58;12;9
+1083;3;Via Latino Silvio;Via Latino Silvio;Gordiani;IV;2;no;strada;41,896914;12,543881;10;no;no;no;no;60;15;13;12
+1084;3;Via Lanfranco Maroi;Via Lanfranco Maroi;Trullo;XI;2;no;strada;41,843945;12,41898;10;no;no;no;no;47;36;7;10
+1085;3;Via Molfetta;Via Molfetta;Alessandrina;V;2;no;strada;41,891727;12,582997;10;no;sì;no;no;31;34;22;13
+1086;3;Via Pietro Fraticelli;Via Pietro Fraticelli;Malafede;X;2;no;strada;41,790608;12,386817;10;sì;no;no;no;25;65;3;6
+1087;3;Via Massimo Troisi;Via Massimo Troisi;Malafede;X;2;no;strada;41,786275;12,393361;10;sì;no;no;no;14;54;15;16
+1088;3;Via Domenico Modugno;Via Domenico Modugno;Malafede;X;2;no;strada;41,790656;12,393119;10;sì;no;no;no;20;65;10;5
+1089;3;Via Calanna;Via Calanna;Malafede;X;2;no;strada;41,796379;12,375453;10;sì;no;no;no;24;62;4;10
+1090;3;Leone IV;Via Leone Quarto;Eroi;I;1;no;fermata;41,908132;12,455382;30;no;no;no;sì;29;11;12;47
+1091;3;Via Pietro Beretta;Via Pietro Beretta;Giardinetti-Tor Vergata;VI;2;no;strada;41,847971;12,619012;10;sì;no;no;no;16;26;53;5
+1092;3;Via delle Vigne;Via delle Vigne;Trullo;XI;2;no;strada;41,83378;12,421146;10;no;no;no;no;40;34;14;12
+1093;3;Via Emilio Treves;Via Emilio Treves;Casal de' Pazzi;IV;2;no;strada;41,934216;12,567704;10;no;no;sì;no;18;61;11;11
+1094;3;Via delle Susine;Via delle Susine;Alessandrina;V;2;no;strada;41,883973;12,580623;10;no;sì;no;no;11;76;6;7
+1095;3;Via Bolotana;Via Bolotana;Borghesiana;VI;2;no;strada;41,888001;12,678929;10;sì;no;no;sì;49;44;1;6
+1096;3;Via del Fontanile Anagnino;Via del Fontanile Anagnino;Morena;VII;2;no;strada;41,817565;12,600115;10;sì;no;no;no;0;53;30;17
+1097;3;Via delle Baleniere;Via delle Baleniere;Ostia Nord;X;2;no;strada;41,741437;12,281036;10;sì;no;no;sì;14;47;14;24
+1098;3;Via dell'Ateneo Salesiano;Via dell'Ateneo Salesiano;Val Melaina;III;2;no;strada;41,958476;12,529108;10;no;no;no;no;24;51;19;6
+1099;3;Via Augusto Camerini;Via Augusto Camerini;Casal Boccone;III;2;no;strada;41,956835;12,54319;10;no;no;no;no;20;41;25;14
+1100;3;Via Bernardino Bernardini;Via Bernardino Bernardini;San Basilio;IV;2;no;strada;41,948584;12,571798;10;no;no;no;no;9;47;28;16
+1101;3;Via Caterina Troiani;Via Caterina Troiani;Torrino;IX;2;no;strada;41,812647;12,451328;10;no;no;no;no;23;41;19;17
+1102;3;Via Azzanello;Via Azzanello;Ostia Antica;X;2;no;strada;41,781043;12,330838;10;sì;no;no;sì;15;68;10;7
+1103;3;Piazzale dei Partigiani;Piazzale dei Partigiani;Aventino;I;2;no;strada;41,873698;12,483727;28;no;no;no;sì;70;9;11;9
+1104;3;Via Casilina (Giardinetti-Tor Vergata);Via Casilina;Giardinetti-Tor Vergata;VI;2;no;strada;41,862782;12,629579;10;sì;no;no;no;58;25;6;12
+1105;3;Via Euripide;Via Euripide;Palocco;X;2;no;strada;41,76758;12,367549;10;sì;no;no;no;35;51;9;4
+1106;3;Via Albalonga;Via Albalonga;Appio;VII;2;no;strada;41,880436;12,513095;26;no;no;no;no;31;22;18;29
+1107;3;Via del Cappellaccio;Via del Cappellaccio;Eur;IX;2;no;strada;41,837055;12,459448;10;no;sì;no;sì;48;17;20;15
+1108;3;Via Macedonia;Via Macedonia;Latino;VII;2;no;strada;41,870705;12,513393;10;no;no;no;no;9;51;12;29
+1109;3;Via Giuseppe De Santis;Via Giuseppe De Santis;Casal Boccone;III;2;no;strada;41,965532;12,537951;10;no;no;no;no;33;51;7;10
+1110;3;Via Cosmè Tura;Via Cosmè Tura;Grottaperfetta;VIII;2;no;strada;41,831935;12,498255;10;no;no;no;no;30;23;39;8
+1111;3;Via del Casale Agostinelli;Via del Casale Agostinelli;Morena;VII;2;no;strada;41,811242;12,607731;10;sì;no;no;no;16;65;6;12
+1112;3;Via del Serafico;Via del Serafico;Tre Fontane;VIII;2;no;strada;41,831164;12,483719;10;no;no;no;no;27;20;38;15
+1113;3;Via dei Prati Fiscali;Via dei Prati Fiscali;Conca d'Oro;III;2;no;strada;41,943365;12,512117;10;no;sì;no;sì;33;35;13;18
+1114;3;Via Marcello Palmisano;Via Marcello Palmisano;Santa Maria della Pietà;XIV;2;no;strada;41,932753;12,397038;10;no;no;no;no;12;79;3;6
+1115;3;Viale Silvio Gigli;Viale Silvio Gigli;Grottarossa Est;XV;2;no;strada;41,979559;12,497804;10;no;no;no;no;30;0;68;2
+1116;3;Via Maria Elena Bettini;Via Maria Elena Bettini;Fidene;III;2;no;strada;41,973338;12,506613;10;no;no;no;no;17;57;17;10
+1117;3;Cassia / Barbarano Romano;Via Cassia;Giustiniana;XV;2;no;fermata;41,97782;12,423255;10;sì;no;no;sì;63;18;7;13
+1118;3;Piazzale Van Gogh;Piazzale Van Gogh;Torre Angela;VI;2;no;strada;41,863121;12,651403;10;sì;no;no;no;21;51;17;11
+1119;3;Via Ludovico Caldesi;Via Ludovico Caldesi;Casal de' Pazzi;IV;2;no;strada;41,934606;12,549307;10;no;no;sì;no;19;39;34;8
+1120;3;Via Gradoli;Via Gradoli;Tomba di Nerone;XV;2;no;strada;41,967927;12,43445;10;no;no;no;sì;14;67;9;11
+1121;3;Campo Farnia / Civ. 166;Via Campo Farnia;Quarto Miglio;VII;2;no;fermata;41,830248;12,577527;10;no;sì;no;no;38;48;6;7
+1122;3;Via dell'Appagliatore;Via dell'Appagliatore;Ostia Nord;X;2;no;strada;41,742859;12,26289;10;sì;sì;no;no;15;53;19;13
+1123;3;Via delle Case Basse;Via delle Case Basse;Acilia Nord;X;2;no;strada;41,787928;12,366377;10;sì;no;no;no;38;48;6;7
+1124;3;Via Giovanni Matteo Adami;Via Giovanni Matteo Adami;Acilia Nord;X;2;no;strada;41,791892;12,35704;10;sì;no;no;no;29;60;4;7
+1125;3;Cortina d'Ampezzo;Viale Cortina d'Ampezzo;Medaglie d' Oro;XIV;2;sì;strada;41,942129;12,435973;10;no;no;no;no;21;43;20;16
+1126;3;Panama;Via Panama;Salario;II;2;sì;strada;41,925016;12,49775;10;no;sì;no;no;12;30;34;24
+1127;3;Verano (Verano);Viale Dello Scalo San Lorenzo;Verano;II;2;sì;strada;41,898088;12,521124;12;no;no;no;no;27;21;17;35
+1128;3;Quirinale;Via della Dataria;Centro Storico;I;2;sì;strada;41,898965;12,486348;20;no;no;no;sì;31;5;36;27
+1129;3;Fori Imperiali;Via Alessandrina;Zona Archeologica;I;1;sì;strada;41,892915;12,487404;18;no;sì;sì;sì;58;5;18;19
+1130;3;Marucchi;Piazza Orazio Marucchi;Nomentano;II;2;sì;strada;41,920997;12,521177;18;no;no;sì;sì;27;29;20;24
+1131;3;Salerno;Piazza Salerno;Nomentano;II;2;sì;strada;41,910597;12,513171;20;no;no;no;no;59;12;13;16
+1132;3;Castel Porziano / Torcegno;Viale di Castel Porziano;Infernetto;X;2;no;fermata;41,73827;12,375095;10;sì;no;no;no;35;24;29;11
+1133;3;Castel Porziano / Salorno;Viale di Castel Porziano;Infernetto;X;2;no;fermata;41,73593;12,365813;10;sì;no;no;no;33;42;7;18
+1134;3;Castel Porziano / Dobbiaco;Viale di Castel Porziano;Infernetto;X;2;no;fermata;41,740033;12,382177;10;sì;no;no;no;65;22;9;4
+1135;3;Castel Porziano / Vecchi;Viale di Castel Porziano;Infernetto;X;2;no;fermata;41,733262;12,355282;10;sì;no;no;no;48;34;7;11
+1136;3;Castel Porziano / Pinzolo;Viale di Castel Porziano;Infernetto;X;2;no;fermata;41,736968;12,370023;10;sì;no;no;no;46;40;7;6
+1137;3;Via Umberto Giordano;Via Umberto Giordano;Infernetto;X;2;no;strada;41,74142;12,36091;10;sì;sì;no;no;0;53;5;42
+1138;3;Via Pietro Romani;Via Pietro Romani;Infernetto;X;2;no;strada;41,747201;12,370865;10;sì;sì;no;no;14;66;12;8
+1139;3;Castel Porziano / Stradella;Viale di Castel Porziano;Infernetto;X;2;no;fermata;41,73455;12,36043;10;sì;no;no;no;27;43;9;20
+1140;3;D'Arpe / Perrone;Via Gustavo d'Arpe;Vallerano Castel di Leva;IX;2;no;fermata;41,764998;12,476792;10;sì;no;no;no;40;27;14;19
+1141;3;Via Alighiero Noschese;Via Alighiero Noschese;Vallerano Castel di Leva;IX;2;no;strada;41,784978;12,474655;10;sì;no;no;sì;20;13;57;10
+1142;3;Ardeatina / Divino Amore;Strada Provinciale 3 / E Ardeatina;Vallerano Castel di Leva;IX;2;no;fermata;41,776013;12,545075;10;sì;no;no;no;75;16;2;7
+1143;3;Via Arnoldo Mondadori;Via Arnoldo Mondadori;Vallerano Castel di Leva;IX;2;no;strada;41,770191;12,476886;10;sì;no;no;no;14;47;14;25
+1144;3;Stazione Ostia Antica;Via di Castel Fusano;Ostia Antica;X;1;no;treno;41,757842;12,3044;12;sì;sì;no;sì;92;3;2;3
+1145;3;Via San Massimo;Via San Massimo;Ostia Antica;X;2;no;strada;41,762203;12,302031;10;sì;no;no;sì;18;32;36;14
+1146;3;Via Luigi Savignoni;Via Luigi Savignoni;Ostia Antica;X;2;no;strada;41,766583;12,30819;10;sì;sì;no;sì;17;64;4;14
+1147;3;Via Giuseppe Lugli;Via Giuseppe Lugli;Ostia Antica;X;2;no;strada;41,77247;12,309285;10;sì;sì;no;no;15;73;4;8
+1148;3;Stazione Vitinia;Via Copparo;Mezzocammino;IX;1;no;treno;41,795246;12,403727;14;sì;no;no;sì;80;8;5;7
+1149;3;Via Pianoro;Via Pianoro;Mezzocammino;IX;2;no;strada;41,791242;12,408892;10;sì;no;no;no;18;59;6;16
+1150;3;Cassia / Baccarica;Via Baccarica;La Storta;XV;2;no;fermata;42,005558;12,380303;12;sì;no;no;no;61;13;17;9
+1151;3;Cassia / Isola Farnese;Via Cassia;La Storta;XV;2;no;fermata;42,013817;12,377242;10;sì;no;no;no;34;33;13;19
+1152;3;Via Vittorio De Sica;Via Vittorio De Sica;La Storta;XV;2;no;strada;42,021142;12,374387;10;sì;no;no;no;33;23;11;34
+1153;3;Via Gino Rocca;Via Gino Rocca;La Storta;XV;2;no;strada;42,013303;12,371538;10;sì;no;no;no;5;73;11;11
+1154;3;Ortucchio / Pietraferrazzana;Via Ortucchio;Settecamini;IV;2;no;fermata;41,9343;12,648888;10;sì;no;no;no;52;37;5;5
+1155;3;Via Ortucchio;Via Ortucchio;Settecamini;IV;2;no;strada;41,931652;12,646211;10;sì;no;no;no;41;35;11;12
+1156;3;Via Tor Tre Teste;Via Tor Tre Teste;Tor Tre Teste;V;2;no;strada;41,884195;12,592824;10;no;no;no;no;21;66;8;5
+1157;3;Troilo Il Grande;Viale Ratto delle Sabine;Sant'Alessandro;IV;2;no;fermata;41,94564;12,600203;12;sì;no;sì;sì;26;54;5;15
+1158;3;San Giovanni In Argentella;Via San Giovanni In Argentella;Sant'Alessandro;IV;2;no;fermata;41,94934;12,602892;10;sì;no;no;no;26;41;14;19
+1159;3;Cassia / Silla;Via Cassia;Giustiniana;XV;2;no;fermata;41,9835;12,410862;10;sì;no;no;sì;47;25;16;13
+1160;3;Cassia / Bassano Romano;Via Cassia;Giustiniana;XV;2;no;fermata;41,985848;12,404082;10;sì;no;no;sì;64;18;6;12
+1161;3;Via Ridolfo Livi;Via Ridolfo Livi;Giustiniana;XV;2;no;strada;41,989195;12,403595;10;sì;no;no;no;15;59;7;18
+1162;3;Massimilla / Belfanti;Via della Massimilla;Massimina;XII;2;no;fermata;41,878262;12,349464;10;sì;no;no;no;29;48;5;18
+1163;3;Casale Lumbroso / Santini;Via del Casale Lumbroso;Massimina;XII;2;no;fermata;41,879653;12,362283;10;sì;no;no;no;38;33;8;21
+1164;3;Guerra R. / Checcucci;Via Romano Guerra;Massimina;XII;2;no;fermata;41,881538;12,352188;10;sì;no;no;no;45;33;7;15
+1165;3;Stazione Ponte Galeria;Via Portuense;Ponte Galeria;XI;1;no;treno;41,818085;12,344561;12;sì;no;sì;no;70;14;5;10
+1166;3;Via Tortolì;Via Tortolì;Ponte Galeria;XI;2;no;strada;41,818392;12,351989;10;sì;no;no;no;28;53;11;8
+1167;3;Via Gavoi;Via Gavoi;Ponte Galeria;XI;2;no;strada;41,836378;12,355738;10;sì;no;no;no;14;80;3;4
+1168;3;Tesauro;Via Emanuele Tesauro;Bufalotta;III;2;no;fermata;41,980903;12,561762;10;sì;sì;no;no;47;41;3;10
+1169;3;Via Gesualdo Bufalino;Via Gesualdo Bufalino;Bufalotta;III;2;no;strada;41,982666;12,555637;10;sì;no;no;no;53;42;2;4
+1170;3;Bufalotta / Falerone;Via della Bufalotta;Bufalotta;III;2;no;fermata;41,973565;12,551683;10;sì;no;no;no;44;26;9;21
+1171;3;Prenestina / Cervinara;Via Prenestina;Torre Angela;VI;2;no;fermata;41,892643;12,630262;10;sì;no;no;sì;22;46;13;19
+1172;3;Via Luigi Gastinelli;Via Luigi Gastinelli;Acqua Vergine;VI;2;no;strada;41,905971;12,654963;10;sì;no;no;no;24;70;0;5
+1173;3;Ponte di Nona / Prenestina;Via del Ponte di Nona;Lunghezza;VI;2;no;fermata;41,891612;12,66728;10;sì;no;no;sì;62;21;9;8
+1174;3;Polense / Antica Gabii;Via Polense;San Vittorino;VI;2;no;fermata;41,890847;12,69826;10;sì;no;no;sì;87;5;2;6
+1175;3;Via Giuseppe Medail;Via Giuseppe Medail;Lunghezza;VI;2;no;strada;41,924821;12,674279;10;sì;no;no;no;48;34;13;4
+1176;3;Via Carlo Veneziani;Via Carlo Veneziani;Magliana;XI;2;no;strada;41,823386;12,41044;10;no;no;no;no;35;0;57;8
+1177;3;Crocco;Viale Gaetano Arturo Crocco;Magliana;XI;2;no;fermata;41,823695;12,396463;10;no;no;no;no;51;37;7;5
+1178;3;Toyoda;Via Kiiciro Toyoda;Magliana;XI;2;no;fermata;41,826402;12,397097;10;no;no;no;no;47;27;23;3
+1179;3;Viale Castello della Magliana;Viale Castello della Magliana;Magliana;XI;2;no;strada;41,821515;12,415641;10;no;no;no;no;13;0;79;7
+1180;3;Candoni / Magliana;Via Luigi Candoni;Magliana;XI;2;no;fermata;41,828662;12,41618;10;no;no;no;no;87;1;10;2
+1181;3;Magliana / Marchetti;Via della Magliana;Magliana;XI;2;no;fermata;41,82345;12,404372;10;no;no;no;no;50;15;28;7
+1182;3;Stazione Aurelia;Via della Stazione Aurelia;Pisana;XII;1;no;treno;41,882773;12,394308;10;no;no;no;sì;87;4;5;4
+1183;3;Via della Vignaccia;Via della Vignaccia;Pisana;XII;2;no;strada;41,871756;12,399236;10;no;no;no;no;47;24;24;6
+1184;3;Via San Giovanni Eudes;Via San Giovanni Eudes;Buon Pastore;XII;2;no;strada;41,873687;12,410187;10;no;no;no;no;56;29;12;3
+1185;3;Via Avegno;Via Avegno;Pisana;XII;2;no;strada;41,883903;12,401915;10;no;no;no;sì;14;57;14;14
+1186;3;Via degli Aldobrandeschi;Via degli Aldobrandeschi;Pisana;XII;2;no;strada;41,875988;12,393459;10;no;no;no;no;29;2;51;18
+1187;3;Aldobrandeschi;Via degli Aldobrandeschi;Pisana;XII;2;no;fermata;41,880573;12,401519;10;no;no;no;no;30;46;9;15
+1188;3;Via Tullio Ascarelli;Via Tullio Ascarelli;Pantano di Grano;XII;2;no;strada;41,870878;12,355368;10;sì;no;no;no;38;43;6;13
+1189;3;Casale Lumbroso / Severini;Via del Casale Lumbroso;Pantano di Grano;XII;2;no;fermata;41,872223;12,364358;10;sì;no;no;no;44;35;7;14
+1190;3;Via Paolo Pericoli;Via Paolo Pericoli;Pantano di Grano;XII;2;no;strada;41,872578;12,347731;10;sì;no;no;no;7;67;18;8
+1191;3;Boccea / Morsasco;Via di Boccea;Boccea;XIII;2;no;fermata;41,925465;12,36199;10;sì;no;no;no;63;25;5;7
+1192;3;Via di Casal Selce;Via di Casal Selce;Boccea;XIII;2;no;strada;41,917109;12,352658;10;sì;no;no;no;20;51;13;17
+1193;3;Via Campagnano;Via Campagnano;Tomba di Nerone;XV;2;no;strada;41,962766;12,457319;10;no;no;no;no;4;60;24;12
+1194;3;Stazione Torricola;Piazza della Stazione di Torricola;Appia Antica Nord;VIII;1;no;treno;41,809678;12,557679;10;no;sì;no;no;99;0;1;0
+1195;3;Ardeatina / Cecchignola;Via Ardeatina;Cecchignola;VIII;2;no;fermata;41,822157;12,519507;10;no;no;no;no;54;31;8;8
+1196;3;Appia Pignatelli / Menofilo;Via Appia Pignatelli;Appia Antica Nord;VIII;2;no;fermata;41,837637;12,548637;10;no;sì;no;sì;48;24;14;14
+1197;3;Via Ardeatina;Via Ardeatina;Navigatori;VIII;2;no;strada;41,859754;12,507282;10;no;no;sì;no;32;11;40;17
+1198;3;Vicolo della Basilica;Vicolo della Basilica;Appia Antica Nord;VIII;2;no;strada;41,856179;12,517246;10;no;sì;sì;no;50;4;28;18
+1199;3;Ardeatina / Millevoi;Via Ardeatina;Appia Antica Nord;VIII;2;no;fermata;41,817362;12,52228;10;no;no;no;no;61;24;12;3
+1200;3;Via Viggiano;Via Viggiano;Appia Antica Nord;VIII;2;no;strada;41,827555;12,522343;10;no;no;no;sì;63;7;19;11
+1201;3;Via Appia Nuova (Appia Antica Nord);Via Appia Nuova;Appia Antica Nord;VIII;2;no;strada;41,831217;12,55518;10;no;no;no;no;60;20;11;9
+1202;3;Tor Cervara / Eneide;Via di Tor Cervara;Tor Cervara;IV;2;no;fermata;41,921315;12,588806;10;no;no;no;no;63;15;7;15
+1203;3;Tor Cervara / Cervelletta;Via di Tor Cervara;Tor Cervara;IV;2;no;fermata;41,913326;12,591231;10;no;no;no;no;54;1;42;4
