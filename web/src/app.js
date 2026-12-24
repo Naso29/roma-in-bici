@@ -61,7 +61,7 @@ function Stazione({ id, apri, chiudi }) {
     <${Esito} forte=${"Fase " + s.f} testo=${quando}/>
     <dl class="conti"><dt>Residenti entro ${rif.raggio} metri</dt><dd>${fmt(s.r)}</dd>
       ${s.nd.map((n) => html`<dt>${n[0] === "M" ? "Metro" : "Treno"} ${n[1]}</dt><dd>a ${metri(n[2])}</dd>`)}
-      <dt>Ciclabile entro 200 metri</dt><dd>${s.ce ? "sì" : "no"}</dd>
+      <dt>Ciclabile entro 200 metri</dt><dd>${s.ce ? "sì" : s.cp === 1 ? "in arrivo" : s.cp === 2 ? "nel piano del Comune" : "no"}</dd>
       <dt>Zona</dt><dd><button class="via" onClick=${() => apri({ t: "q", id: q.id })}>${q.n}</button><small>Municipio ${ROM[s.m]}</small></dd></dl>
     <${Stima}>censimento ISTAT 2021, distanze in linea d'aria. La posizione è indicativa.<//>
     <p><a href=${`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${s.y},${s.x}`} target="_blank" rel="noopener">Guarda questo punto dalla strada</a> <span class="nota">(si apre Google Street View)</span></p>
@@ -147,7 +147,7 @@ function Metodo({ chiudi }) {
     <h2>Le stazioni</h2><p>${fmt(rif.citta.st[2])} punti scelti dove ci sono più trasporto pubblico, residenti, persone che arrivano per lavoro o studio, negozi e servizi. Fuori dal raccordo, solo nei quartieri che si raggiungono in bici su strade abbastanza sicure. La posizione è indicativa: quella esatta si decide strada per strada.</p>
     <h2>I residenti vicini</h2><p>Stima basata su: censimento ISTAT 2021, residenti entro ${rif.raggio} metri in linea d'aria da una stazione. Numeri arrotondati.</p>
     <h2>Zone e strade</h2><p>Quartieri e rioni sono quelli della nuova mappa di Roma Capitale. A una strada appartengono le stazioni entro ${rif.raggio_via} metri.</p>
-    <h2>Fonti</h2><p>Residenti: <a href="https://www.istat.it" target="_blank" rel="noopener">ISTAT</a>. Quartieri: <a href="https://www.comune.roma.it/web/it/i-quartieri-di-roma-tutti-i-mun.page" target="_blank" rel="noopener">Roma Capitale</a>. Ciclabili, fermate e linee: <a href="https://romamobilita.it" target="_blank" rel="noopener">Roma Servizi per la Mobilità</a>. Mappa e strade: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> tramite <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>.</p>
+    <h2>Fonti</h2><p>Residenti: <a href="https://www.istat.it" target="_blank" rel="noopener">ISTAT</a>. Quartieri: <a href="https://www.comune.roma.it/web/it/i-quartieri-di-roma-tutti-i-mun.page" target="_blank" rel="noopener">Roma Capitale</a>. Ciclabili di oggi e del piano (Biciplan, gennaio 2025), fermate e linee: <a href="https://romamobilita.it" target="_blank" rel="noopener">Roma Servizi per la Mobilità</a>. Mappa e strade: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> tramite <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>.</p>
     <p class="firma">${FIRMA}. Sito gemello sugli autobus: <a href=${BUS} target="_blank" rel="noopener">Roma con i mezzi</a>.</p></div></div>`;
 }
 
@@ -168,7 +168,7 @@ const indirizzo = (r) => (SITO ? "/" : "#/") + percorso(r);
 const unisci = (b, ...pt) => pt.reduce((a, p) => [Math.min(a[0], p[0]), Math.min(a[1], p[1]), Math.max(a[2], p[0]), Math.max(a[3], p[1])], [...b]);
 
 function App() {
-  const [via, setVia] = useState(leggi), [intro, setIntro] = useState(() => !leggi()), [met, setMet] = useState(false), [fasi, setFasi] = useState([1, 2, 3]), [ferro, setFerro] = useState(true), [cicl, setCicl] = useState(true), [, setStrade] = useState(!!rif.strade);
+  const [via, setVia] = useState(leggi), [intro, setIntro] = useState(() => !leggi()), [met, setMet] = useState(false), [fasi, setFasi] = useState([1, 2, 3]), [ferro, setFerro] = useState(true), [cicl, setCicl] = useState(true), [futuro, setFuturo] = useState(true), [, setStrade] = useState(!!rif.strade);
   const [largo, setLargo] = useState(() => matchMedia("(min-width:901px)").matches), [leg, setLeg] = useState(false);
   useEffect(() => { const q = matchMedia("(min-width:901px)"), f = () => setLargo(q.matches); q.addEventListener("change", f); rif.pronteStrade.then(() => setStrade(true)); return () => q.removeEventListener("change", f); }, []);
   useEffect(() => { const f = () => { const x = leggi(); setVia(x); if (x) setIntro(false); }; addEventListener("hashchange", f); addEventListener("popstate", f); return () => { removeEventListener("hashchange", f); removeEventListener("popstate", f); }; }, []);
@@ -183,7 +183,7 @@ function App() {
   const Municipi = html`<select aria-label="Scegli un municipio" value="" onChange=${(e) => e.target.value && vai({ t: "mun", id: +e.target.value })}><option value="">Scegli un municipio</option>${ROM.slice(1).map((r, i) => html`<option value=${i + 1}>Municipio ${r}</option>`)}</select>`;
   const cambia = (k) => setFasi((v) => (v.includes(k) ? v.filter((x) => x !== k) : [...v, k].sort()));
   return html`<div class=${"pagina" + (via ? " con-scheda" : "")}>
-    <div class="mapbox"><${Mappa} fasi=${fasi} ferro=${ferro} cicl=${cicl} stazione=${stazione} evid=${evid} zona=${zona} mun=${mun} via=${strada} riquadro=${riq} apri=${vai} vista=${(intro ? 0 : 1) + (largo ? 2 : 0) + (via ? 4 : 0)} margini=${via ? (largo ? { top: 40 } : { top: 46, bottom: 26, left: 16, right: 16 }) : largo ? { left: 300 } : { top: 170, bottom: 30 }}/>
+    <div class="mapbox"><${Mappa} fasi=${fasi} ferro=${ferro} cicl=${cicl} futuro=${futuro} stazione=${stazione} evid=${evid} zona=${zona} mun=${mun} via=${strada} riquadro=${riq} apri=${vai} vista=${(intro ? 0 : 1) + (largo ? 2 : 0) + (via ? 4 : 0)} margini=${via ? (largo ? { top: 40 } : { top: 46, bottom: 26, left: 16, right: 16 }) : largo ? { left: 300 } : { top: 170, bottom: 30 }}/>
       <div class="insegna"><div class="banda"><a href=${indirizzo(null)} onClick=${(e) => { e.preventDefault(); vai(null); }}>Roma in bici</a><small>${FIRMA}</small></div>
         <div class="dentro"><${Cerca} apri=${vai} id="cerca-mappa" breve/>
         <div class="navi">${Municipi}<button class="bot" onClick=${() => vai({ t: "prop" })}>La proposta in breve</button></div>
@@ -191,7 +191,8 @@ function App() {
         <div class=${"classi" + (largo || leg ? "" : " chiusa")}>
           ${[1, 2, 3].map((k) => html`<label key=${k}><input type="checkbox" checked=${fasi.includes(k)} onChange=${() => cambia(k)}/><i class="pallino" style=${{ background: FASI[k].pieno, borderColor: k === 1 ? FASI[1].pieno : FASI[k].bordo }}></i><span>Stazioni della fase ${k}<small>${fmt(k === 1 ? c.st[0] : c.st[k - 1] - c.st[k - 2])} stazioni proposte</small></span></label>`)}
           <label><input type="checkbox" checked=${ferro} onChange=${() => setFerro(!ferro)}/><i class="pallino" style="background:#111;border-color:#111"></i><span>Metro e treni<small>pallino nero la metro, bianco i treni</small></span></label>
-          <label><input type="checkbox" checked=${cicl} onChange=${() => setCicl(!cicl)}/><i class="riga-c"></i><span>Ciclabili di oggi</span></label></div>
+          <label><input type="checkbox" checked=${cicl} onChange=${() => setCicl(!cicl)}/><i class="riga-c"></i><span>Ciclabili di oggi</span></label>
+          <label><input type="checkbox" checked=${futuro} onChange=${() => setFuturo(!futuro)}/><i class="riga-c futura"></i><span>Ciclabili nel piano del Comune<small>tratti lunghi: finanziate o in cantiere</small></span></label></div>
         <p class=${"nota avverte" + (largo || leg ? "" : " chiusa")}>È una proposta, non un piano del Comune. <button class="testo" onClick=${() => setMet(true)}>Dati e metodo</button></p></div></div></div>
     ${via?.t === "st" && html`<${Stazione} key=${"s" + via.id} id=${via.id} apri=${vai} chiudi=${chiudi}/>`}
     ${via?.t === "q" && html`<${Zona} key=${"q" + via.id} id=${via.id} apri=${vai} chiudi=${chiudi}/>`}

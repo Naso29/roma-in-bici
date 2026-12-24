@@ -35,10 +35,10 @@ const raggio = (piu = 0) => ["interpolate", ["exponential", 1.5], ["zoom"], 9, 1
 function cerchio(x, y, r) { const c = []; for (let k = 0; k <= 64; k++) { const a = (k / 64) * 2 * Math.PI; c.push([x + (r * Math.cos(a)) / (111320 * Math.cos((y * Math.PI) / 180)), y + (r * Math.sin(a)) / 110574]); } return { type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [c] } }; }
 
 /**
- * La rete proposta. fasi: fasi accese; ferro, cicl: strati di sfondo; stazione: quella aperta; evid: stazioni da mettere in risalto;
+ * La rete proposta. fasi: fasi accese; ferro, cicl, futuro: strati di sfondo (metro e treni, ciclabili di oggi, ciclabili del piano del Comune); stazione: quella aperta; evid: stazioni da mettere in risalto;
  * zona, mun: contorni da disegnare; via: nome della strada da segnare; riquadro: dove guardare; apri: cosa fare al clic.
  */
-export function Mappa({ fasi, ferro, cicl, stazione = null, evid = [], zona = null, mun = null, via = null, riquadro = null, apri, margini, vista = 0 }) {
+export function Mappa({ fasi, ferro, cicl, futuro, stazione = null, evid = [], zona = null, mun = null, via = null, riquadro = null, apri, margini, vista = 0 }) {
   const div = useRef(), st = useRef({}), [pronta, setP] = useState(false), [err, setErr] = useState(null);
   st.current.apri = apri; st.current.margini = margini;
   useEffect(() => {
@@ -51,7 +51,7 @@ export function Mappa({ fasi, ferro, cicl, stazione = null, evid = [], zona = nu
       const [sf, gq, gm] = await Promise.all([json("sfondo.json"), json("quartieri.geojson"), json("municipi.geojson")]);
       const linee = (l) => fc(l.map((c) => ({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: c } })));
       m.addSource("q", { type: "geojson", data: gq }); m.addSource("mun", { type: "geojson", data: gm });
-      m.addSource("cicl", { type: "geojson", data: linee(sf.ciclabili) }); m.addSource("metro", { type: "geojson", data: linee(sf.metro.flatMap((x) => (typeof x.c[0][0] === "number" ? [x.c] : x.c))) });
+      m.addSource("cicl", { type: "geojson", data: linee(sf.ciclabili) }); m.addSource("cicl-a", { type: "geojson", data: linee(sf.in_arrivo) }); m.addSource("cicl-p", { type: "geojson", data: linee(sf.previste) }); m.addSource("metro", { type: "geojson", data: linee(sf.metro.flatMap((x) => (typeof x.c[0][0] === "number" ? [x.c] : x.c))) });
       m.addSource("nodi", { type: "geojson", data: fc(rif.nodi.map((o) => ({ type: "Feature", properties: { t: o.t, n: o.n }, geometry: { type: "Point", coordinates: [o.x, o.y] } }))) });
       m.addSource("st", { type: "geojson", data: fc(rif.stazioni.map((s) => punto(s))) });
       for (const k of ["evid", "sel", "area"]) m.addSource(k, { type: "geojson", data: vuota });
@@ -59,6 +59,8 @@ export function Mappa({ fasi, ferro, cicl, stazione = null, evid = [], zona = nu
       m.addLayer({ id: "q-area", type: "fill", source: "q", paint: { "fill-color": "#000", "fill-opacity": 0 } }, "strade-b");
       m.addLayer({ id: "via-b", type: "line", source: "base", "source-layer": "strade", filter: ["==", ["get", "n"], ""], layout: tondo, paint: { "line-color": "#6fcf5a", "line-width": larg(5, 9, 18) } }, "vie");
       m.addLayer({ id: "via", type: "line", source: "base", "source-layer": "strade", filter: ["==", ["get", "n"], ""], layout: tondo, paint: { "line-color": "#111111", "line-width": larg(1.6, 3, 6) } }, "vie");
+      m.addLayer({ id: "cicl-p", type: "line", source: "cicl-p", layout: { "line-join": "round" }, paint: { "line-color": "#2463a6", "line-opacity": 0.8, "line-width": larg(0.6, 1.7, 3.2), "line-dasharray": [1.2, 1.6] } }, "vie");
+      m.addLayer({ id: "cicl-a", type: "line", source: "cicl-a", layout: { "line-join": "round" }, paint: { "line-color": "#2463a6", "line-width": larg(0.7, 1.9, 3.5), "line-dasharray": [4, 1.5] } }, "vie");
       m.addLayer({ id: "cicl", type: "line", source: "cicl", layout: tondo, paint: { "line-color": "#2463a6", "line-width": larg(0.5, 1.5, 3.5) } }, "vie");
       m.addLayer({ id: "metro", type: "line", source: "metro", layout: tondo, paint: { "line-color": "#4a4a4a", "line-width": larg(1.2, 2.4, 4) } }, "vie");
       m.addLayer({ id: "q-bordi", type: "line", source: "q", minzoom: 12.5, paint: { "line-color": "#8b979d", "line-width": 0.8, "line-dasharray": [3, 2] } }, "vie");
@@ -89,7 +91,7 @@ export function Mappa({ fasi, ferro, cicl, stazione = null, evid = [], zona = nu
   // strati accesi
   useEffect(() => { if (!pronta) return; const m = st.current.m, v = (id, on) => m.setLayoutProperty(id, "visibility", on ? "visible" : "none");
     const f = ["in", ["get", "f"], ["literal", fasi]]; m.setFilter("st", f); m.setFilter("st-n", f);
-    v("metro", ferro); v("nodi", ferro); v("nodi-n", ferro); v("cicl", cicl); }, [pronta, fasi.join(), ferro, cicl]);
+    v("metro", ferro); v("nodi", ferro); v("nodi-n", ferro); v("cicl", cicl); v("cicl-a", futuro); v("cicl-p", futuro); }, [pronta, fasi.join(), ferro, cicl, futuro]);
   // che cosa è in risalto
   useEffect(() => { if (!pronta) return; const m = st.current.m, s = stazione && rif.st.get(stazione);
     m.getSource("sel").setData(s ? fc([punto(s)]) : vuota); m.getSource("area").setData(s ? fc([cerchio(s.x, s.y, rif.raggio)]) : vuota);

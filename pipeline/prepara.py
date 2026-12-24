@@ -108,11 +108,23 @@ bus = [sorted(set().union(*[linee_di.get(fid[j], set()) for j in tf.query_ball_p
 
 # ---------- stazioni
 ll = lambda v: round(float(v), 5)
+# ciclabili del Biciplan (Roma Servizi per la Mobilità, gennaio 2025): quelle di oggi, quelle finanziate o in cantiere ("breve"), quelle solo nel piano
+C = json.loads((ING / "ciclabili.json").read_text())
+def _linee(chiavi):
+    ver = Transformer.from_crs(4326, 32633, always_xy=True); out = []
+    for k_ in chiavi:
+        for l in C[k_]:
+            a = np.array(l); x_, y_ = ver.transform(a[:, 0], a[:, 1]); out.append(shapely.LineString(np.c_[x_, y_]))
+    return shapely.STRtree(out)
+RAGGIO_CICL = 200.0
+_arr, _pia = _linee(["breve"]), _linee(["programmata", "pianificata"])
+# 1 = una ciclabile finanziata o in cantiere entro 200 metri, 2 = una solo nel piano, 0 = nessuna
+cic_prev = np.array([1 if len(_arr.query(g_, predicate="dwithin", distance=RAGGIO_CICL)) else 2 if len(_pia.query(g_, predicate="dwithin", distance=RAGGIO_CICL)) else 0 for g_ in shapely.points(SXY)])
 ST = []
 for i, r in enumerate(S.itertuples()):
     vic = [(float(dn[i, j]), NODI[j]) for j in np.where(dn[i] <= RAGGIO)[0]]
     ST.append(dict(i=int(r.ordine), n=r.stazione, v=r.via, q=int(Q.id.values[sq[i]]), m=int(smun[i]), f=int(fase[i]), t=r.tipo, x=ll(r.longitudine), y=ll(r.latitudine),
-        r=tondo(pop[palla[i]].sum(), 100), c=[int(r.quota_trasporto_pubblico), int(r.quota_residenti), int(r.quota_arrivi_2011), int(r.quota_luoghi)], ce=r.ciclabile_esistente_200m == "sì",
+        r=tondo(pop[palla[i]].sum(), 100), c=[int(r.quota_trasporto_pubblico), int(r.quota_residenti), int(r.quota_arrivi_2011), int(r.quota_luoghi)], ce=r.ciclabile_esistente_200m == "sì", cp=int(cic_prev[i]),
         nd=[[o["t"], o["n"], tondo(d, 10)] for d, o in sorted(vic, key=lambda a: a[0])], bus=bus[i]))
 
 # ---------- quartieri
@@ -144,8 +156,7 @@ gq = Q.copy(); gq["geometry"] = shapely.coverage_simplify(shapely.make_valid(gq.
 scrivi("quartieri.geojson", {"type": "FeatureCollection", "features": [{"type": "Feature", "id": int(r.id), "properties": {"id": int(r.id), "n": r.nome, "t": r.tipo, "m": int(r.mun)}, "geometry": json.loads(shapely.to_geojson(shapely.set_precision(r.geometry, 1e-5)))} for r in gq.itertuples() if not r.geometry.is_empty]})
 gm = gq.dissolve("mun").reset_index()
 scrivi("municipi.geojson", {"type": "FeatureCollection", "features": [{"type": "Feature", "id": int(r.mun), "properties": {"id": int(r.mun), "n": "Municipio " + ROM[int(r.mun)]}, "geometry": json.loads(shapely.to_geojson(shapely.set_precision(r.geometry, 1e-5)))} for r in gm.itertuples()]})
-C = json.loads((ING / "ciclabili.json").read_text())
-scrivi("sfondo.json", dict(ciclabili=C["esistente"], metro=[dict(l=m_["l"][2:-1], c=m_["c"]) for m_ in F["metro"] if m_["l"].endswith("A")]))
+scrivi("sfondo.json", dict(ciclabili=C["esistente"], in_arrivo=C["breve"], previste=C["programmata"] + C["pianificata"], metro=[dict(l=m_["l"][2:-1], c=m_["c"]) for m_ in F["metro"] if m_["l"].endswith("A")]))
 
 # ---------- strade: per ogni nome, le stazioni lungo la strada o la più vicina
 # Overture ha anche sentieri, piste da mountain bike e nomi in inglese: restano solo i nomi che cominciano come una strada
@@ -165,6 +176,8 @@ for j, g in enumerate(geom):
     righe.append([V.nome.values[j], int(Q.id.values[mq[j]]), rif, tondo(shapely.distance(g, spt[stt.nearest(g)]), 50) if not len(vic) else 0, round(x0, 4), round(y0, 4), round(x1, 4), round(y1, 4)])
 righe.sort(key=lambda r: r[0].lower())
 scrivi("strade.json", righe)
+(ING.parent / "uscita").mkdir(exist_ok=True)
+pd.DataFrame(dict(ordine=S.ordine.values, stazione=S.stazione.values, municipio=[ROM[int(m_)] for m_ in smun], fase=fase)).to_csv(ING.parent / "uscita" / "fasi_per_municipio.csv", sep=";", index=False, encoding="utf-8-sig")
 
 # ---------- riepilogo a schermo
 print("fasi:", np.bincount(fase)[1:], "| residenti entro 300 m:", CI["cop"], "su", CI["res"], "|", [round(100 * c / CI["res"]) for c in CI["cop"]], "%")

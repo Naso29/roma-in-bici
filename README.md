@@ -1,6 +1,6 @@
 # Roma in bici
 
-Una proposta di bici pubbliche a stazioni per Roma: 1.203 stazioni in tre fasi, da esplorare su una mappa.
+Una proposta di bici pubbliche a stazioni per Roma: oltre 1.200 stazioni in tre fasi, da esplorare su una mappa.
 È una proposta di Giovanni Forti, non un piano del Comune. Sito gemello di [Roma con i mezzi](https://romaconimezzi.it) (`Naso29/bus-roma`), da cui vengono la mappa di base, la ricerca, le schede e l'impianto della pagina.
 
 Il sito non è pubblico. Va su GitHub Pages solo se la variabile `PUBBLICA` del repository vale `si`.
@@ -10,6 +10,8 @@ Il sito non è pubblico. Va su GitHub Pages solo se la variabile `PUBBLICA` del 
 1. Mettere il nuovo elenco in `ingresso/stazioni.csv` (stesse colonne di `stazioni_rete_capillare.csv`).
 2. `pip install -r pipeline/requirements.txt` e poi `python pipeline/prepara.py`: riscrive `public/dati/`.
 3. `cd web && npm ci && node build.mjs ../dist`: la pagina pronta è in `dist/`.
+
+`prepara.py` scrive anche `uscita/fasi_per_municipio.csv`, con la fase di ogni stazione.
 
 `prepara.py` ricalcola le tre fasi, i residenti entro 300 metri, metro, treni e bus vicini, le zone e le strade.
 
