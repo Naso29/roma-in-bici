@@ -15,7 +15,9 @@ const modello = readFileSync("index.html", "utf8").replaceAll("{STAZIONI}", quan
 
 if (pages) {
   const accesso = existsSync("accesso.json") ? JSON.parse(readFileSync("accesso.json", "utf8")) : null;
-  const sito = { base: "/", ...(accesso ? { sale: accesso.sale, impronta: accesso.impronta } : {}) };
+  // chiave di Google per mostrare Street View nelle schede (Maps Embed API): finisce nella pagina, quindi va limitata a questa API e al dominio del sito
+  const maps = process.env.CHIAVE_MAPS || "";
+  const sito = { base: "/", ...(maps ? { maps } : {}), ...(accesso ? { sale: accesso.sale, impronta: accesso.impronta } : {}) };
   const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   const base = modello, NOME = "Roma in bici";
   // finché c'è la password il sito è un'anteprima: i motori di ricerca non devono mostrarlo

@@ -53,6 +53,20 @@ function TabFasi({ st, cop, res, scelta = null, scegli = null }) {
 const cumulo = (ids) => [1, 2, 3].map((k) => ids.filter((i) => rif.st.get(i)?.f <= k).length);
 
 // ---------- schede
+/**
+ * Il posto visto dalla strada. Con una chiave di Google (Maps Embed API, messa da build.mjs in SITO.maps) la scheda
+ * mostra Street View in un riquadro, caricato solo quando lo si chiede: prima del tocco a Google non arriva niente.
+ * Senza chiave, e nell'anteprima che non può mostrare riquadri di altri siti, resta il link.
+ */
+const CHIAVE_MAPS = globalThis.SITO?.maps || "";
+function Posto({ s }) {
+  const [aperto, setAperto] = useState(false), fuori = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${s.y},${s.x}`;
+  if (!CHIAVE_MAPS) return html`<p><a href=${fuori} target="_blank" rel="noopener">Guarda questo punto dalla strada</a> <span class="nota">(si apre Google Street View)</span></p>`;
+  return html`<div class="posto">${aperto
+    ? html`<iframe title=${"Street View vicino a " + s.n} src=${`https://www.google.com/maps/embed/v1/streetview?key=${encodeURIComponent(CHIAVE_MAPS)}&location=${s.y},${s.x}&radius=80&source=outdoor&language=it`} allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+    : html`<button class="bot grande chiaro" onClick=${() => setAperto(true)}>Guarda questo punto dalla strada</button>`}
+    <p class="nota">${aperto ? "Immagine di Google Street View, dal punto fotografato più vicino. " : "Si carica un'immagine da Google Street View. "}<a href=${fuori} target="_blank" rel="noopener">Apri in Google Maps</a></p></div>`;
+}
 function Stazione({ id, apri, chiudi }) {
   const s = rif.st.get(id), q = rif.q.get(s.q), c = rif.citta, nuove = [c.st[0], c.st[1] - c.st[0], c.st[2] - c.st[1]];
   const quando = [`La prima a partire: ${fmt(nuove[0])} stazioni in tutti i municipi`, `La seconda: altre ${fmt(nuove[1])} stazioni`, `La terza: le ultime ${fmt(nuove[2])} stazioni`][s.f - 1];
@@ -64,7 +78,7 @@ function Stazione({ id, apri, chiudi }) {
       <dt>Ciclabile entro 200 metri</dt><dd>${s.ce ? "sì" : s.cp === 1 ? "in arrivo" : s.cp === 2 ? "nel piano del Comune" : "no"}</dd>
       <dt>Zona</dt><dd><button class="via" onClick=${() => apri({ t: "q", id: q.id })}>${q.n}</button><small>Municipio ${ROM[s.m]}</small></dd></dl>
     <${Stima}>censimento ISTAT 2021, distanze in linea d'aria. La posizione è indicativa.<//>
-    <p><a href=${`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${s.y},${s.x}`} target="_blank" rel="noopener">Guarda questo punto dalla strada</a> <span class="nota">(si apre Google Street View)</span></p>
+    <${Posto} s=${s}/>
     <h2>Perché qui</h2><p>Quanto pesa ogni motivo nella scelta di questo punto.</p>
     <table class="fasce motivi"><tbody>${motivi.map((n, k) => html`<tr key=${k}><td><span class="fn">${n}</span><span class="bin"><i style=${{ width: s.c[k] + "%" }}></i></span></td><td class="n">${s.c[k]}%</td></tr>`)}</tbody></table>
     <${Stima}>fermate e corse del trasporto pubblico, censimenti ISTAT, luoghi di attività di Overture Maps.<//>

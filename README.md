@@ -15,6 +15,10 @@ Il sito non è pubblico. Va su GitHub Pages solo se la variabile `PUBBLICA` del 
 
 `prepara.py` ricalcola le tre fasi, i residenti entro 300 metri, metro, treni e bus vicini, le zone e le strade.
 
+## Street View nelle schede
+
+Con la variabile `CHIAVE_MAPS` del repository (una chiave di Google per la Maps Embed API) ogni scheda di stazione mostra Street View in un riquadro, caricato solo quando il visitatore lo chiede. Senza chiave resta il link a Google Maps. La chiave si vede nella pagina: va limitata alla Maps Embed API e al dominio del sito.
+
 ## Cartelle
 
 - `ingresso/`: stazioni proposte, ciclabili di oggi, metro e treni, fermate e linee dei bus.
