@@ -54,6 +54,7 @@ tp = cKDTree(PXY); ts = cKDTree(SXY)
 palla = [np.asarray(b, dtype=np.int64) for b in tp.query_ball_point(SXY, RAGGIO)]
 
 # ---------- le tre fasi
+CORSE_PER_BICI = 7    # ipotesi del lavoro sulla rete (mediana di sette città europee: 6,7)
 NODI_SUBITO = True    # le stazioni a una fermata di metro o treno entrano tutte in prima fase, in aggiunta alle altre
 def fasi():
     nm = np.bincount(smun, minlength=16); fase = np.zeros(n, int); cop = np.zeros(len(pop), bool); preso = np.zeros(n, bool)
@@ -91,11 +92,15 @@ def nodi(lista, tipo):
 NODI = nodi(F["metro_st"], "M") + nodi(F["treno_st"], "T")
 NXY = np.c_[T.transform([o["x"] for o in NODI], [o["y"] for o in NODI])]
 dn = np.hypot(SXY[:, None, 0] - NXY[None, :, 0], SXY[:, None, 1] - NXY[None, :, 1])   # stazioni x nodi
+ROMA = shapely.union_all(shapely.make_valid(gpd.read_file(GEO / "municipi.geojson").to_crs(32633).geometry.values)).buffer(50)
+for o, dentro_ in zip(NODI, shapely.contains(ROMA, shapely.points(NXY))):
+    if not dentro_: o["fuori"] = 1                               # fermata fuori dal comune (Pantano, capolinea della C): non entra nei conti
 for j, o in enumerate(NODI):
     vic = np.where(dn[:, j] <= RAGGIO_NODO)[0]
     o["f"] = int(fase[vic].min()) if len(vic) else 0            # fase in cui arriva la prima stazione entro 200 m; 0 = mai
     o["s"] = int(S.ordine.values[vic[np.argmin(dn[vic, j])]]) if len(vic) else None
     o["x"], o["y"] = round(o["x"], 5), round(o["y"], 5)
+    o["d"] = int(round(dn[:, j].min()))                          # metri dalla stazione di bici più vicina
 ferm = json.loads((ING / "bus_fermate.json").read_text()); perc = json.loads((ING / "bus_percorsi.json").read_text())
 fid = list(ferm); FXY = np.c_[T.transform([ferm[i][1] for i in fid], [ferm[i][2] for i in fid])]
 linee_di = {}
@@ -145,8 +150,9 @@ resm = np.bincount(pm, weights=pop, minlength=16); copm = [somma(pm, k, 16) for 
 MU = {m: dict(res=tondo(resm[m], 1000), cop=[tondo(copm[k][m], 1000) for k in range(3)], st=[int(((fase <= k) & (smun == m)).sum()) for k in (1, 2, 3)],
               quartieri=int(sum(1 for o in QU if o["m"] == m and o["t"] != "z")), serviti=[int(sum(1 for o in QU if o["m"] == m and o["t"] != "z" and any(fase[S.ordine.values == s][0] <= k for s in o["st"]))) for k in (1, 2, 3)]) for m in range(1, 16)}
 CI = dict(res=tondo(pop.sum(), 1000), cop=[tondo((pop * coperto[k]).sum(), 1000) for k in range(3)], st=[int((fase <= k).sum()) for k in (1, 2, 3)],
-          metro=[int(sum(1 for o in NODI if o["t"] == "M" and 0 < o["f"] <= k)) for k in (1, 2, 3)], metro_tot=sum(o["t"] == "M" for o in NODI),
-          treno=[int(sum(1 for o in NODI if o["t"] == "T" and 0 < o["f"] <= k)) for k in (1, 2, 3)], treno_tot=sum(o["t"] == "T" for o in NODI),
+          metro=[int(sum(1 for o in NODI if o["t"] == "M" and 0 < o["f"] <= k)) for k in (1, 2, 3)], metro_tot=sum(o["t"] == "M" and not o.get("fuori") for o in NODI),
+          treno=[int(sum(1 for o in NODI if o["t"] == "T" and 0 < o["f"] <= k)) for k in (1, 2, 3)], treno_tot=sum(o["t"] == "T" and not o.get("fuori") for o in NODI),
+          treno_vicine=sum(o["t"] == "T" and not o.get("fuori") and not o["f"] and o["d"] <= RAGGIO for o in NODI),   # senza stazione entro 200 m, ma con una entro 300
           con_bus=int(sum(1 for b in bus if b)), linee_bus=len(set().union(*map(set, bus))), linee_tot=len(perc))
 # ---------- stalli (facoltativi)
 # ingresso/stalli.csv (ordine;stalli) e ingresso/stalli_nota.txt (su che cosa si basa la stima, una riga) arrivano dal lavoro sulla rete.
@@ -168,6 +174,14 @@ if (ING / "stalli.csv").exists():
             o["lim"] = "n" if not misurato else "s" if r_.limite == "spazio" else "m" if r_.limite == "minimo" else "d"
     for m_, o in MU.items(): o["sl"] = [int(sum(x["sl"] for x in ST if x["m"] == int(m_) and x["f"] <= k)) for k in (1, 2, 3)]
     CI["sl"] = [int(sum(x["sl"] for x in ST if x["f"] <= k)) for k in (1, 2, 3)]; STALLI = nota
+    # ingresso/confronto_citta.csv (dal lavoro sulla rete): quante bici servirebbero con il livello d'uso di ogni città che pubblica corse e residenti
+    if (ING / "confronto_citta.csv").exists():
+        cc = pd.read_csv(ING / "confronto_citta.csv", sep=";", decimal=",", encoding="utf-8-sig").dropna(subset=["corse_per_residente_giorno"])
+        cc["bici_roma"] = CI["cop"][2] * cc.corse_per_residente_giorno / (cc.corse_giorno / cc.bici)
+        cc = cc.sort_values("bici_roma"); corto = lambda n: n.split(",")[0]
+        CI["uso"] = dict(citta=sorted(corto(n) for n in cc.citta), poco=[corto(cc.citta.iloc[0]), tondo(cc.bici_roma.iloc[0], 1000)], molto=[corto(cc.citta.iloc[-1]), tondo(cc.bici_roma.iloc[-1], 1000)],
+                         corse=tondo(CI["sl"][2] / 2 * CORSE_PER_BICI, 1000), per_bici=CORSE_PER_BICI)
+        print("uso:", CI["uso"])
     print("stalli:", CI["sl"], "|", nota)
 scrivi("rete.json", dict(data=date.today().isoformat(), stalli_nota=STALLI, raggio=int(RAGGIO), raggio_nodo=int(RAGGIO_NODO), raggio_bus=int(RAGGIO_BUS), raggio_via=int(RAGGIO_VIA), bordo=int(BORDO), citta=CI, municipi=MU, stazioni=ST, nodi=NODI))
 scrivi("quartieri.json", QU)

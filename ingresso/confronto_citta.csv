@@ -1,0 +1,8 @@
+﻿citta;anno;corse_anno;corse_giorno;stazioni;bici;stalli;residenti;corse_per_bici_giorno;bici_per_stazione;stalli_per_bici;corse_per_residente_giorno;bici_per_1000_residenti
+Parigi, Vélib’ Métropole;2025;47725884;130756;1516;19725;48863;;6,6;13,0;2,48;;
+Barcellona, Bicing;2025;19561590;53593;557;8000;;1690000;6,7;14,4;;0,0317;4,7
+Madrid, BiciMAD;2025;13738810;37641;634;7735;;3500000;4,9;12,2;;0,0108;2,2
+Londra, Santander Cycles;2025;9066554;24840;800;12000;;;2,1;15,0;;;
+Lione, Vélo’v;2022;10500000;28767;428;4000;9250;;7,2;9,3;2,31;;
+Tolosa, VélôToulouse;2025;12000000;32877;445;3650;;610000;9,0;8,2;;0,0539;6,0
+Saragozza, Bizi;2025;6501072;18522;276;2500;;690000;7,4;9,1;;0,0268;3,6

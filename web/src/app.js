@@ -137,17 +137,19 @@ const CITTA = [
   { n: "Milano", st: 325, bici: "5.430", anno: "36 €", come: "Prima mezz'ora gratis sulle bici normali, 0,25 € sulle elettriche." },
 ];
 function Proposta({ fasi, setFasi, apri, chiudi, metodo }) {
-  const c = rif.citta, scelta = fasi.length - 1;
+  const c = rif.citta, u = c.uso, scelta = fasi.length - 1;
   return html`<section class="scheda" aria-label="La proposta"><${Testa} titolo="La proposta" sotto="Bici pubbliche in tutta Roma" chiudi=${chiudi}/>
     <${Esito} forte=${quante(c.st[2])} testo="dove prendere e lasciare una bici pubblica"/>
-    <p class="grande">Immagina di uscire di casa e trovare una bici pubblica a pochi minuti a piedi, in qualunque municipio. Per questo la rete proposta è fitta e arriva in tutta la città: prendi la bici in una stazione, la lasci in un'altra. A rete completa ${fmt(c.cop[2])} residenti ne avrebbero una entro ${rif.raggio} metri: ${ilPc(c.cop[2], c.res)} della città.</p>
-    <p>È una proposta di Giovanni Forti, non un piano del Comune.</p>
-    ${c.sl && html`<dl class="conti"><dt>Stalli a rete completa<small>due per ogni bici: ${fmt(c.sl[2] / 2)} bici</small></dt><dd>${fmt(c.sl[2])}</dd></dl><${Stima}>${rif.stalli_nota}.<//>`}
-    <h2>Le tre fasi</h2><p>Ogni fase porta in ogni municipio un terzo delle sue stazioni, cominciando da quelle che avvicinano più residenti. Le stazioni accanto a metro e treni entrano tutte nella prima.</p>
+    <p class="grande">Giovanni Forti propone di riportare a Roma le bici pubbliche: le prendi in una stazione, le lasci in un'altra. Immagina di uscire di casa e trovarne una a pochi minuti a piedi, in qualunque municipio. Per questo le stazioni sono tante e vicine tra loro: a rete completa ${fmt(c.cop[2])} residenti ne avrebbero una entro ${rif.raggio} metri, ${ilPc(c.cop[2], c.res)} della città.</p>
+    ${c.sl && html`<dl class="conti"><dt>Bici${u && html`<small>da ${fmt(u.poco[1])} a ${fmt(u.molto[1])}, secondo quanto verranno usate</small>`}</dt><dd>${fmt(c.sl[2] / 2)}</dd>
+      <dt>Stalli<small>due per ogni bici</small></dt><dd>${fmt(c.sl[2])}</dd>
+      ${u && html`<dt>Corse al giorno<small>${u.per_bici} per ogni bici</small></dt><dd>${fmt(u.corse)}</dd>`}</dl>
+      <${Stima}>${rif.stalli_nota}.${u ? ` Con l'uso di ${u.poco[0]} basterebbero ${fmt(u.poco[1])} bici, con quello di ${u.molto[0]} ne servirebbero ${fmt(u.molto[1])}.` : ""}<//>`}
+    <h2>Le tre fasi</h2>
     <${TabFasi} st=${c.st} cop=${c.cop} res=${c.res} scelta=${scelta} scegli=${(k) => setFasi([1, 2, 3].slice(0, k + 1))}/><${Stima}>censimento ISTAT 2021, distanza in linea d'aria.<//>
     <h2>Con metro, treni e bus</h2>
-    <dl class="conti frasi"><dt>Metro</dt><dd><strong>${c.metro[2]} fermate su ${c.metro_tot}</strong> avrebbero una stazione di bici entro ${rif.raggio_nodo} metri, ${c.metro[0]} già dalla prima fase.</dd>
-      <dt>Treni</dt><dd><strong>${c.treno[2]} stazioni su ${c.treno_tot}</strong>, ${c.treno[0]} dalla prima fase.</dd>
+    <dl class="conti frasi"><dt>Metro</dt><dd><strong>${c.metro[2] === c.metro_tot ? `Tutte le ${c.metro_tot} fermate della metro` : `${c.metro[2]} fermate della metro su ${c.metro_tot}`}</strong> di Roma avrebbero una stazione di bici entro ${rif.raggio_nodo} metri, ${c.metro[0]} già dalla prima fase.</dd>
+      <dt>Treni</dt><dd><strong>${c.treno[2]} stazioni dei treni urbani su ${c.treno_tot}</strong>, ${c.treno[0]} dalla prima fase.${c.treno_vicine ? ` Altre ${c.treno_vicine} ne avrebbero una entro ${rif.raggio} metri.` : ""}</dd>
       <dt>Autobus</dt><dd><strong>${fmt(c.con_bus)} stazioni di bici su ${fmt(c.st[2])}</strong> hanno una fermata entro ${rif.raggio_bus} metri. Ci passano ${c.linee_bus} linee su ${c.linee_tot}.</dd></dl>
     <p><a href=${BUS} target="_blank" rel="noopener">Come vanno gli autobus: Roma con i mezzi</a></p>
     <h2>Perché serve</h2>
@@ -213,18 +215,18 @@ function App() {
           <label><input type="checkbox" checked=${ferro} onChange=${() => setFerro(!ferro)}/><i class="pallino" style="background:#111;border-color:#111"></i><span>Metro e treni<small>pallino nero la metro, bianco i treni</small></span></label>
           <label><input type="checkbox" checked=${cicl} onChange=${() => setCicl(!cicl)}/><i class="riga-c"></i><span>Ciclabili di oggi</span></label>
           <label><input type="checkbox" checked=${futuro} onChange=${() => setFuturo(!futuro)}/><i class="riga-c futura"></i><span>Ciclabili nel piano del Comune<small>tratti lunghi: finanziate o in cantiere</small></span></label></div>
-        <p class=${"nota avverte" + (largo || leg ? "" : " chiusa")}>È una proposta, non un piano del Comune. <button class="testo" onClick=${() => setMet(true)}>Dati e metodo</button></p></div></div></div>
+        <p class=${"nota avverte" + (largo || leg ? "" : " chiusa")}>Una proposta di Giovanni Forti: oggi il servizio non c'è. <button class="testo" onClick=${() => setMet(true)}>Dati e metodo</button></p></div></div></div>
     ${via?.t === "st" && html`<${Stazione} key=${"s" + via.id} id=${via.id} apri=${vai} chiudi=${chiudi}/>`}
     ${via?.t === "q" && html`<${Zona} key=${"q" + via.id} id=${via.id} apri=${vai} chiudi=${chiudi}/>`}
     ${via?.t === "via" && html`<${Strada} key=${"v" + via.id} nome=${via.id} apri=${vai} chiudi=${chiudi}/>`}
     ${via?.t === "mun" && html`<${Municipio} key=${"m" + via.id} m=${via.id} apri=${vai} chiudi=${chiudi}/>`}
     ${via?.t === "prop" && html`<${Proposta} fasi=${fasi} setFasi=${setFasi} apri=${vai} chiudi=${chiudi} metodo=${() => setMet(true)}/>`}
     ${intro && html`<div class="velo"><div class="dialogo tema" role="dialog" aria-modal="true" aria-labelledby="t-intro"><div class="banda"><b>Roma in bici</b><small>${FIRMA}</small></div>
-      <h1 id="t-intro">Immagina una bici sotto casa</h1><p class="sotto">Una proposta per Roma: ${fmt(c.st[2])} stazioni di bici pubbliche, in tutti i municipi. Cerca dove sarebbe la tua.</p>
+      <h1 id="t-intro">Immagina una bici sotto casa</h1><p class="sotto">La proposta di Giovanni Forti per Roma: ${fmt(c.st[2])} stazioni di bici pubbliche, in tutti i municipi. Cerca dove sarebbe la tua.</p>
       <${Cerca} apri=${vai} id="cerca-intro" auto=${largo}/>
       <h2 class="voce">Scegli il tuo municipio</h2><div class="romani">${ROM.slice(1).map((r, i) => html`<button onClick=${() => vai({ t: "mun", id: i + 1 })} aria-label=${"Municipio " + r}>${r}</button>`)}</div>
       <h2 class="voce">Tutta la città</h2><div class="due"><button class="bot grande" onClick=${() => vai({ t: "prop" })}>La proposta in breve</button><button class="bot grande chiaro" onClick=${() => setIntro(false)}>Esplora la mappa</button></div>
-      <p class="firma">È una proposta, non un piano del Comune.</p></div></div>`}
+      <p class="firma">Oggi il servizio non c'è: qui si vede come potrebbe essere.</p></div></div>`}
     ${met && html`<${Metodo} chiudi=${() => setMet(false)}/>`}</div>`;
 }
 const app = document.getElementById("app");
