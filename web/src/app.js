@@ -72,9 +72,9 @@ function Posto({ s }) {
 function Stazione({ id, apri, chiudi }) {
   const s = rif.st.get(id), q = rif.q.get(s.q);
   const motivi = ["Trasporto pubblico vicino", "Residenti", "Chi arriva per lavoro o studio", "Negozi, servizi e luoghi di ritrovo"];
-  return html`<section class="scheda" aria-label=${"Stazione " + s.n}><${Testa} titolo=${s.n} sotto=${`Stazione proposta in ${s.v}`} chiudi=${chiudi}/>
-    <${Esito} sopra="Realizzata nella" forte=${"Fase " + s.f}/>
-    <dl class="conti"><dt>Residenti entro ${rif.raggio} metri</dt><dd>${fmt(s.r)}</dd>
+  return html`<section class="scheda" aria-label=${"Stazione " + s.n}><header class="palina marca"><div><p class="nome">Roma in bici</p><p>${FIRMA}</p></div></header><button class="chiudi" aria-label="Chiudi la scheda" onClick=${chiudi}>×</button>
+    <div class="banda esito titolo"><h1>Stazione ${s.n}</h1><span>Proposta nella Fase ${s.f} del progetto</span></div>
+    <dl class="conti"><dt>Strada</dt><dd>${s.v}</dd><dt>Residenti entro ${rif.raggio} metri</dt><dd>${fmt(s.r)}</dd>
       ${s.sl != null && html`<dt>Stalli per le bici</dt><dd>${fmt(s.sl)}</dd>`}
       ${s.nd.map((n) => html`<dt>${n[0] === "M" ? "Metro" : "Treno"} ${n[1]}</dt><dd>${n[2] < 50 ? "a meno di 50 m" : "a " + metri(n[2])}</dd>`)}
       <dt>Ciclabile entro 200 metri${!s.ce && s.cn && html`<small>${s.cn[0]}. Fonte: Biciplan di Roma, gennaio 2025</small>`}</dt><dd>${s.ce ? "sì" : s.cn ? s.cn[1] : s.cp === 1 ? "in arrivo" : s.cp === 2 ? "nel piano del Comune" : "no"}</dd>
