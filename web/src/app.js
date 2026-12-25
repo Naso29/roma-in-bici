@@ -7,6 +7,8 @@ import { Porta, aperta } from "./porta.js";
 
 const FIRMA = "Giovanni Forti - Una città delle persone", BUS = "https://romaconimezzi.it";
 const quante = (n, uno = "stazione", tante = "stazioni") => (n === 1 ? "1 " + uno : fmt(n) + " " + tante);
+// "l'80%", "l'11%", "il 57%"
+const ilPc = (a, b) => { const p = pc(a, b); return (/^(8|11%)/.test(p) ? "l'" : "il ") + p; };
 const NOMI_FASI = ["Fase 1", "Fasi 1 e 2", "Rete completa"];
 
 // ---------- ricerca di zone e strade
@@ -138,7 +140,7 @@ function Proposta({ fasi, setFasi, apri, chiudi, metodo }) {
   const c = rif.citta, scelta = fasi.length - 1;
   return html`<section class="scheda" aria-label="La proposta"><${Testa} titolo="La proposta" sotto="Bici pubbliche in tutta Roma" chiudi=${chiudi}/>
     <${Esito} forte=${quante(c.st[2])} testo="dove prendere e lasciare una bici pubblica"/>
-    <p class="grande">Immagina di uscire di casa e trovare una bici a pochi minuti a piedi, in qualunque municipio. A rete completa ${fmt(c.cop[2])} residenti avrebbero una stazione entro ${rif.raggio} metri: il ${pc(c.cop[2], c.res)} della città.</p>
+    <p class="grande">Immagina di uscire di casa e trovare una bici pubblica a pochi minuti a piedi, in qualunque municipio. Per questo la rete proposta è fitta e arriva in tutta la città: prendi la bici in una stazione, la lasci in un'altra. A rete completa ${fmt(c.cop[2])} residenti ne avrebbero una entro ${rif.raggio} metri: ${ilPc(c.cop[2], c.res)} della città.</p>
     <p>È una proposta di Giovanni Forti, non un piano del Comune.</p>
     ${c.sl && html`<dl class="conti"><dt>Stalli a rete completa<small>due per ogni bici: ${fmt(c.sl[2] / 2)} bici</small></dt><dd>${fmt(c.sl[2])}</dd></dl><${Stima}>${rif.stalli_nota}.<//>`}
     <h2>Le tre fasi</h2><p>Ogni fase porta in ogni municipio un terzo delle sue stazioni, cominciando da quelle che avvicinano più residenti. Le stazioni accanto a metro e treni entrano tutte nella prima.</p>
