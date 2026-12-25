@@ -125,11 +125,23 @@ RAGGIO_CICL = 200.0
 _arr, _pia = _linee(["breve"]), _linee(["programmata", "pianificata"])
 # 1 = una ciclabile finanziata o in cantiere entro 200 metri, 2 = una solo nel piano, 0 = nessuna
 cic_prev = np.array([1 if len(_arr.query(g_, predicate="dwithin", distance=RAGGIO_CICL)) else 2 if len(_pia.query(g_, predicate="dwithin", distance=RAGGIO_CICL)) else 0 for g_ in shapely.points(SXY)])
+# nome e stato della ciclabile prevista più vicina (ingresso/ciclabili_nomi.json: stesso strato, con il campo Nome e lo stato ATT_2025)
+CN = json.loads((ING / "ciclabili_nomi.json").read_text(encoding="utf-8")) if (ING / "ciclabili_nomi.json").exists() else []
+_ver = Transformer.from_crs(4326, 32633, always_xy=True)
+def _geo(o): return shapely.MultiLineString([np.c_[_ver.transform(np.array(l)[:, 0], np.array(l)[:, 1])] for l in o["c"] if len(l) > 1])
+_gn = [_geo(o) for o in CN]; _tn = shapely.STRtree(_gn) if CN else None
+_VICINE = {"appaltata", "finanziata", "in realizzazione"}
+def cicl_nome(g_, cp_):
+    if not _tn or not cp_: return None
+    cand = [(shapely.distance(g_, _gn[j]), j) for j in _tn.query(g_, predicate="dwithin", distance=RAGGIO_CICL) if (CN[j]["s"] in _VICINE) == (cp_ == 1) and CN[j]["n"]]
+    if not cand: return None
+    o = CN[min(cand)[1]]; return [o["n"], o["s"]]
+_pts = shapely.points(SXY)
 ST = []
 for i, r in enumerate(S.itertuples()):
     vic = [(float(dn[i, j]), NODI[j]) for j in np.where(dn[i] <= RAGGIO)[0]]
     ST.append(dict(i=int(r.ordine), n=r.stazione, v=r.via, q=int(Q.id.values[sq[i]]), m=int(smun[i]), f=int(fase[i]), t=r.tipo, x=ll(r.longitudine), y=ll(r.latitudine),
-        r=tondo(pop[palla[i]].sum(), 100), c=[int(r.quota_trasporto_pubblico), int(r.quota_residenti), int(r.quota_arrivi_2011), int(r.quota_luoghi)], ce=r.ciclabile_esistente_200m == "sì", cp=int(cic_prev[i]),
+        r=tondo(pop[palla[i]].sum(), 100), c=[int(r.quota_trasporto_pubblico), int(r.quota_residenti), int(r.quota_arrivi_2011), int(r.quota_luoghi)], ce=r.ciclabile_esistente_200m == "sì", cp=int(cic_prev[i]), cn=cicl_nome(_pts[i], int(cic_prev[i])),
         nd=[[o["t"], o["n"], tondo(d, 10)] for d, o in sorted(vic, key=lambda a: a[0])], bus=bus[i]))
 
 # ---------- quartieri
@@ -153,7 +165,7 @@ CI = dict(res=tondo(pop.sum(), 1000), cop=[tondo((pop * coperto[k]).sum(), 1000)
           metro=[int(sum(1 for o in NODI if o["t"] == "M" and 0 < o["f"] <= k)) for k in (1, 2, 3)], metro_tot=sum(o["t"] == "M" and not o.get("fuori") for o in NODI),
           treno=[int(sum(1 for o in NODI if o["t"] == "T" and 0 < o["f"] <= k)) for k in (1, 2, 3)], treno_tot=sum(o["t"] == "T" and not o.get("fuori") for o in NODI),
           treno_vicine=sum(o["t"] == "T" and not o.get("fuori") and not o["f"] and o["d"] <= RAGGIO for o in NODI),   # senza stazione entro 200 m, ma con una entro 300
-          con_bus=int(sum(1 for b in bus if b)), linee_bus=len(set().union(*map(set, bus))), linee_tot=len(perc))
+          con_bus=int(sum(1 for b in bus if b)), linee_bus=len(set().union(*map(set, bus))), linee_tot=len(perc), linee_senza=sorted(set(perc) - set().union(*map(set, bus)), key=naturale))
 # ---------- stalli (facoltativi)
 # ingresso/stalli.csv (ordine;stalli) e ingresso/stalli_nota.txt (su che cosa si basa la stima, una riga) arrivano dal lavoro sulla rete.
 # I vecchi "stalli_indicativi" dell'elenco non si usano: erano potenziale^0,6 riportato agli 8.600 stalli annunciati dal Comune, senza guardare la strada.

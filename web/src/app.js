@@ -36,7 +36,7 @@ function Cerca({ apri, id, auto, breve }) {
 
 // ---------- pezzi comuni delle schede
 const Fase = ({ f }) => html`<span class="fase"><i style=${{ background: FASI[f].pieno, borderColor: f === 1 ? FASI[1].pieno : FASI[f].bordo }}></i>Fase ${f}</span>`;
-const Esito = ({ forte, testo }) => html`<div class="banda esito"><strong>${forte}</strong><span>${testo}</span></div>`;
+const Esito = ({ sopra, forte, testo }) => html`<div class="banda esito">${sopra && html`<span class="sopra">${sopra}</span>`}<strong>${forte}</strong>${testo && html`<span>${testo}</span>`}</div>`;
 const Testa = ({ num, titolo, sotto, chiudi }) => html`<header class="palina">${num && html`<span class="num">${num}</span>`}<div><h1>${titolo}</h1><p>${sotto}</p></div></header><button class="chiudi" aria-label="Chiudi la scheda" onClick=${chiudi}>×</button>`;
 const Altra = ({ apri }) => html`<div class="altra"><label for="cerca-scheda">Cerca un'altra zona o strada</label><${Cerca} apri=${apri} id="cerca-scheda" breve/></div>`;
 const Stima = ({ children }) => html`<p class="nota">Stima basata su: ${children}</p>`;
@@ -70,20 +70,19 @@ function Posto({ s }) {
     <p class="nota">${aperto ? "Immagine di Google Street View, dal punto fotografato più vicino. " : "Si carica un'immagine da Google Street View. "}<a href=${fuori} target="_blank" rel="noopener">Apri in Google Maps</a></p></div>`;
 }
 function Stazione({ id, apri, chiudi }) {
-  const s = rif.st.get(id), q = rif.q.get(s.q), c = rif.citta, nuove = [c.st[0], c.st[1] - c.st[0], c.st[2] - c.st[1]];
-  const quando = [`La prima a partire: ${fmt(nuove[0])} stazioni in tutti i municipi`, `La seconda: altre ${fmt(nuove[1])} stazioni`, `La terza: le ultime ${fmt(nuove[2])} stazioni`][s.f - 1];
+  const s = rif.st.get(id), q = rif.q.get(s.q);
   const motivi = ["Trasporto pubblico vicino", "Residenti", "Chi arriva per lavoro o studio", "Negozi, servizi e luoghi di ritrovo"];
   return html`<section class="scheda" aria-label=${"Stazione " + s.n}><${Testa} titolo=${s.n} sotto=${`Stazione proposta in ${s.v}`} chiudi=${chiudi}/>
-    <${Esito} forte=${"Fase " + s.f} testo=${quando}/>
+    <${Esito} sopra="Realizzata nella" forte=${"Fase " + s.f}/>
     <dl class="conti"><dt>Residenti entro ${rif.raggio} metri</dt><dd>${fmt(s.r)}</dd>
       ${s.sl != null && html`<dt>Stalli per le bici</dt><dd>${fmt(s.sl)}</dd>`}
       ${s.nd.map((n) => html`<dt>${n[0] === "M" ? "Metro" : "Treno"} ${n[1]}</dt><dd>${n[2] < 50 ? "a meno di 50 m" : "a " + metri(n[2])}</dd>`)}
-      <dt>Ciclabile entro 200 metri</dt><dd>${s.ce ? "sì" : s.cp === 1 ? "in arrivo" : s.cp === 2 ? "nel piano del Comune" : "no"}</dd>
+      <dt>Ciclabile entro 200 metri${!s.ce && s.cn && html`<small>${s.cn[0]}. Fonte: Biciplan di Roma, gennaio 2025</small>`}</dt><dd>${s.ce ? "sì" : s.cn ? s.cn[1] : s.cp === 1 ? "in arrivo" : s.cp === 2 ? "nel piano del Comune" : "no"}</dd>
       <dt>Zona</dt><dd><button class="via" onClick=${() => apri({ t: "q", id: q.id })}>${q.n}</button><small>Municipio ${ROM[s.m]}</small></dd></dl>
     <${Stima}>censimento ISTAT 2021, distanze in linea d'aria${s.sl != null ? `; per gli stalli, ${rif.stalli_nota}` : ""}. La posizione è indicativa.<//>
     ${s.sl != null && html`<p>${s.sp ? `Lo spazio trovato: ${s.sp}${s.sv && s.sv !== s.v ? ", " + s.sv : ""}. ` : ""}${s.lim === "s" ? "Qui servirebbero più stalli: il numero è quanti ne entrano." : s.lim === "n" ? "Qui lo spazio non è stato misurato: il numero è il minimo." : s.lim === "m" ? "Il numero è il minimo per una stazione." : ""}</p>`}
     <${Posto} s=${s}/>
-    <h2>Perché qui</h2><p>Quanto pesa ogni motivo nella scelta di questo punto.</p>
+    <h2>Perché qui</h2><p>Quanto pesa ogni motivo nella scelta del punto in cui collocare questa stazione.</p>
     <table class="fasce motivi"><tbody>${motivi.map((n, k) => html`<tr key=${k}><td><span class="fn">${n}</span><span class="bin"><i style=${{ width: s.c[k] + "%" }}></i></span></td><td class="n">${s.c[k]}%</td></tr>`)}</tbody></table>
     <${Stima}>fermate e corse del trasporto pubblico, censimenti ISTAT, luoghi di attività di Overture Maps.<//>
     <h2>Autobus vicini</h2>
@@ -141,35 +140,39 @@ const mil = (x, solo) => { const m = x / 1e6, n = m >= 20 ? String(Math.round(m)
   return n + (solo ? "" : m >= 1 ? " milioni di €" : " mila €"); };
 function Proposta({ fasi, setFasi, apri, chiudi, metodo }) {
   const c = rif.citta, u = c.uso, k = c.costi, scelta = fasi.length - 1;
-  return html`<section class="scheda" aria-label="La proposta"><${Testa} titolo="La proposta" sotto="Bici pubbliche in tutta Roma" chiudi=${chiudi}/>
+  return html`<section class="scheda" aria-label="La proposta"><${Testa} titolo="La proposta di Giovanni Forti" sotto="Bici pubbliche in tutta Roma" chiudi=${chiudi}/>
     <${Esito} forte=${quante(c.st[2])} testo="dove prendere e lasciare una bici pubblica"/>
     <p class="grande">Giovanni Forti propone di riportare a Roma le bici pubbliche: le prendi in una stazione, le lasci in un'altra. Immagina di uscire di casa e trovarne una a pochi minuti a piedi, in qualunque municipio. Per questo le stazioni sono tante e vicine tra loro: a rete completa ${fmt(c.cop[2])} residenti ne avrebbero una entro ${rif.raggio} metri, ${ilPc(c.cop[2], c.res)} della città.</p>
-    ${c.sl && html`<dl class="conti"><dt>Bici${u && html`<small>da ${fmt(u.poco[1])} a ${fmt(u.molto[1])}, secondo quanto verranno usate</small>`}</dt><dd>${fmt(c.sl[2] / 2)}</dd>
+    <h2>Perché serve</h2>
+    <p class="grande">${CITTA[0].n} ha ${fmt(CITTA[0].st)} stazioni di bici pubbliche, ${CITTA.slice(1).map((x) => `${x.n} ${fmt(x.st)}`).join(", ")}. Roma oggi nessuna.</p>
+    <p>Il servizio pubblico di Roma ha chiuso nel 2013: aveva 29 stazioni e 150 bici. Da allora ci sono solo le bici a noleggio dei privati, che nel 2024 hanno fatto 2.359.206 corse. Nel 2025 il Comune ha messo nel suo piano per la ciclabilità 408 stazioni con 4.300 bici elettriche.</p>
+    ${c.sl && html`<h2>Quante bici</h2><dl class="conti"><dt>Bici${u && html`<small>da ${fmt(u.poco[1])} a ${fmt(u.molto[1])}, secondo quanto verranno usate</small>`}</dt><dd>${fmt(c.sl[2] / 2)}</dd>
       <dt>Stalli<small>due per ogni bici</small></dt><dd>${fmt(c.sl[2])}</dd>
       ${u && html`<dt>Corse al giorno<small>${u.per_bici} per ogni bici</small></dt><dd>${fmt(u.corse)}</dd>`}</dl>
       <${Stima}>${rif.stalli_nota}.${u ? ` Con l'uso di ${u.poco[0]} basterebbero ${fmt(u.poco[1])} bici, con quello di ${u.molto[0]} ne servirebbero ${fmt(u.molto[1])}.` : ""}<//>`}
     <h2>Le tre fasi</h2>
     <${TabFasi} st=${c.st} cop=${c.cop} res=${c.res} scelta=${scelta} scegli=${(k) => setFasi([1, 2, 3].slice(0, k + 1))}/><${Stima}>censimento ISTAT 2021, distanza in linea d'aria.<//>
     <h2>Con metro, treni e bus</h2>
+    <p>In bici arrivi alla fermata in pochi minuti, e dalla fermata a destinazione. Così metro, treni e autobus servono anche chi abita o lavora lontano dalle fermate: per questo le stazioni di bici stanno accanto.</p>
     <dl class="conti frasi"><dt>Metro</dt><dd><strong>${c.metro[2] === c.metro_tot ? `Tutte le ${c.metro_tot} fermate della metro` : `${c.metro[2]} fermate della metro su ${c.metro_tot}`}</strong> di Roma avrebbero una stazione di bici entro ${rif.raggio_nodo} metri, ${c.metro[0]} già dalla prima fase.</dd>
       <dt>Treni</dt><dd><strong>${c.treno[2]} stazioni dei treni urbani su ${c.treno_tot}</strong>, ${c.treno[0]} dalla prima fase.${c.treno_vicine ? ` Altre ${c.treno_vicine} ne avrebbero una entro ${rif.raggio} metri.` : ""}</dd>
-      <dt>Autobus</dt><dd><strong>${fmt(c.con_bus)} stazioni di bici su ${fmt(c.st[2])}</strong> hanno una fermata entro ${rif.raggio_bus} metri. Ci passano ${c.linee_bus} linee su ${c.linee_tot}.</dd></dl>
+      <dt>Autobus</dt><dd><strong>${c.linee_bus} linee su ${c.linee_tot}</strong> hanno almeno una stazione di bici entro ${rif.raggio_bus} metri da una fermata.${c.linee_senza?.length ? ` Restano fuori ${elenco(c.linee_senza)}.` : ""}</dd></dl>
     <p><a href=${BUS} target="_blank" rel="noopener">Come vanno gli autobus: Roma con i mezzi</a></p>
-    <h2>Perché serve</h2>
-    <p class="grande">${CITTA[0].n} ha ${fmt(CITTA[0].st)} stazioni di bici pubbliche, ${CITTA.slice(1).map((x) => `${x.n} ${fmt(x.st)}`).join(", ")}. Roma oggi nessuna.</p>
-    <p>Il servizio pubblico di Roma ha chiuso nel 2013: aveva 29 stazioni e 150 bici. Da allora ci sono solo le bici a noleggio dei privati, che nel 2024 hanno fatto 2.359.206 corse. Nel 2025 il Comune ha messo nel suo piano per la ciclabilità 408 stazioni con 4.300 bici elettriche.</p>
-    <table class="fasce citta"><thead><tr><th>Come funziona altrove</th><th>Stazioni</th><th>Bici</th><th>Abbonamento di un anno</th></tr></thead>
-      <tbody>${CITTA.map((x) => html`<tr key=${x.n} class="dati"><td><b>${x.n}</b></td><td class="n">${fmt(x.st)}</td><td class="n">${x.bici}</td><td class="n">${x.anno}</td></tr><tr key=${x.n + "c"} class="come"><td colspan="4">${x.come}</td></tr>`)}</tbody></table>
-    <p class="nota">Dati letti a dicembre 2026 da <a href="https://www.metropolegrandparis.fr" target="_blank" rel="noopener">Métropole du Grand Paris</a>, <a href="https://www.bicimad.com" target="_blank" rel="noopener">BiciMAD</a>, <a href="https://www.bicing.barcelona" target="_blank" rel="noopener">Bicing</a>, <a href="https://bikemi.com" target="_blank" rel="noopener">BikeMi</a>. Roma: Roma Servizi per la Mobilità e Roma Capitale.</p>
     ${k ? html`<h2>Quanto costerebbe</h2>
       <dl class="conti"><dt>Il servizio, ogni anno<small>bici, stazioni, manutenzione e gestione; da ${mil(k.costo[0], 1)} a ${mil(k.costo[2])}</small></dt><dd>${mil(k.costo[1])}</dd>
       <dt>Pagato da chi usa le bici<small>metà, come a Parigi e Barcellona</small></dt><dd>${mil(k.utenti)}</dd>
       <dt>Pagato dagli sponsor<small>come a Madrid</small></dt><dd>${mil(k.sponsor)}</dd>
       <dt>A carico della città<small>${k.a_testa.toLocaleString("it-IT", { minimumFractionDigits: 2 })} € all'anno per residente; da ${mil(k.citta[0], 1)} a ${mil(k.citta[2])}</small></dt><dd>${mil(k.citta[1])}</dd></dl>
       <${Stima}>${k.nota}.<//>` : html`<p>Quanto costerebbe a Roma non è ancora stato calcolato.</p>`}
+    <h2>Come funziona altrove</h2>
+    <table class="fasce citta"><thead><tr><th>Città</th><th>Stazioni</th><th>Bici</th><th>Abbonamento di un anno</th></tr></thead>
+      <tbody>${CITTA.map((x) => html`<tr key=${x.n} class="dati"><td><b>${x.n}</b></td><td class="n">${fmt(x.st)}</td><td class="n">${x.bici}</td><td class="n">${x.anno}</td></tr><tr key=${x.n + "c"} class="come"><td colspan="4">${x.come}</td></tr>`)}</tbody></table>
+    <p class="nota">Dati letti a dicembre 2026 da <a href="https://www.metropolegrandparis.fr" target="_blank" rel="noopener">Métropole du Grand Paris</a>, <a href="https://www.bicimad.com" target="_blank" rel="noopener">BiciMAD</a>, <a href="https://www.bicing.barcelona" target="_blank" rel="noopener">Bicing</a>, <a href="https://bikemi.com" target="_blank" rel="noopener">BikeMi</a>. Roma: Roma Servizi per la Mobilità e Roma Capitale.</p>
     <p><button class="testo" onClick=${metodo}>Dati e metodo</button></p>
     <${Altra} apri=${apri}/></section>`;
 }
+// "07, 024 e C20"
+const elenco = (v) => (v.length > 1 ? v.slice(0, -1).join(", ") + " e " + v[v.length - 1] : v[0] || "");
 
 function Metodo({ chiudi }) {
   return html`<div class="velo" onClick=${(e) => e.target === e.currentTarget && chiudi()}><div class="dialogo largo" role="dialog" aria-modal="true" aria-label="Dati e metodo"><button class="chiudi" aria-label="Chiudi" onClick=${chiudi}>×</button><h1>Dati e metodo</h1>
@@ -220,7 +223,7 @@ function App() {
         ${!largo && !via && html`<button class="testo apri" aria-expanded=${leg} onClick=${() => setLeg(!leg)}>${leg ? "Chiudi la legenda" : "Legenda: cosa c'è sulla mappa"}</button>`}
         <div class=${"classi" + (largo || leg ? "" : " chiusa")}>
           ${[1, 2, 3].map((k) => html`<label key=${k}><input type="checkbox" checked=${fasi.includes(k)} onChange=${() => cambia(k)}/><i class="pallino" style=${{ background: FASI[k].pieno, borderColor: k === 1 ? FASI[1].pieno : FASI[k].bordo }}></i><span>Stazioni della fase ${k}<small>${fmt(k === 1 ? c.st[0] : c.st[k - 1] - c.st[k - 2])} stazioni proposte</small></span></label>`)}
-          <label><input type="checkbox" checked=${ferro} onChange=${() => setFerro(!ferro)}/><i class="pallino" style="background:#111;border-color:#111"></i><span>Metro e treni<small>pallino nero la metro, bianco i treni</small></span></label>
+          <label><input type="checkbox" checked=${ferro} onChange=${() => setFerro(!ferro)}/><i class="pallino" style="background:#111;border-color:#111"></i><span>Metro e treni<small>linea A arancione, B blu, C verde; pallino nero la metro, bianco i treni</small></span></label>
           <label><input type="checkbox" checked=${cicl} onChange=${() => setCicl(!cicl)}/><i class="riga-c"></i><span>Ciclabili di oggi</span></label>
           <label><input type="checkbox" checked=${futuro} onChange=${() => setFuturo(!futuro)}/><i class="riga-c futura"></i><span>Ciclabili nel piano del Comune<small>tratti lunghi: finanziate o in cantiere</small></span></label></div>
         <p class=${"nota avverte" + (largo || leg ? "" : " chiusa")}>Una proposta di Giovanni Forti: oggi il servizio non c'è. <button class="testo" onClick=${() => setMet(true)}>Dati e metodo</button></p></div></div></div>
