@@ -36,8 +36,9 @@ function Cerca({ apri, id, auto, breve }) {
 
 // ---------- pezzi comuni delle schede
 const Fase = ({ f }) => html`<span class="fase"><i style=${{ background: FASI[f].pieno, borderColor: f === 1 ? FASI[1].pieno : FASI[f].bordo }}></i>Fase ${f}</span>`;
-const Esito = ({ sopra, forte, testo }) => html`<div class="banda esito">${sopra && html`<span class="sopra">${sopra}</span>`}<strong>${forte}</strong>${testo && html`<span>${testo}</span>`}</div>`;
-const Testa = ({ num, titolo, sotto, chiudi }) => html`<header class="palina">${num && html`<span class="num">${num}</span>`}<div><h1>${titolo}</h1><p>${sotto}</p></div></header><button class="chiudi" aria-label="Chiudi la scheda" onClick=${chiudi}>×</button>`;
+/** In cima a ogni scheda: in verde il sito e la firma, in rosso di che cosa parla la scheda. */
+const Testa = ({ titolo, sotto, chiudi }) => html`<header class="palina marca"><div><p class="nome">Roma in bici</p><p>${FIRMA}</p></div></header><button class="chiudi" aria-label="Chiudi la scheda" onClick=${chiudi}>×</button>
+  <div class="banda esito titolo"><h1>${titolo}</h1>${sotto && html`<span>${sotto}</span>`}</div>`;
 const Altra = ({ apri }) => html`<div class="altra"><label for="cerca-scheda">Cerca un'altra zona o strada</label><${Cerca} apri=${apri} id="cerca-scheda" breve/></div>`;
 const Stima = ({ children }) => html`<p class="nota">Stima basata su: ${children}</p>`;
 
@@ -72,8 +73,7 @@ function Posto({ s }) {
 function Stazione({ id, apri, chiudi }) {
   const s = rif.st.get(id), q = rif.q.get(s.q);
   const motivi = ["Trasporto pubblico vicino", "Residenti", "Chi arriva per lavoro o studio", "Negozi, servizi e luoghi di ritrovo"];
-  return html`<section class="scheda" aria-label=${"Stazione " + s.n}><header class="palina marca"><div><p class="nome">Roma in bici</p><p>${FIRMA}</p></div></header><button class="chiudi" aria-label="Chiudi la scheda" onClick=${chiudi}>×</button>
-    <div class="banda esito titolo"><h1>Stazione ${s.n}</h1><span>Proposta nella Fase ${s.f} del progetto</span></div>
+  return html`<section class="scheda" aria-label=${"Stazione " + s.n}><${Testa} titolo=${"Stazione " + s.n} sotto=${`Proposta nella Fase ${s.f} del progetto`} chiudi=${chiudi}/>
     <dl class="conti"><dt>Strada</dt><dd>${s.v}</dd><dt>Residenti entro ${rif.raggio} metri</dt><dd>${fmt(s.r)}</dd>
       ${s.sl != null && html`<dt>Stalli per le bici</dt><dd>${fmt(s.sl)}</dd>`}
       ${s.nd.map((n) => html`<dt>${n[0] === "M" ? "Metro" : "Treno"} ${n[1]}</dt><dd>${n[2] < 50 ? "a meno di 50 m" : "a " + metri(n[2])}</dd>`)}
@@ -93,8 +93,7 @@ function Stazione({ id, apri, chiudi }) {
 
 function Zona({ id, apri, chiudi }) {
   const q = rif.q.get(id), n = q.st.length, vic = q.vic && rif.st.get(q.vic[0]);
-  return html`<section class="scheda" aria-label=${q.n}><${Testa} titolo=${q.n} sotto=${`${tipoZona(q)} del Municipio ${ROM[q.m]}`} chiudi=${chiudi}/>
-    ${n > 0 && html`<${Esito} forte=${quante(n)} testo=${`${n === 1 ? "proposta" : "proposte"} a ${q.n}`}/>`}
+  return html`<section class="scheda" aria-label=${q.n}><${Testa} titolo=${q.n} sotto=${`${tipoZona(q)} del Municipio ${ROM[q.m]}${n ? `: ${quante(n)} ${n === 1 ? "proposta" : "proposte"}` : ""}`} chiudi=${chiudi}/>
     ${!n && html`<p class="grande primo">La rete proposta non arriva ancora dentro ${q.n}.</p>${vic && html`<p>In linea d'aria la stazione più vicina sarebbe <button class="via" onClick=${() => apri({ t: "st", id: vic.i })}>${vic.n}</button>, in ${vic.v}, a ${metri(q.vic[1])} dal confine. Fase ${vic.f}.</p>`}`}
     ${n > 0 && q.res > 0 && html`<${TabFasi} st=${cumulo(q.st)} cop=${q.cop} res=${q.res}/><${Stima}>censimento ISTAT 2021, ${fmt(q.res)} residenti nella zona, distanza in linea d'aria.<//>`}
     ${n > 0 && html`<h2>Le stazioni</h2><${Elenco} ids=${q.st} apri=${apri}/><p class="nota">Contano anche le stazioni a meno di ${rif.bordo} metri dal confine.</p>`}
@@ -108,9 +107,9 @@ function Strada({ nome, apri, chiudi }) {
   const s = rif.via.get(nome);
   if (!s) return html`<section class="scheda"><${Testa} titolo=${nome} sotto="Strada" chiudi=${chiudi}/><p class="grande">Questa strada non è in elenco.</p><${Altra} apri=${apri}/></section>`;
   const lungo = Array.isArray(s.st), ids = lungo ? s.st : [-s.st], vic = !lungo && rif.st.get(ids[0]), q = rif.q.get(s.q);
-  return html`<section class="scheda" aria-label=${s.n}><${Testa} titolo=${s.n} sotto="Strada" chiudi=${chiudi}/>
-    ${lungo ? html`<${Esito} forte=${quante(ids.length)} testo=${`${ids.length === 1 ? "proposta" : "proposte"} lungo la strada o a meno di ${rif.raggio_via} metri`}/><${Elenco} ids=${ids} apri=${apri}/>`
-      : html`<${Esito} forte=${metri(s.d)} testo=${`in linea d'aria dalla stazione proposta più vicina: ${vic.n}`}/><p class="grande">Lungo ${s.n} la proposta non prevede stazioni.</p><p>La più vicina sarebbe <button class="via" onClick=${() => apri({ t: "st", id: vic.i })}>${vic.n}</button>, in ${vic.v}: fase ${vic.f}.</p>`}
+  return html`<section class="scheda" aria-label=${s.n}><${Testa} titolo=${s.n} sotto=${lungo ? `${quante(ids.length)} ${ids.length === 1 ? "proposta" : "proposte"} lungo la strada o a meno di ${rif.raggio_via} metri` : `A ${metri(s.d)} in linea d'aria dalla stazione proposta più vicina: ${vic.n}`} chiudi=${chiudi}/>
+    ${lungo ? html`<${Elenco} ids=${ids} apri=${apri}/>`
+      : html`<p class="grande">Lungo ${s.n} la proposta non prevede stazioni.</p><p>La più vicina sarebbe <button class="via" onClick=${() => apri({ t: "st", id: vic.i })}>${vic.n}</button>, in ${vic.v}: fase ${vic.f}.</p>`}
     ${!lungo && html`<${Stima}>distanza in linea d'aria tra la strada e la stazione, arrotondata.<//>`}
     ${q && corta(s) && html`<p><button class="testo" onClick=${() => apri({ t: "q", id: q.id })}>La zona: ${q.n}</button></p>`}
     <${Altra} apri=${apri}/></section>`;
@@ -118,8 +117,7 @@ function Strada({ nome, apri, chiudi }) {
 
 function Municipio({ m, apri, chiudi }) {
   const d = rif.municipi[m], zone = rif.quartieri.filter((q) => q.m === m && (q.t !== "z" || q.st.length));
-  return html`<section class="scheda" aria-label=${"Municipio " + ROM[m]}><${Testa} num=${ROM[m]} titolo=${"Municipio " + ROM[m]} sotto=${`${fmt(d.res)} residenti`} chiudi=${chiudi}/>
-    <${Esito} forte=${quante(d.st[2])} testo=${`proposte nel Municipio ${ROM[m]}`}/>
+  return html`<section class="scheda" aria-label=${"Municipio " + ROM[m]}><${Testa} titolo=${"Municipio " + ROM[m]} sotto=${`${quante(d.st[2])} proposte, ${fmt(d.res)} residenti`} chiudi=${chiudi}/>
     <${TabFasi} st=${d.st} cop=${d.cop} res=${d.res}/><${Stima}>censimento ISTAT 2021, distanza in linea d'aria.<//>
     ${d.sl && html`<dl class="conti"><dt>Stalli a rete completa<small>due per ogni bici</small></dt><dd>${fmt(d.sl[2])}</dd></dl><${Stima}>${rif.stalli_nota}.<//>`}
     <h2>Zona per zona</h2>
@@ -140,8 +138,7 @@ const mil = (x, solo) => { const m = x / 1e6, n = m >= 20 ? String(Math.round(m)
   return n + (solo ? "" : m >= 1 ? " milioni di €" : " mila €"); };
 function Proposta({ fasi, setFasi, apri, chiudi, metodo }) {
   const c = rif.citta, u = c.uso, k = c.costi, scelta = fasi.length - 1;
-  return html`<section class="scheda" aria-label="La proposta"><${Testa} titolo="La proposta di Giovanni Forti" sotto="Bici pubbliche in tutta Roma" chiudi=${chiudi}/>
-    <${Esito} forte=${quante(c.st[2])} testo="dove prendere e lasciare una bici pubblica"/>
+  return html`<section class="scheda" aria-label="La proposta"><${Testa} titolo="La proposta di Giovanni Forti" sotto=${`${quante(c.st[2])} dove prendere e lasciare una bici pubblica`} chiudi=${chiudi}/>
     <p class="grande">Giovanni Forti propone di riportare a Roma le bici pubbliche: le prendi in una stazione, le lasci in un'altra. Immagina di uscire di casa e trovarne una a pochi minuti a piedi, in qualunque municipio. Per questo le stazioni sono tante e vicine tra loro: a rete completa ${fmt(c.cop[2])} residenti ne avrebbero una entro ${rif.raggio} metri, ${ilPc(c.cop[2], c.res)} della città.</p>
     <h2>Perché serve</h2>
     <p class="grande">${CITTA[0].n} ha ${fmt(CITTA[0].st)} stazioni di bici pubbliche, ${CITTA.slice(1).map((x) => `${x.n} ${fmt(x.st)}`).join(", ")}. Roma oggi nessuna.</p>
