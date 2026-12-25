@@ -73,7 +73,7 @@ function Posto({ s }) {
 function Stazione({ id, apri, chiudi }) {
   const s = rif.st.get(id), q = rif.q.get(s.q);
   const motivi = ["Trasporto pubblico vicino", "Residenti", "Chi arriva per lavoro o studio", "Negozi, servizi e luoghi di ritrovo"];
-  return html`<section class="scheda" aria-label=${"Stazione " + s.n}><${Testa} titolo=${"Stazione " + s.n} sotto=${`Proposta nella Fase ${s.f} del progetto`} chiudi=${chiudi}/>
+  return html`<section class="scheda" aria-label=${"Stazione " + s.n}><${Testa} titolo=${/^Stazione /.test(s.n) ? s.n : "Stazione " + s.n} sotto=${`Proposta nella Fase ${s.f} del progetto`} chiudi=${chiudi}/>
     <dl class="conti"><dt>Strada</dt><dd>${s.v}</dd><dt>Residenti entro ${rif.raggio} metri</dt><dd>${fmt(s.r)}</dd>
       ${s.sl != null && html`<dt>Stalli per le bici</dt><dd>${fmt(s.sl)}</dd>`}
       ${s.nd.map((n) => html`<dt>${n[0] === "M" ? "Metro" : "Treno"} ${n[1]}</dt><dd>${n[2] < 50 ? "a meno di 50 m" : "a " + metri(n[2])}</dd>`)}
@@ -143,7 +143,7 @@ function Proposta({ fasi, setFasi, apri, chiudi, metodo }) {
     <h2>Perché serve</h2>
     <p class="grande">${CITTA[0].n} ha ${fmt(CITTA[0].st)} stazioni di bici pubbliche, ${CITTA.slice(1).map((x) => `${x.n} ${fmt(x.st)}`).join(", ")}. Roma oggi nessuna.</p>
     <p>Il servizio pubblico di Roma ha chiuso nel 2013: aveva 29 stazioni e 150 bici. Da allora ci sono solo le bici a noleggio dei privati, che nel 2024 hanno fatto 2.359.206 corse. Nel 2025 il Comune ha messo nel suo piano per la ciclabilità 408 stazioni con 4.300 bici elettriche.</p>
-    ${c.sl && html`<h2>Quante bici</h2><dl class="conti"><dt>Bici${u && html`<small>da ${fmt(u.poco[1])} a ${fmt(u.molto[1])}, secondo quanto verranno usate</small>`}</dt><dd>${fmt(c.sl[2] / 2)}</dd>
+    ${c.sl && html`<h2>Quante bici</h2><dl class="conti"><dt>Bici${u && html`<small>da ${fmt(u.poco[1])} a ${fmt(u.molto[1])}, secondo quanto verranno usate</small>`}</dt><dd>${fmt(Math.round(c.sl[2] / 2))}</dd>
       <dt>Stalli<small>due per ogni bici</small></dt><dd>${fmt(c.sl[2])}</dd>
       ${u && html`<dt>Corse al giorno<small>${u.per_bici} per ogni bici</small></dt><dd>${fmt(u.corse)}</dd>`}</dl>
       <${Stima}>${rif.stalli_nota}.${u ? ` Con l'uso di ${u.poco[0]} basterebbero ${fmt(u.poco[1])} bici, con quello di ${u.molto[0]} ne servirebbero ${fmt(u.molto[1])}.` : ""}<//>`}
@@ -152,7 +152,7 @@ function Proposta({ fasi, setFasi, apri, chiudi, metodo }) {
     <h2>Con metro, treni e bus</h2>
     <p>In bici arrivi alla fermata in pochi minuti, e dalla fermata a destinazione. Così metro, treni e autobus servono anche chi abita o lavora lontano dalle fermate: per questo le stazioni di bici stanno accanto.</p>
     <dl class="conti frasi"><dt>Metro</dt><dd><strong>${c.metro[2] === c.metro_tot ? `Tutte le ${c.metro_tot} fermate della metro` : `${c.metro[2]} fermate della metro su ${c.metro_tot}`}</strong> di Roma avrebbero una stazione di bici entro ${rif.raggio_nodo} metri, ${c.metro[0]} già dalla prima fase.</dd>
-      <dt>Treni</dt><dd><strong>${c.treno[2]} stazioni dei treni urbani su ${c.treno_tot}</strong>, ${c.treno[0]} dalla prima fase.${c.treno_vicine ? ` Altre ${c.treno_vicine} ne avrebbero una entro ${rif.raggio} metri.` : ""}</dd>
+      <dt>Treni</dt><dd><strong>${c.treno[2]} stazioni dei treni urbani su ${c.treno_tot}</strong>, ${c.treno[0]} dalla prima fase.${c.treno_vicine === 1 ? ` Un'altra ne avrebbe una entro ${rif.raggio} metri.` : c.treno_vicine ? ` Altre ${c.treno_vicine} ne avrebbero una entro ${rif.raggio} metri.` : ""}</dd>
       <dt>Autobus</dt><dd><strong>${c.linee_bus} linee su ${c.linee_tot}</strong> hanno almeno una stazione di bici entro ${rif.raggio_bus} metri da una fermata.${c.linee_senza?.length ? ` Restano fuori ${elenco(c.linee_senza)}.` : ""}</dd></dl>
     <p><a href=${BUS} target="_blank" rel="noopener">Come vanno gli autobus: Roma con i mezzi</a></p>
     ${k ? html`<h2>Quanto costerebbe</h2>

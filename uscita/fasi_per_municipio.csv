@@ -92,7 +92,7 @@
 91;Renzo da Ceri / Sanseverino;V;2
 92;Gregorio VII / Satolli;XIII;1
 93;San Giovanni di Dio;XII;1
-94;Trionfale / Santa Maria della Pietà;XIV;2
+94;Stazione Monte Mario;XIV;1
 95;Liegi / Bellini;II;3
 96;Tor de' Schiavi / Rose;V;1
 97;Piazza Armenia;VII;1
@@ -111,7 +111,7 @@
 110;Gianicolense / Colli Portuensi;XII;3
 111;Boccea / Urbano II;XIII;1
 112;Tritone;I;1
-113;Via Val d'Aosta;III;3
+113;Stazione Nomentana;III;1
 114;IV Novembre;I;2
 115;Piazza della Radio;XI;3
 116;Porta Maggiore;I;2
@@ -266,7 +266,7 @@
 265;Viale Leonardo da Vinci;VIII;1
 266;Via Mario Ugo Guattari;V;2
 267;Brancaccio;I;3
-268;Di Mattei;XIV;2
+268;Stazione San Filippo Neri;XIV;1
 269;Forlanini;XII;2
 270;Via Agostino Bertani;I;1
 271;Via Vincenzo Morello;IV;1
@@ -417,7 +417,7 @@
 416;Francia;XV;1
 417;Pisana / Bentivoglio;XII;1
 418;Torre Maura;VI;1
-419;Collatina / De Cupis;V;2
+419;Stazione Tor Sapienza;V;1
 420;Metro Grotte Celoni;VI;1
 421;Metro Finocchio;VI;1
 422;Stazione Acilia;X;1
@@ -450,7 +450,7 @@
 449;Porta di Roma;III;3
 450;Archeologia / Biscarra;VI;1
 451;Portuense / Trullo;XI;3
-452;Sansotta;IX;2
+452;Stazione Tor di Valle;IX;1
 453;Metro Fontana Candida;VI;1
 454;Grottarossa / Montefiascone;XV;1
 455;Fleming;XV;1
@@ -617,7 +617,7 @@
 616;Trionfale / Ciampoli;XIV;3
 617;Fidene;III;1
 618;Riserva Grande / Cusino;XIV;2
-619;Via Cesare De Fabritiis;XIV;1
+619;Stazione Appiano Proba Petronia;XIV;1
 620;Via Giangiorgio Trissino;III;1
 621;Carnaro;III;3
 622;Stazione Gemelli;XIV;1
@@ -766,7 +766,7 @@
 765;Viale dei Santi Pietro e Paolo;IX;3
 766;Vigna Murata / Valles;IX;3
 767;Via Matera;VII;3
-768;Via Laterina;III;2
+768;Via Laterina;III;3
 769;Via dei Riari;I;2
 770;Via Tor de' Cenci;IX;1
 771;Via di Decima;IX;2
@@ -823,7 +823,7 @@
 822;Via Villata;XIII;1
 823;Via Alberto Asquini;IV;1
 824;Tuozzi;IV;2
-825;Via Carovilli;V;2
+825;Stazione La Rustica Città;V;1
 826;Via dei Monti della Valchetta;XV;2
 827;Via Nerviano;XIV;1
 828;Stazione Ipogeo degli Ottavi;XIV;3
@@ -838,7 +838,7 @@
 837;Sette Metri / Acqua Mariana;VII;2
 838;Viale Luigi Schiavonetti;VII;3
 839;Via Marcello Piacentini;XII;1
-840;Via dell'Oratorio Damasiano;XI;2
+840;Via dell'Oratorio Damasiano;XI;3
 841;Armandi / Dragoncello;X;2
 842;Mazzacurati;XI;2
 843;Chianesi / De Vitis;IX;2
@@ -852,7 +852,7 @@
 851;Anagnina / Servilia;VII;2
 852;Via Itala;VI;1
 853;Broglio / Capizzano;VII;2
-854;Tempio Arvali / Trullo;XI;3
+854;Stazione Magliana;XI;1
 855;Cambridge;VI;3
 856;Casetta Mattei / Cantelmo;XI;3
 857;Chiodelli / Corbellini;VI;1
@@ -863,7 +863,7 @@
 862;Via Serafino Soldano;X;1
 863;Via Bedizzole;X;3
 864;Pindaro / Fonte degli Acilii;X;3
-865;Via Alessandro Castelli;V;2
+865;Via Alessandro Castelli;V;3
 866;Clauzetto;XV;1
 867;Via Enrico Theodoli;XV;1
 868;Viale Luigi Guglielmi;IX;2
@@ -894,14 +894,14 @@
 893;San Giorgio Morgeto;VII;2
 894;Via Gerocarne;X;3
 895;Casalotti / Maretto;XIII;2
-896;Via Achille Vertunni;V;3
+896;Via Achille Vertunni;V;2
 897;Pietralata / Casale Rocchi;IV;3
 898;Via Sesto San Giovanni;X;1
 899;Selva Candida / Grezzago;XIV;3
 900;Via Valentino Fioravanti;II;2
 901;Via Valentino Banal;V;2
 902;Via Arta Terme;XV;2
-903;Via Santorre di Santarosa;XI;2
+903;Via Santorre di Santarosa;XI;3
 904;Tuscolana / Amelia;VII;1
 905;Via Casilina (Borghesiana);VI;3
 906;Via Ildebrando Vivanti;IX;2
@@ -977,7 +977,7 @@
 976;Viale Filippo Tommaso Marinetti;IX;2
 977;Via Imperia;II;1
 978;Via Placanica;VII;2
-979;Via Filippo Cremonesi;V;2
+979;Via Filippo Cremonesi;V;3
 980;Via Fulvio Bernardini;VIII;3
 981;Boccea / Battistini;XIII;3
 982;Via del Casaletto;XII;2
@@ -1081,7 +1081,7 @@
 1080;Viale Alessandro Ruspoli;X;3
 1081;Via Bovegno;X;3
 1082;Via Giarre;VI;2
-1083;Via Latino Silvio;V;3
+1083;Stazione Prenestina;V;1
 1084;Via Lanfranco Maroi;XI;3
 1085;Via Molfetta;V;3
 1086;Via Pietro Fraticelli;X;2
@@ -1118,7 +1118,7 @@
 1117;Cassia / Barbarano Romano;XV;3
 1118;Piazzale Van Gogh;VI;3
 1119;Via Ludovico Caldesi;IV;3
-1120;Via Gradoli;XV;2
+1120;Via Gradoli;XV;3
 1121;Campo Farnia / Civico 166;VII;2
 1122;Via dell'Appagliatore;X;3
 1123;Via delle Case Basse;X;2
@@ -1148,7 +1148,7 @@
 1147;Via Giuseppe Lugli;X;2
 1148;Stazione Vitinia;IX;1
 1149;Via Pianoro;IX;1
-1150;Cassia / Baccarica;XV;3
+1150;Stazione La Storta - Formello;XV;1
 1151;Cassia / Isola Farnese;XV;2
 1152;Via Vittorio De Sica;XV;3
 1153;Via Gino Rocca;XV;1
@@ -1174,7 +1174,7 @@
 1173;Ponte di Nona / Prenestina;VI;3
 1174;Polense / Antica Gabii;VI;3
 1175;Via Giuseppe Medail;VI;3
-1176;Via Carlo Veneziani;XI;3
+1176;Stazione Muratella;XI;1
 1177;Crocco;XI;2
 1178;Toyoda;XI;3
 1179;Viale Castello della Magliana;XI;3
