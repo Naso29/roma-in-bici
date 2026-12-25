@@ -183,6 +183,17 @@ if (ING / "stalli.csv").exists():
                          corse=tondo(CI["sl"][2] / 2 * CORSE_PER_BICI, 1000), per_bici=CORSE_PER_BICI)
         print("uso:", CI["uso"])
     print("stalli:", CI["sl"], "|", nota)
+# ---------- costi (facoltativi)
+# ingresso/costi.xlsx arriva dal lavoro sui costi (foglio "Stima": caso favorevole, centrale, sfavorevole); ingresso/costi_nota.txt dice su che cosa si basa.
+if (ING / "costi.xlsx").exists() and CI.get("sl"):
+    import openpyxl
+    fo = openpyxl.load_workbook(ING / "costi.xlsx", data_only=True); righe = {}
+    for r in fo["Stima"].iter_rows(values_only=True):
+        if isinstance(r[0], str) and all(isinstance(v, (int, float)) for v in r[1:4]): righe.setdefault(r[0], [float(v) for v in r[1:4]])
+    if int(righe["Bici"][2]) != CI["sl"][2] // 2: sys.exit(f"ingresso/costi.xlsx è fatto per {int(righe['Bici'][2])} bici, la rete ne ha {CI['sl'][2] // 2}: va rifatto")
+    costo, ut, sp, ci_, pr = (righe[k] for k in ("Costo del servizio, tutto compreso", "Pagato dagli utenti", "Pagato dagli sponsor", "A carico della città", "A carico della città, per residente"))
+    CI["costi"] = dict(costo=[round(v) for v in costo], utenti=round(ut[1]), sponsor=round(sp[1]), citta=[round(v) for v in ci_], a_testa=round(pr[1], 1), nota=(ING / "costi_nota.txt").read_text(encoding="utf-8").strip())
+    print("costi:", CI["costi"])
 scrivi("rete.json", dict(data=date.today().isoformat(), stalli_nota=STALLI, raggio=int(RAGGIO), raggio_nodo=int(RAGGIO_NODO), raggio_bus=int(RAGGIO_BUS), raggio_via=int(RAGGIO_VIA), bordo=int(BORDO), citta=CI, municipi=MU, stazioni=ST, nodi=NODI))
 scrivi("quartieri.json", QU)
 

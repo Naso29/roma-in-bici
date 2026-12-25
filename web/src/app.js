@@ -136,8 +136,11 @@ const CITTA = [
   { n: "Barcellona", st: 557, bici: "8.000", anno: "50 €", come: "Prima mezz'ora gratis sulle bici normali, 0,40 € sulle elettriche." },
   { n: "Milano", st: 325, bici: "5.430", anno: "36 €", come: "Prima mezz'ora gratis sulle bici normali, 0,25 € sulle elettriche." },
 ];
+// "27 milioni di €", "12,6 milioni di €", "900 mila €": mai "mln". Con solo = 1 resta il numero, per gli intervalli ("da 19 a 36 milioni di €").
+const mil = (x, solo) => { const m = x / 1e6, n = m >= 20 ? String(Math.round(m)) : m >= 1 ? (Math.round(m * 10) / 10).toLocaleString("it-IT") : String(Math.round(x / 1e3));
+  return n + (solo ? "" : m >= 1 ? " milioni di €" : " mila €"); };
 function Proposta({ fasi, setFasi, apri, chiudi, metodo }) {
-  const c = rif.citta, u = c.uso, scelta = fasi.length - 1;
+  const c = rif.citta, u = c.uso, k = c.costi, scelta = fasi.length - 1;
   return html`<section class="scheda" aria-label="La proposta"><${Testa} titolo="La proposta" sotto="Bici pubbliche in tutta Roma" chiudi=${chiudi}/>
     <${Esito} forte=${quante(c.st[2])} testo="dove prendere e lasciare una bici pubblica"/>
     <p class="grande">Giovanni Forti propone di riportare a Roma le bici pubbliche: le prendi in una stazione, le lasci in un'altra. Immagina di uscire di casa e trovarne una a pochi minuti a piedi, in qualunque municipio. Per questo le stazioni sono tante e vicine tra loro: a rete completa ${fmt(c.cop[2])} residenti ne avrebbero una entro ${rif.raggio} metri, ${ilPc(c.cop[2], c.res)} della città.</p>
@@ -158,7 +161,12 @@ function Proposta({ fasi, setFasi, apri, chiudi, metodo }) {
     <table class="fasce citta"><thead><tr><th>Come funziona altrove</th><th>Stazioni</th><th>Bici</th><th>Abbonamento di un anno</th></tr></thead>
       <tbody>${CITTA.map((x) => html`<tr key=${x.n} class="dati"><td><b>${x.n}</b></td><td class="n">${fmt(x.st)}</td><td class="n">${x.bici}</td><td class="n">${x.anno}</td></tr><tr key=${x.n + "c"} class="come"><td colspan="4">${x.come}</td></tr>`)}</tbody></table>
     <p class="nota">Dati letti a dicembre 2026 da <a href="https://www.metropolegrandparis.fr" target="_blank" rel="noopener">Métropole du Grand Paris</a>, <a href="https://www.bicimad.com" target="_blank" rel="noopener">BiciMAD</a>, <a href="https://www.bicing.barcelona" target="_blank" rel="noopener">Bicing</a>, <a href="https://bikemi.com" target="_blank" rel="noopener">BikeMi</a>. Roma: Roma Servizi per la Mobilità e Roma Capitale.</p>
-    <p>Quanto costerebbe a Roma non è ancora stato calcolato.</p>
+    ${k ? html`<h2>Quanto costerebbe</h2>
+      <dl class="conti"><dt>Il servizio, ogni anno<small>bici, stazioni, manutenzione e gestione; da ${mil(k.costo[0], 1)} a ${mil(k.costo[2])}</small></dt><dd>${mil(k.costo[1])}</dd>
+      <dt>Pagato da chi usa le bici<small>metà, come a Parigi e Barcellona</small></dt><dd>${mil(k.utenti)}</dd>
+      <dt>Pagato dagli sponsor<small>come a Madrid</small></dt><dd>${mil(k.sponsor)}</dd>
+      <dt>A carico della città<small>${k.a_testa.toLocaleString("it-IT", { minimumFractionDigits: 2 })} € all'anno per residente; da ${mil(k.citta[0], 1)} a ${mil(k.citta[2])}</small></dt><dd>${mil(k.citta[1])}</dd></dl>
+      <${Stima}>${k.nota}.<//>` : html`<p>Quanto costerebbe a Roma non è ancora stato calcolato.</p>`}
     <p><button class="testo" onClick=${metodo}>Dati e metodo</button></p>
     <${Altra} apri=${apri}/></section>`;
 }
