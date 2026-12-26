@@ -70,11 +70,15 @@ dn = np.hypot(SXY[:, None, 0] - NXY[None, :, 0], SXY[:, None, 1] - NXY[None, :, 
 ROMA = shapely.union_all(shapely.make_valid(gpd.read_file(GEO / "municipi.geojson").to_crs(32633).geometry.values)).buffer(50)
 for o, dentro_ in zip(NODI, shapely.contains(ROMA, shapely.points(NXY))):
     if not dentro_: o["fuori"] = 1                               # fermata fuori dal comune (Pantano, capolinea della C): non entra nei conti
-VICINA_A_NODO = (dn[:, [j for j, o in enumerate(NODI) if not o.get("fuori")]] <= RAGGIO_NODO).any(axis=1)   # stazione di bici entro 200 m da una fermata di metro o treno dentro Roma
+ACCANTO = dn <= RAGGIO_NODO                                      # stazione di bici accanto a una fermata: entro 200 m dal punto della fermata nei dati...
+_treni = np.array([o["t"] == "T" for o in NODI])
+for i in np.where(S.tipo.values == "treno")[0]:                 # ...oppure messa davanti all'ingresso di una stazione dei treni (tipo "treno", verificato dal lavoro sui punti esatti):
+    ACCANTO[i, int(np.argmin(np.where(_treni, dn[i], np.inf)))] = True   # nelle stazioni grandi l'ingresso sta anche a più di 200 m dal punto dei dati (Ostia Antica, 214 m)
+VICINA_A_NODO = ACCANTO[:, [j for j, o in enumerate(NODI) if not o.get("fuori")]].any(axis=1)   # stazione di bici entro 200 m da una fermata di metro o treno dentro Roma
 
 # ---------- le tre fasi
 CORSE_PER_BICI = 7    # ipotesi del lavoro sulla rete (mediana di sette città europee: 6,7)
-PRINCIPALE = ((S.livello == 1) & (S.progetto_2014 == "sì")).values   # le 54 stazioni di primo livello del progetto del 2014 di Giovanni Forti
+PRINCIPALE = ((S.livello == 1) & (S.progetto_2014 == "sì")).values   # le stazioni (54) di primo livello del progetto del 2014 di Giovanni Forti
 NODI_SUBITO = True    # le stazioni di bici entro 200 m da una fermata di metro o treno entrano tutte in prima fase, in aggiunta alle altre (confermato da Giovanni il 26/12/2026: si sceglie per distanza, non per la colonna tipo)
 def fasi():
     """Prima fase: in ogni municipio un terzo delle stazioni più quelle accanto a metro e treni. Entrano per prime le stazioni
@@ -108,7 +112,7 @@ def somma(per, k, m): return np.bincount(per, weights=pop * coperto[k], minlengt
 
 # ---------- metro, treni, bus: fasi e linee
 for j, o in enumerate(NODI):
-    vic = np.where(dn[:, j] <= RAGGIO_NODO)[0]
+    vic = np.where(ACCANTO[:, j])[0]
     o["f"] = int(fase[vic].min()) if len(vic) else 0            # fase in cui arriva la prima stazione entro 200 m; 0 = mai
     o["s"] = int(S.ordine.values[vic[np.argmin(dn[vic, j])]]) if len(vic) else None
     o["x"], o["y"] = round(o["x"], 5), round(o["y"], 5)
@@ -176,6 +180,7 @@ MU = {m: dict(res=tondo(resm[m], 1000), cop=[tondo(copm[k][m], 1000) for k in ra
 CI = dict(res=tondo(pop.sum(), 1000), cop=[tondo((pop * coperto[k]).sum(), 1000) for k in range(3)], st=[int((fase <= k).sum()) for k in (1, 2, 3)],
           metro=[int(sum(1 for o in NODI if o["t"] == "M" and 0 < o["f"] <= k)) for k in (1, 2, 3)], metro_tot=sum(o["t"] == "M" and not o.get("fuori") for o in NODI),
           treno=[int(sum(1 for o in NODI if o["t"] == "T" and 0 < o["f"] <= k)) for k in (1, 2, 3)], treno_tot=sum(o["t"] == "T" and not o.get("fuori") for o in NODI),
+          principali=int(PRINCIPALE.sum()),
           treno_vicine=sum(o["t"] == "T" and not o.get("fuori") and not o["f"] and o["d"] <= RAGGIO for o in NODI),   # senza stazione entro 200 m, ma con una entro 300
           con_bus=int(sum(1 for b in bus if b)), linee_bus=len(set().union(*map(set, bus))), linee_tot=len(perc), linee_senza=sorted(set(perc) - set().union(*map(set, bus)), key=naturale))
 # ---------- stalli (facoltativi)
