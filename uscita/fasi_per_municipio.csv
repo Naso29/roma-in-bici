@@ -405,7 +405,7 @@
 404;Via Antonio Toscani;XII;1
 405;Filattiera;III;2
 406;Conti / De Curtis;III;2
-407;Ebridi / Mercato;X;1
+407;Ebridi / Mercato;X;2
 408;Via Tuscolana;VII;3
 409;Ojetti / Tosatti;III;1
 410;Rebibbia;IV;1
@@ -535,7 +535,7 @@
 534;Tagliamento / Clitunno;II;2
 536;Olimpico;XV;1
 537;Archeologia / Cochi;VI;2
-538;Romagnoli / Donati;X;1
+538;Romagnoli / Donati;X;2
 539;Milizie / Angelico;I;3
 540;Via Nomentana;IV;1
 541;Marinetti / Melville;IX;2
@@ -685,7 +685,7 @@
 686;Circonvallazione Gianicolense (Gianicolense);XII;3
 687;Via Andrea Verga;XIV;3
 688;Via Alberese;XI;1
-689;Tenuta Torrenova / San Gaudenzio;VI;3
+689;Tenuta Torrenova / San Gaudenzio;VI;2
 690;Clivo delle Mura Vaticane;I;2
 691;Via dei Frassini;V;1
 692;Largo Montalto delle Marche;III;3
@@ -843,7 +843,7 @@
 847;Casal del Marmo / Abbiategrasso;XIV;2
 848;Casal Bernocchi / Asl;X;3
 849;Via Gigi Chessa;X;1
-850;Via Vincenzo Comparini;XV;2
+850;Via Vincenzo Comparini;XV;1
 851;Anagnina / Servilia;VII;2
 852;Via Itala;VI;2
 853;Broglio / Capizzano;VII;1
@@ -1138,7 +1138,7 @@
 1150;Stazione La Storta - Formello;XIV;1
 1151;Cassia / Isola Farnese;XV;3
 1152;Via Vittorio De Sica;XV;3
-1153;Via Gino Rocca;XV;1
+1153;Via Gino Rocca;XV;2
 1154;Ortucchio / Pietraferrazzana;IV;1
 1155;Via Ortucchio;IV;3
 1156;Via Tor Tre Teste;V;2
@@ -1160,7 +1160,7 @@
 1172;Via Luigi Gastinelli;VI;3
 1173;Ponte di Nona / Prenestina;VI;3
 1174;Polense / Antica Gabii;VI;1
-1175;Via Giuseppe Medail;VI;1
+1175;Via Giuseppe Medail;VI;3
 1176;Stazione Muratella;XI;1
 1177;Crocco;XI;1
 1178;Toyoda;XI;3
@@ -1207,3 +1207,7 @@
 1221;Tor Vergata, Scienze;VI;1
 1222;Bioparco;II;1
 1223;Maximo;IX;1
+1224;Stazione Castel Fusano;X;1
+1225;Stazione Cristoforo Colombo;X;1
+1226;Stazione Lunghezza;VI;1
+1227;Stazione Olgiata;XV;1
