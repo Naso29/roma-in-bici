@@ -144,7 +144,7 @@ function Proposta({ fasi, setFasi, apri, chiudi, metodo }) {
     <p class="grande">Giovanni Forti propone di riportare a Roma le bici pubbliche: le prendi in una stazione, le lasci in un'altra. Immagina di uscire di casa e trovarne una a pochi minuti a piedi, in qualunque municipio. Per questo le stazioni sono tante e vicine tra loro: a rete completa ${fmt(c.cop[2])} residenti ne avrebbero una entro ${rif.raggio} metri, ${ilPc(c.cop[2], c.res)} della città.</p>
     <h2>Perché serve</h2>
     <p class="grande">${CITTA[0].n} ha ${fmt(CITTA[0].st)} stazioni di bici pubbliche, ${CITTA.slice(1).map((x) => `${x.n} ${fmt(x.st)}`).join(", ")}. Roma oggi nessuna.</p>
-    <p>Il servizio pubblico di Roma ha chiuso nel 2013: aveva 29 stazioni e 150 bici. Da allora ci sono solo le bici a noleggio dei privati, che nel 2024 hanno fatto 2.359.206 corse. Nel 2025 il Comune ha messo nel suo piano per la ciclabilità 408 stazioni con 4.300 bici elettriche.</p>
+    <p>Il servizio pubblico di Roma è stato sospeso nel 2013 e mai riattivato: aveva 29 stazioni e tra 150 e 200 bici. Da allora ci sono solo le bici a noleggio dei privati, che nel 2024 hanno fatto 2.359.206 corse. Nel 2025 il piano del Comune per la ciclabilità indica, come ipotesi, 408 stazioni con 4.300 bici elettriche.</p>
     ${c.sl && html`<h2>Quante bici</h2><dl class="conti"><dt>Bici${u && html`<small>da ${fmt(u.poco[1])} a ${fmt(u.molto[1])}, secondo quanto verranno usate</small>`}</dt><dd>${fmt(Math.round(c.sl[2] / 2))}</dd>
       <dt>Stalli<small>due per ogni bici</small></dt><dd>${fmt(c.sl[2])}</dd>
       ${u && html`<dt>Corse al giorno<small>${u.per_bici} per ogni bici</small></dt><dd>${fmt(u.corse)}</dd>`}</dl>
@@ -166,7 +166,7 @@ function Proposta({ fasi, setFasi, apri, chiudi, metodo }) {
     <h2>Come funziona altrove</h2>
     <table class="fasce citta"><thead><tr><th>Città</th><th>Stazioni</th><th>Bici</th><th>Abbonamento di un anno</th></tr></thead>
       <tbody>${CITTA.map((x) => html`<tr key=${x.n} class="dati"><td><b>${x.n}</b></td><td class="n">${fmt(x.st)}</td><td class="n">${x.bici}</td><td class="n">${x.anno}</td></tr><tr key=${x.n + "c"} class="come"><td colspan="4">${x.come}</td></tr>`)}</tbody></table>
-    <p class="nota">Dati letti a dicembre 2026 da <a href="https://www.metropolegrandparis.fr" target="_blank" rel="noopener">Métropole du Grand Paris</a>, <a href="https://www.bicimad.com" target="_blank" rel="noopener">BiciMAD</a>, <a href="https://www.bicing.barcelona" target="_blank" rel="noopener">Bicing</a>, <a href="https://bikemi.com" target="_blank" rel="noopener">BikeMi</a>. Roma: Roma Servizi per la Mobilità e Roma Capitale.</p>
+    <p class="nota">Dati letti a dicembre 2026 da <a href="https://www.metropolegrandparis.fr" target="_blank" rel="noopener">Métropole du Grand Paris</a>, <a href="https://www.velib-metropole.fr/offers" target="_blank" rel="noopener">Vélib' Métropole</a>, <a href="https://www.bicimad.com" target="_blank" rel="noopener">BiciMAD</a>, <a href="https://www.bicing.barcelona" target="_blank" rel="noopener">Bicing</a>, <a href="https://bikemi.com" target="_blank" rel="noopener">BikeMi</a>. Roma: Roma Servizi per la Mobilità e Roma Capitale.</p>
     <p><button class="testo" onClick=${metodo}>Dati e metodo</button></p>
     <${Altra} apri=${apri}/></section>`;
 }
