@@ -175,7 +175,8 @@ Stazione Gemelli;treno;41,92794;12,42865;Stazione Gemelli;622;72;1;in fase 1
 Stazione Grottarossa;treno;41,96425;12,48999;Grottarossa;831;91;1;in fase 1
 Stazione Ipogeo Degli Ottavi;treno;41,96873;12,40891;Stazione Ipogeo degli Ottavi;828;42;1;in fase 1
 Stazione La Celsa;treno;41,99795;12,49689;Stazione La Celsa;815;122;1;in fase 1
-Stazione La Giustiniana;treno;41,9942;12,44555;Via Camporgiano;752;2062;1;senza stazione vicina
+Stazione La Giustiniana;treno;41,98535;12,40312;Stazione La Giustiniana;1160;106;3;da portare in fase 1
+Stazione La Giustiniana (Roma Nord);treno;42,00303;12,48799;Stazione La Giustiniana (Roma Nord);882;0;3;da portare in fase 1
 Stazione La Rustica;treno;41,91211;12,61995;Via Achille Vertunni;896;602;3;senza stazione vicina
 Stazione La Rustica Citta';treno;41,9096;12,60712;Stazione La Rustica Citta';825;171;1;in fase 1
 Stazione La Storta - Formello;treno;42,00352;12,38037;Stazione La Storta - Formello;1150;49;1;in fase 1
@@ -185,7 +186,7 @@ Stazione Lido Nord;treno;41,74024;12,28441;Stazione Lido Nord;136;34;1;in fase 1
 Stazione Lunghezza;treno;41,92342;12,66738;Stazione Lunghezza;1226;0;1;in fase 1
 Stazione Magliana;treno;41,83429;12,43128;Stazione Magliana;854;34;1;in fase 1
 Stazione Monte Mario;treno;41,93914;12,42175;Stazione Monte Mario;94;59;1;in fase 1
-Stazione Montebello;treno;42,01103;12,48901;Via Giuseppe Prinotti;1042;968;2;senza stazione vicina
+Stazione Montebello;treno;42,01103;12,48901;Stazione La Giustiniana (Roma Nord);882;893;3;senza stazione vicina
 Stazione Muratella;treno;41,82482;12,40872;Stazione Muratella;1176;12;1;in fase 1
 Stazione Nomentana;treno;41,93299;12,52363;Stazione Nomentana;113;28;1;in fase 1
 Stazione Nuovo Salario;treno;41,95532;12,51031;Nuovo Salario;524;27;1;in fase 1

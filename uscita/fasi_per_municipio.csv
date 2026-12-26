@@ -843,7 +843,7 @@
 847;Casal del Marmo / Abbiategrasso;XIV;2
 848;Casal Bernocchi / Asl;X;3
 849;Via Gigi Chessa;X;1
-850;Via Vincenzo Comparini;XV;1
+850;Via Vincenzo Comparini;XV;2
 851;Anagnina / Servilia;VII;2
 852;Via Itala;VI;2
 853;Broglio / Capizzano;VII;1
@@ -875,7 +875,7 @@
 879;Via di Casal Palocco;X;3
 880;Via Gian Francesco Malipiero;X;3
 881;Boccea / Mombaruzzo;XIII;2
-882;Giustiniana / Valle Muricana;XV;3
+882;Stazione La Giustiniana (Roma Nord);XV;1
 883;Rustica / Naide;V;3
 884;Andersen / Mann;XIV;1
 885;Via Cortale;VII;1
@@ -1145,8 +1145,8 @@
 1157;Troilo Il Grande;IV;1
 1158;San Giovanni In Argentella;IV;3
 1159;Cassia / Silla;XV;3
-1160;Cassia / Bassano Romano;XV;3
-1161;Via Ridolfo Livi;XV;1
+1160;Stazione La Giustiniana;XV;1
+1161;Via Ridolfo Livi;XV;3
 1162;Massimilla / Belfanti;XII;1
 1163;Casale Lumbroso / Santini;XII;2
 1164;Guerra R. / Checcucci;XII;3
@@ -1196,7 +1196,7 @@
 1210;Via Saffo;X;3
 1211;Terzi / Macchia Palocco;X;3
 1212;Via Francesco d'Isa;XV;2
-1213;Via Guido Rattoppatore;XV;2
+1213;Via Guido Rattoppatore;XV;3
 1214;Via di Torre Malacena;VII;1
 1215;Stazione Acqua Acetosa;II;1
 1216;Stazione Villa Bonelli;XI;1

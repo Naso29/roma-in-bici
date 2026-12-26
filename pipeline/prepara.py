@@ -61,7 +61,7 @@ def nodi(lista, tipo):
     for nome_, lon, lat in lista:
         u = nome_.upper()
         for da, a in ALIAS: u = re.sub(da, a, u)
-        nm_ = bel_nome(u.strip())
+        nm_ = re.sub(r"\((\w)", lambda m_: "(" + m_.group(1).upper(), bel_nome(u.strip()))   # stesso nome = stessa fermata (media dei punti): due fermate diverse vogliono nomi diversi, come La Giustiniana e La Giustiniana (Roma Nord)
         visti.setdefault(nm_, []).append((lon, lat))
     return [dict(t=tipo, n=k, x=float(np.mean([p[0] for p in v])), y=float(np.mean([p[1] for p in v]))) for k, v in sorted(visti.items())]
 NODI = nodi(F["metro_st"], "M") + nodi(F["treno_st"], "T")
