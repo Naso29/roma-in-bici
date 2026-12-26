@@ -7,7 +7,7 @@ Il sito non è pubblico. Va su GitHub Pages solo se la variabile `PUBBLICA` del 
 
 ## Rifare tutto quando cambia la rete
 
-1. Mettere il nuovo elenco in `ingresso/stazioni.csv` (stesse colonne di `stazioni_rete_capillare.csv`).
+1. `python pipeline/prendi_stazioni.py [elenco]`: copia il nuovo elenco (`stazioni_rete_capillare.csv`) in `ingresso/stazioni.csv` senza gli appunti di lavoro sui punti, che non entrano nel repository. Non copiarlo a mano.
 2. `pip install -r pipeline/requirements.txt` e poi `python pipeline/prepara.py`: riscrive `public/dati/`.
 3. `cd web && npm ci && node build.mjs ../dist`: la pagina pronta è in `dist/`.
 

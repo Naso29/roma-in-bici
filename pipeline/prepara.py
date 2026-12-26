@@ -192,10 +192,10 @@ if (ING / "stalli.csv").exists():
                 o["dv"] = testo(re.sub(r"\s*\([^)]*Street View[^)]*\)", "", r_.dove_esatto)); o["lim"] = "s" if r_.limite == "spazio" else "m" if r_.limite == "minimo" else "d"
                 if o["lim"] == "s": o["sn"] = int(r_.stalli_che_servono)
                 if o["lim"] == "m" and r_.stalli_misurati < o["sl"]: o["mv"] = 1   # la fila misurata è più corta del minimo: non si sa se ci stanno tutti
-                # le note di lavoro (nota_sul_punto) restano fuori dal sito: lunghe e tecniche. Se l'elenco porta un "dubbio_in_breve" in italiano piano, il sito lo mostra
+                # gli appunti di lavoro sui punti non entrano nel repository (li toglie prendi_stazioni.py). Se l'elenco porta un "dubbio_in_breve" in italiano piano, il sito lo mostra
                 if pt == "c" and "dubbio_in_breve" in dett.columns and testo(r_.dubbio_in_breve): o["nt"] = testo(r_.dubbio_in_breve)
                 continue
-            if "punto" in dett.columns: o["pi"] = "n" if testo(r_.nota_sul_punto) else "t"   # perché è ancora indicativo: nessun posto adatto entro 80 m, oppure davanti al treno e ancora da cercare
+            if "punto" in dett.columns: o["pi"] = "n" if r_.senza_posto == "sì" else "t"   # perché è ancora indicativo: nessun posto adatto entro 80 m, oppure davanti al treno e ancora da cercare
             misurato = "non misurato" not in str(r_.spazio)
             if misurato and isinstance(r_.spazio, str): o["sp"] = r_.spazio; o["sv"] = pulisci(r_.via_dello_spazio) if isinstance(r_.via_dello_spazio, str) else ""
             o["lim"] = "n" if not misurato else "s" if r_.limite == "spazio" else "m" if r_.limite == "minimo" else "d"
