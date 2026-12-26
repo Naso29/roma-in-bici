@@ -33,7 +33,7 @@
 32;Università;II;1
 33;Trastevere / Mastai;I;3
 34;Manzoni;I;1
-35;Petroselli;I;3
+35;Petroselli;I;1
 36;Metro Baldo degli Ubaldi;XIII;1
 37;Metro Battistini;XIII;1
 38;Via dei Gracchi;I;2
@@ -189,7 +189,7 @@
 188;Togliatti / Alberini;IV;2
 189;Dalmazia;II;2
 190;Via Alberto da Giussano;V;1
-191;Battistini / Albertini;XIV;2
+191;Battistini / Albertini;XIV;1
 192;Santa Maria del Soccorso;IV;1
 193;Oderisi da Gubbio / Meucci;XI;1
 194;Viale Jonio;III;3
@@ -203,7 +203,7 @@
 202;Aldo Moro;II;1
 203;Aeronautica / Montagne Rocciose;IX;3
 204;Magliana / Villa Bonelli;XI;1
-205;Via Asmara;II;2
+205;Via Asmara;II;1
 206;Sartorio / Lotto;VIII;2
 207;Via San Pio Quinto;XIII;2
 208;Jonio / Monte Rocchetta;III;3
@@ -299,7 +299,7 @@
 298;Pavese / Ungaretti;IX;2
 299;Majorana / Fornetto;XI;2
 300;Galeno;II;3
-301;Tardini / Albergotti;XIII;3
+301;Tardini / Albergotti;XIII;2
 302;Colli Portuensi / Fermi C.;XII;1
 303;Via Catone;I;1
 304;Provincie / Valerio Massimo;II;3
@@ -308,7 +308,7 @@
 307;Delpino;V;1
 308;Lungotevere Marzio;I;3
 309;Passino;VIII;1
-310;Torrevecchia / Bernetti;XIV;1
+310;Torrevecchia / Bernetti;XIV;2
 311;Via Visconte Maggiolo;V;1
 312;Università / Scienze;II;3
 313;Via dei Sergii;VII;2
@@ -326,7 +326,7 @@
 325;Scalo San Lorenzo;II;3
 326;Nairobi / Sant'Eugenio;IX;1
 327;Galvani / Ginori;I;1
-328;Rossini;II;1
+328;Rossini;II;3
 329;Muse;II;1
 330;Percoto;VIII;1
 331;Sacco e Vanzetti / Alicata;IV;3
@@ -357,14 +357,14 @@
 356;Via dei Colli Albani;VII;3
 357;Via delle Sette Chiese;VIII;1
 358;Via della Divisione Torino;IX;2
-359;Bolognetti A.;XIII;1
+359;Bolognetti A.;XIII;3
 360;Magliana / Grottoni;XI;2
 361;Ostiense / San Paolo;VIII;3
 362;Via Appia Nuova;VII;1
 363;Via dei Crispolti;IV;2
 364;Togliatti / Prenestina;V;1
 365;Ponte Mammolo;IV;1
-366;Via della Greca;I;1
+366;Via della Greca;I;3
 367;Ferrari / Ricciotti;I;3
 368;Adriatico;III;1
 369;Solario;VIII;1
@@ -400,7 +400,7 @@
 399;Via Giuseppe Pianigiani;XI;2
 400;Stazione Campi Sportivi;II;1
 401;Via Ennio Quirino Visconti;I;2
-402;Clodio;I;3
+402;Clodio;I;2
 403;Largo Amba Aradam;I;3
 404;Via Antonio Toscani;XII;1
 405;Filattiera;III;2
@@ -422,7 +422,7 @@
 421;Metro Finocchio;VI;1
 422;Stazione Acilia;X;1
 423;Metro Torre Angela;VI;1
-424;Silone / Lucini;IX;2
+424;Silone / Lucini;IX;1
 425;Torre Spaccata;VI;1
 426;Baseggio;III;1
 427;Via Flaminia;XV;1
@@ -439,7 +439,7 @@
 438;Metro Bolognetta;VI;1
 439;Stazione Ottavia;XIV;1
 440;Cassia Grottarossa;XV;1
-441;Quaglia / Tor Bella Monaca;VI;2
+441;Quaglia / Tor Bella Monaca;VI;1
 442;Viale Città d'Europa;IX;2
 443;Igea;XIV;3
 444;Metro Graniti;VI;1
@@ -459,7 +459,7 @@
 458;Via Celso Ulpiani;IV;2
 459;Via di Torrenova;VI;2
 460;Caduti Liberazione / Cad. Civili;IX;2
-461;Silone / Drigo;IX;1
+461;Silone / Drigo;IX;2
 462;Via Dario Niccodemi;III;2
 463;Viale della Grande Muraglia;IX;1
 464;Prenestina / Staderini;V;2
@@ -473,7 +473,7 @@
 472;Casale San Basilio / Corinaldo;IV;2
 473;Via Antonio da Gaeta;X;2
 474;Viale degli Eroi di Cefalonia;IX;1
-475;Balduina / San M. del Cenacolo;XIV;1
+475;Balduina / San M. del Cenacolo;XIV;2
 476;Metro Borghesiana;VI;1
 477;Aurelia / Pironti;XIII;1
 478;Radicofani / San Gennaro;III;1
@@ -502,7 +502,7 @@
 501;Saponara / Cardi;X;1
 502;Via Riposto;VI;2
 503;Via Villarosa;VI;2
-504;Marinetti / Joyce;IX;1
+504;Marinetti / Joyce;IX;2
 505;Viale dell'Oceano Indiano;IX;3
 506;Cambellotti;VI;1
 507;Via dei Sesami;V;3
@@ -585,7 +585,7 @@
 585;Via delle Quinqueremi;X;3
 586;Viale Oceania;IX;3
 587;Casilina / Tor Bella Monaca;VI;3
-588;Via Prospero Santacroce;XIII;2
+588;Via Prospero Santacroce;XIII;1
 589;Via San Marino;II;2
 590;Via del Mascherino;I;1
 591;Arco di Travertino / Tuscolana;VII;2
@@ -646,7 +646,7 @@
 647;Fiorentini F. / Zincone;IV;3
 648;Via Ida Baccini;III;1
 649;Forte Bravetta;XII;2
-650;Laurentina / Linati;IX;1
+650;Laurentina / Linati;IX;3
 651;Piazza Vincenzo Simoncelli;VII;2
 652;Castani / Gelsi;V;3
 653;Casilina / Casale Finocchio;VI;3
@@ -672,7 +672,7 @@
 673;Carucci;IX;3
 674;Merulana / Mecenate;I;3
 675;Via dei Quintili;V;2
-676;Silone / Vergani;IX;2
+676;Silone / Vergani;IX;1
 677;Via dell'Uva;V;2
 678;Trionfale;XIV;1
 679;Lorenzo il Magnifico;II;2
@@ -699,7 +699,7 @@
 700;Forte Trionfale;XIV;3
 701;Baffigo / Mastrangelo;X;3
 702;Via Giorgio Zoega;XII;3
-703;Via Giuseppe Trabacchi;VI;1
+703;Via Giuseppe Trabacchi;VI;3
 704;Via dei Monti di Pietralata;IV;1
 705;Via Peccioli;III;2
 706;Monti;I;3
@@ -966,7 +966,7 @@
 973;Massa San Giuliano / Collepietro;VI;3
 974;Fosso Osa / Villamagna;VI;1
 975;Salita di Castel Giubileo;III;1
-976;Viale Filippo Tommaso Marinetti;IX;3
+976;Viale Filippo Tommaso Marinetti;IX;2
 977;Via Imperia;II;3
 978;Via Placanica;VII;2
 979;Via Filippo Cremonesi;V;3
@@ -1032,7 +1032,7 @@
 1042;Via Giuseppe Prinotti;XV;2
 1043;Via Pio Semeghini;V;1
 1044;Longoni / Centro Commerciale;V;3
-1045;Via della Consolazione;I;2
+1045;Via della Consolazione;I;3
 1046;Via Licia;VII;2
 1047;Via di San Filippo Martire;II;3
 1049;Terme Caracalla / Valle Camene;I;3
@@ -1044,7 +1044,7 @@
 1055;Via Nanchino;IX;3
 1056;Piazza dei Ravennati;X;1
 1057;Giolitti;I;3
-1058;Borgarello / Bereguardo;XIV;2
+1058;Borgarello / Bereguardo;XIV;3
 1059;Via Paolo Emilio Sfondrati;XIII;3
 1060;Via Massimi;XIV;3
 1061;Silone / Morante;IX;3
@@ -1068,7 +1068,7 @@
 1079;Via Santa Seconda;XIII;2
 1080;Via Maria Theodoli;X;3
 1081;Via Bovegno;X;3
-1082;Via Giarre;VI;3
+1082;Via Giarre;VI;2
 1083;Stazione Prenestina;V;1
 1084;Via Lanfranco Maroi;XI;3
 1085;Via Molfetta;V;3
@@ -1077,7 +1077,7 @@
 1088;Via Domenico Modugno;X;2
 1089;Via Calanna;X;1
 1090;Leone IV;I;3
-1091;Via Pietro Beretta;VI;1
+1091;Via Pietro Beretta;VI;3
 1092;Via delle Vigne;XI;3
 1093;Via Emilio Treves;IV;2
 1094;Via delle Susine;V;2
@@ -1201,3 +1201,9 @@
 1215;Stazione Acqua Acetosa;II;1
 1216;Stazione Villa Bonelli;XI;1
 1217;Ospedale Sant'Andrea;XV;1
+1218;Policlinico Gemelli;XIV;1
+1219;Ospedale Cristo Re;XIV;1
+1220;Tor Vergata, Economia e Lettere;VI;1
+1221;Tor Vergata, Scienze;VI;1
+1222;Bioparco;II;1
+1223;Maximo;IX;1

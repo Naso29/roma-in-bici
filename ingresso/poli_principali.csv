@@ -1,76 +1,75 @@
 ﻿polo;categoria;latitudine;longitudine;stazione_piu_vicina;ordine;distanza_m;fase_della_piu_vicina;esito
 Policlinico Umberto I;ospedale;41,90657;12,51167;Policlinico;44;187;1;in fase 1
-Policlinico Gemelli;ospedale;41,93028;12,42972;Stazione Gemelli;622;320;1;stazione a più di 300 metri
-Ospedale San Camillo;ospedale;41,86932;12,4561;Gianicolense / San Camillo;74;165;2;da portare in fase 1
-Ospedale San Giovanni Addolorata;ospedale;41,88597;12,50256;Amba Aradam / Villa Fonseca;964;196;3;da portare in fase 1
+Policlinico Gemelli;ospedale;41,93028;12,42972;Policlinico Gemelli;1218;0;1;in fase 1
+Ospedale San Camillo;ospedale;41,86932;12,4561;Gianicolense / San Camillo;74;165;1;in fase 1
+Ospedale San Giovanni Addolorata;ospedale;41,88597;12,50256;Amba Aradam / Villa Fonseca;964;196;1;in fase 1
 Ospedale Sant'Andrea;ospedale;41,98253;12,47045;Ospedale Sant'Andrea;1217;0;1;in fase 1
-Ospedale Sandro Pertini;ospedale;41,92135;12,54103;Ospedale Pertini;613;47;3;da portare in fase 1
-Ospedale Sant'Eugenio;ospedale;41,82159;12,47307;Nairobi / Sant'Eugenio;326;164;3;da portare in fase 1
-Policlinico Tor Vergata;ospedale;41,85811;12,63119;Heidelberg;805;261;3;da portare in fase 1
+Ospedale Sandro Pertini;ospedale;41,92135;12,54103;Ospedale Pertini;613;47;1;in fase 1
+Ospedale Sant'Eugenio;ospedale;41,82159;12,47307;Nairobi / Sant'Eugenio;326;164;1;in fase 1
+Policlinico Tor Vergata;ospedale;41,85811;12,63119;Heidelberg;805;261;1;in fase 1
 Ospedale San Filippo Neri;ospedale;41,94748;12,41396;Stazione San Filippo Neri;268;198;1;in fase 1
-Ospedale Santo Spirito;ospedale;41,90066;12,46262;Lungotevere Sassia / San Spirito;699;57;3;da portare in fase 1
-Ospedale Bambino Gesù;ospedale;41,8964;12,46103;Psg Gianicolo / Collegio Ucraino;392;158;2;da portare in fase 1
-Istituti Regina Elena e San Gallicano (IFO);ospedale;41,80222;12,45027;Chianesi / De Vitis;843;286;3;da portare in fase 1
-Ospedale Grassi di Ostia;ospedale;41,72866;12,29991;Mare dei Caraibi / Mare dei Coralli;1016;249;3;da portare in fase 1
-Ospedale Fatebenefratelli all'Isola Tiberina;ospedale;41,89091;12,47686;Belli;796;203;3;da portare in fase 1
-Ospedale San Pietro Fatebenefratelli;ospedale;41,96282;12,44859;Ospedale San Pietro;654;27;2;da portare in fase 1
-Ospedale Cristo Re;ospedale;41,91817;12,42078;Bolognetti A.;359;327;2;stazione a più di 300 metri
-Ospedale Vannini;ospedale;41,88119;12,54323;Marranella;76;91;3;da portare in fase 1
+Ospedale Santo Spirito;ospedale;41,90066;12,46262;Lungotevere Sassia / San Spirito;699;57;1;in fase 1
+Ospedale Bambino Gesù;ospedale;41,8964;12,46103;Psg Gianicolo / Collegio Ucraino;392;158;1;in fase 1
+Istituti Regina Elena e San Gallicano (IFO);ospedale;41,80222;12,45027;Chianesi / De Vitis;843;286;1;in fase 1
+Ospedale Grassi di Ostia;ospedale;41,72866;12,29991;Mare dei Caraibi / Mare dei Coralli;1016;249;1;in fase 1
+Ospedale Fatebenefratelli all'Isola Tiberina;ospedale;41,89091;12,47686;Belli;796;203;1;in fase 1
+Ospedale San Pietro Fatebenefratelli;ospedale;41,96282;12,44859;Ospedale San Pietro;654;27;1;in fase 1
+Ospedale Cristo Re;ospedale;41,91817;12,42078;Ospedale Cristo Re;1219;0;1;in fase 1
+Ospedale Vannini;ospedale;41,88119;12,54323;Marranella;76;91;1;in fase 1
 Policlinico Casilino;ospedale;41,8691;12,59038;Torre Spaccata;425;247;1;in fase 1
-Ospedale Spallanzani;ospedale;41,865;12,45697;Via Portuense;567;153;2;da portare in fase 1
+Ospedale Spallanzani;ospedale;41,865;12,45697;Via Portuense;567;153;1;in fase 1
 Ospedale CTO Garbatella;ospedale;41,85823;12,48686;Via Costantino;391;258;1;in fase 1
-Sapienza, città universitaria;università;41,90332;12,51504;Università;32;230;3;da portare in fase 1
-Roma Tre, via Ostiense;università;41,862;12,4795;Ostiense / Lungotevere San Paolo;173;170;2;da portare in fase 1
-Roma Tre, Vasca Navale;università;41,85465;12,47008;Marconi / Bortolotti;182;186;2;da portare in fase 1
-Tor Vergata, Economia e Lettere;università;41,8497;12,6225;Via Pietro Beretta;1091;345;1;stazione a più di 300 metri
-Tor Vergata, Scienze;università;41,8534;12,604;Via Giuseppe Trabacchi;703;309;3;stazione a più di 300 metri
+Sapienza, città universitaria;università;41,90332;12,51504;Università;32;230;1;in fase 1
+Roma Tre, via Ostiense;università;41,862;12,4795;Ostiense / Lungotevere San Paolo;173;170;1;in fase 1
+Roma Tre, Vasca Navale;università;41,85465;12,47008;Marconi / Bortolotti;182;186;1;in fase 1
+Tor Vergata, Economia e Lettere;università;41,84906;12,62229;Tor Vergata, Economia e Lettere;1220;0;1;in fase 1
+Tor Vergata, Scienze;università;41,8534;12,604;Tor Vergata, Scienze;1221;21;1;in fase 1
 LUISS, viale Romania;università;41,92503;12,49332;Ungheria;246;248;1;in fase 1
 LUMSA;università;41,90416;12,46249;Traspontina;87;103;1;in fase 1
 Università del Foro Italico;università;41,93072;12,45794;Olimpico;536;129;1;in fase 1
-Sapienza, Ingegneria a San Pietro in Vincoli;università;41,89323;12,493;San Pietro in Vincoli;10;27;3;da portare in fase 1
-Sapienza, Architettura a Valle Giulia;università;41,91895;12,48016;Don Minzoni;351;190;2;da portare in fase 1
+Sapienza, Ingegneria a San Pietro in Vincoli;università;41,89323;12,493;San Pietro in Vincoli;10;27;1;in fase 1
+Sapienza, Architettura a Valle Giulia;università;41,91895;12,48016;Don Minzoni;351;190;1;in fase 1
 Colosseo;centro;41,8902;12,4922;Colosseo M;88;165;1;in fase 1
 Piazza Venezia;centro;41,8958;12,48187;Venezia;28;54;1;in fase 1
-Pantheon;centro;41,89937;12,47687;Via di Torre Argentina;576;201;2;da portare in fase 1
+Pantheon;centro;41,89937;12,47687;Via di Torre Argentina;576;201;1;in fase 1
 Piazza Navona;centro;41,8992;12,4731;Largo Febo;966;138;1;in fase 1
 Fontana di Trevi;centro;41,90091;12,48397;Colonna;179;225;1;in fase 1
 Piazza di Spagna;centro;41,90597;12,48155;Spagna;45;52;1;in fase 1
 Piazza del Popolo;centro;41,90967;12,47588;Popolo;141;52;1;in fase 1
-Piazza San Pietro;centro;41,9022;12,4573;Via del Mascherino;590;198;2;da portare in fase 1
+Piazza San Pietro;centro;41,9022;12,4573;Via del Mascherino;590;198;1;in fase 1
 Castel Sant'Angelo;centro;41,9031;12,4663;Traspontina;87;289;1;in fase 1
 Campo de' Fiori;centro;41,89533;12,4722;Via di Grotta Pinta;759;117;1;in fase 1
 Santa Maria in Trastevere;centro;41,88959;12,47024;Via Agostino Bertani;270;241;1;in fase 1
-Piazza Testaccio;centro;41,87821;12,47605;Galvani / Ginori;327;62;3;da portare in fase 1
-Circo Massimo;centro;41,8861;12,4853;Via della Greca;366;328;3;stazione a più di 300 metri
+Piazza Testaccio;centro;41,87821;12,47605;Galvani / Ginori;327;62;1;in fase 1
 Piazza Vittorio;centro;41,89459;12,50459;Vittorio Emanuele II;20;161;1;in fase 1
 San Giovanni in Laterano;centro;41,88589;12,50567;San Giovanni;295;166;1;in fase 1
 Santa Maria Maggiore;centro;41,89711;12,49925;Santa Maria Maggiore;728;33;1;in fase 1
-Bioparco;cultura e sport;41,91707;12,48722;Rossini;328;333;3;stazione a più di 300 metri
+Bioparco;cultura e sport;41,91707;12,48722;Bioparco;1222;0;1;in fase 1
 Auditorium Parco della Musica;cultura e sport;41,9297;12,47378;Auditorium;550;98;1;in fase 1
 MAXXI;cultura e sport;41,92878;12,46686;Mancini;85;267;1;in fase 1
 Stadio Olimpico;cultura e sport;41,934;12,45482;Olimpico;536;410;1;stazione a più di 300 metri
 Ponte Milvio;quartiere;41,9375;12,4668;Ponte Milvio;239;125;1;in fase 1
-Villaggio Olimpico;quartiere;41,9325;12,4725;Grecia;1015;202;2;da portare in fase 1
-Piazza Mazzini;quartiere;41,91602;12,46369;Oslavia / Mazzini;68;86;2;da portare in fase 1
+Villaggio Olimpico;quartiere;41,9325;12,4725;Grecia;1015;202;1;in fase 1
+Piazza Mazzini;quartiere;41,91602;12,46369;Oslavia / Mazzini;68;86;1;in fase 1
 Piazza Cavour;quartiere;41,906;12,4711;Piazza Cavour;127;82;1;in fase 1
-Piazza Risorgimento;quartiere;41,90658;12,45824;Via Catone;303;119;3;da portare in fase 1
-Tribunale di piazzale Clodio;uffici;41,91641;12,45144;Giuliana / Pretura;53;269;3;da portare in fase 1
+Piazza Risorgimento;quartiere;41,90658;12,45824;Via Catone;303;119;1;in fase 1
+Tribunale di piazzale Clodio;uffici;41,91641;12,45144;Giuliana / Pretura;53;269;1;in fase 1
 Piazza Fiume;quartiere;41,91127;12,49876;Fiume;30;87;1;in fase 1
-Piazza Istria;quartiere;41,92297;12,51233;Istria;195;55;2;da portare in fase 1
+Piazza Istria;quartiere;41,92297;12,51233;Istria;195;55;1;in fase 1
 Piazza Sempione;quartiere;41,9359;12,5353;Sempione;200;100;1;in fase 1
 Piazza Ungheria;quartiere;41,92258;12,49293;Ungheria;246;54;1;in fase 1
-Palazzo dei Congressi;eur;41,83466;12,47308;Colombo / Agricoltura;216;191;3;da portare in fase 1
-La Nuvola;eur;41,83111;12,47111;Viale della Civiltà Romana;526;220;3;da portare in fase 1
-Palazzo della Civiltà Italiana;eur;41,83661;12,46544;Beethoven / Civilta' del Lavoro;100;290;3;da portare in fase 1
-Palazzo dello Sport;eur;41,82526;12,46654;Via Cristoforo Colombo;683;260;3;da portare in fase 1
+Palazzo dei Congressi;eur;41,83466;12,47308;Colombo / Agricoltura;216;191;1;in fase 1
+La Nuvola;eur;41,83111;12,47111;Viale della Civiltà Romana;526;220;1;in fase 1
+Palazzo della Civiltà Italiana;eur;41,83661;12,46544;Beethoven / Civilta' del Lavoro;100;290;1;in fase 1
+Palazzo dello Sport;eur;41,82526;12,46654;Via Cristoforo Colombo;683;260;1;in fase 1
 Euroma2;centro commerciale;41,8169;12,4593;Viale Giorgio Ribotta;1006;152;1;in fase 1
 Porta di Roma;centro commerciale;41,97154;12,53987;Porta di Roma;449;204;1;in fase 1
 Cinecittà Due;centro commerciale;41,8532;12,5718;Viale Palmiro Togliatti;248;221;1;in fase 1
-Aura Valle Aurelia;centro commerciale;41,9021;12,43838;Valle Aurelia / Gandino;597;48;2;da portare in fase 1
-Maximo;centro commerciale;41,8073;12,4857;Laurentina / Linati;650;300;3;stazione a più di 300 metri
-Mercato Trionfale;quartiere;41,9091;12,45211;Di Lauria;55;154;2;da portare in fase 1
-Pontile di Ostia;ostia;41,73007;12,27697;Piazza dei Ravennati;1056;99;3;da portare in fase 1
-Piazza Anco Marzio;ostia;41,7299;12,27814;Piazza dei Ravennati;1056;177;3;da portare in fase 1
+Aura Valle Aurelia;centro commerciale;41,9021;12,43838;Valle Aurelia / Gandino;597;48;1;in fase 1
+Maximo;centro commerciale;41,8073;12,4857;Maximo;1223;0;1;in fase 1
+Mercato Trionfale;quartiere;41,9091;12,45211;Di Lauria;55;154;1;in fase 1
+Pontile di Ostia;ostia;41,73007;12,27697;Piazza dei Ravennati;1056;99;1;in fase 1
+Piazza Anco Marzio;ostia;41,7299;12,27814;Piazza dei Ravennati;1056;177;1;in fase 1
 Via del Pigneto;quartiere;41,88884;12,52918;Metro Pigneto;71;44;1;in fase 1
 San Lorenzo, piazza dell'Immacolata;quartiere;41,89742;12,51496;Immacolata;90;88;1;in fase 1
 Garbatella, piazza Bartolomeo Romano;quartiere;41,86283;12,48526;Passino;309;61;1;in fase 1
@@ -165,7 +164,7 @@ Stazione Castel Fusano;treno;41,72067;12,30871;Via delle Quinqueremi;585;1123;3;
 Stazione Centro Rai;treno;41,98089;12,49368;Stazione Centro Rai;811;16;1;in fase 1
 Stazione Cesano;treno;42,06173;12,32662;Via Vittorio De Sica;1152;5995;3;senza stazione vicina
 Stazione Colle Mattia;treno;41,83276;12,72843;Via Basicò;957;4269;2;senza stazione vicina
-Stazione Cristoforo Colombo;treno;41,71456;12,32214;Mare dei Caraibi / Mare dei Coralli;1016;2397;3;senza stazione vicina
+Stazione Cristoforo Colombo;treno;41,71456;12,32214;Mare dei Caraibi / Mare dei Coralli;1016;2397;1;senza stazione vicina
 Stazione Due Ponti;treno;41,95687;12,48641;Due Ponti;812;39;1;in fase 1
 Stazione Euclide;treno;41,92647;12,48165;Euclide;108;51;1;in fase 1
 Stazione Eur Magliana;treno;41,83961;12,4634;Metro Eur Magliana;63;46;1;in fase 1
