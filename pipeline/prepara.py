@@ -179,11 +179,24 @@ if (ING / "stalli.csv").exists():
     for o in ST: o["sl"] = int(sl[o["i"]])
     # dove starebbe la stazione e che cosa ne fissa la misura, se l'elenco lo dice: spazio trovato, via, limite (domanda, spazio, minimo)
     if {"spazio", "via_dello_spazio", "limite"} <= set(S.columns):
-        dett = S.set_index("ordine")
+        dett = S.set_index("ordine"); testo = lambda v: " ".join(v.split()).rstrip(".") if isinstance(v, str) and v.strip() else None
         for o in ST:
-            r_ = dett.loc[o["i"]]; misurato = "non misurato" not in str(r_.spazio)
+            r_ = dett.loc[o["i"]]
+            # punto: "esatto" o "da confermare" = cercato sulle foto aeree del Comune (colonna dove_esatto); "indicativo" = solo l'isolato, con la vecchia stima dello spazio
+            pt = {"esatto": "e", "da confermare": "c"}.get(getattr(r_, "punto", None), "i") if "punto" in dett.columns else "i"
+            if "punto" in dett.columns: o["pt"] = pt
+            if pt != "i":
+                o["dv"] = testo(re.sub(r"\s*\([^)]*Street View[^)]*\)", "", r_.dove_esatto)); o["lim"] = "s" if r_.limite == "spazio" else "m" if r_.limite == "minimo" else "d"
+                if o["lim"] == "s": o["sn"] = int(r_.stalli_che_servono)
+                if o["lim"] == "m" and r_.stalli_misurati < o["sl"]: o["mv"] = 1   # la fila misurata è più corta del minimo: non si sa se ci stanno tutti
+                # le note di lavoro (nota_sul_punto) restano fuori dal sito: lunghe e tecniche. Se l'elenco porta un "dubbio_in_breve" in italiano piano, il sito lo mostra
+                if pt == "c" and "dubbio_in_breve" in dett.columns and testo(r_.dubbio_in_breve): o["nt"] = testo(r_.dubbio_in_breve)
+                continue
+            if "punto" in dett.columns: o["pi"] = "n" if testo(r_.nota_sul_punto) else "t"   # perché è ancora indicativo: nessun posto adatto entro 80 m, oppure davanti al treno e ancora da cercare
+            misurato = "non misurato" not in str(r_.spazio)
             if misurato and isinstance(r_.spazio, str): o["sp"] = r_.spazio; o["sv"] = pulisci(r_.via_dello_spazio) if isinstance(r_.via_dello_spazio, str) else ""
             o["lim"] = "n" if not misurato else "s" if r_.limite == "spazio" else "m" if r_.limite == "minimo" else "d"
+        if "punto" in dett.columns: CI["punti"] = [sum(o.get("pt") == k for o in ST) for k in "eci"]
     for m_, o in MU.items(): o["sl"] = [int(sum(x["sl"] for x in ST if x["m"] == int(m_) and x["f"] <= k)) for k in (1, 2, 3)]
     CI["sl"] = [int(sum(x["sl"] for x in ST if x["f"] <= k)) for k in (1, 2, 3)]; STALLI = nota
     # ingresso/confronto_citta.csv (dal lavoro sulla rete): quante bici servirebbero con il livello d'uso di ogni città che pubblica corse e residenti
@@ -196,16 +209,16 @@ if (ING / "stalli.csv").exists():
         print("uso:", CI["uso"])
     print("stalli:", CI["sl"], "|", nota)
 # ---------- costi (facoltativi)
-# ingresso/costi.xlsx arriva dal lavoro sui costi (foglio "Stima": caso favorevole, centrale, sfavorevole); ingresso/costi_nota.txt dice su che cosa si basa.
+# ingresso/costi.xlsx arriva dal lavoro sui costi. Dal foglio "Ipotesi" si leggono costo per bici, quota pagata dagli utenti e sponsor
+# (caso favorevole, centrale, sfavorevole) e si applicano alle bici di questa rete, come fa il foglio "Stima"; ingresso/costi_nota.txt dice su che cosa si basa.
 if (ING / "costi.xlsx").exists() and CI.get("sl"):
     import openpyxl
-    fo = openpyxl.load_workbook(ING / "costi.xlsx", data_only=True); righe = {}
-    for r in fo["Stima"].iter_rows(values_only=True):
-        if isinstance(r[0], str) and all(isinstance(v, (int, float)) for v in r[1:4]): righe.setdefault(r[0], [float(v) for v in r[1:4]])
-    # il foglio vale finché le bici della rete non si scostano di più dell'1% (i costi si mostrano al mezzo milione)
-    if abs(righe["Bici"][2] - CI["sl"][2] // 2) > 0.01 * righe["Bici"][2]: sys.exit(f"ingresso/costi.xlsx è fatto per {int(righe['Bici'][2])} bici, la rete ne ha {CI['sl'][2] // 2}: va rifatto")
-    costo, ut, sp, ci_, pr = (righe[k] for k in ("Costo del servizio, tutto compreso", "Pagato dagli utenti", "Pagato dagli sponsor", "A carico della città", "A carico della città, per residente"))
-    CI["costi"] = dict(costo=[round(v) for v in costo], utenti=round(ut[1]), sponsor=round(sp[1]), citta=[round(v) for v in ci_], a_testa=round(pr[1], 1), nota=(ING / "costi_nota.txt").read_text(encoding="utf-8").strip())
+    fo = openpyxl.load_workbook(ING / "costi.xlsx", data_only=True); ip = {}
+    for r in fo["Ipotesi"].iter_rows(values_only=True):
+        if isinstance(r[0], str): ip.setdefault(r[0].replace("’", "'"), [v for v in r[1:4] if isinstance(v, (int, float))])
+    per_bici, quota, spons, resid = ip["Costo tutto compreso per bici, € l'anno"], ip["Quota pagata dagli utenti"], ip["Sponsor, € l'anno"], ip["Residenti di Roma"][0]
+    bici_ = CI["sl"][2] / 2; costo = [bici_ * v for v in per_bici]; ut = [c_ * q_ for c_, q_ in zip(costo, quota)]; ci_ = [c_ - u_ - s_ for c_, u_, s_ in zip(costo, ut, spons)]
+    CI["costi"] = dict(costo=[round(v) for v in costo], utenti=round(ut[1]), sponsor=round(spons[1]), citta=[round(v) for v in ci_], a_testa=round(ci_[1] / resid, 1), nota=(ING / "costi_nota.txt").read_text(encoding="utf-8").strip())
     print("costi:", CI["costi"])
 scrivi("rete.json", dict(data=date.today().isoformat(), stalli_nota=STALLI, raggio=int(RAGGIO), raggio_nodo=int(RAGGIO_NODO), raggio_bus=int(RAGGIO_BUS), raggio_via=int(RAGGIO_VIA), bordo=int(BORDO), citta=CI, municipi=MU, stazioni=ST, nodi=NODI))
 scrivi("quartieri.json", QU)

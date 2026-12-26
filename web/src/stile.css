@@ -82,3 +82,7 @@ button.via{font-weight:650;background:none;border:0;padding:0;color:#111;text-al
 .palina.marca .nome{font-size:22px;line-height:1.1;font-weight:750;font-stretch:78%;margin:0 0 2px}
 .esito.titolo h1{color:#fff;font-size:28px;line-height:1.1;font-weight:800;font-stretch:80%;margin:0}
 @media(max-width:900px){.esito.titolo h1{font-size:24px}.palina.marca .nome{font-size:20px}}
+
+/* scheda della stazione: dove sta il punto */
+.scheda p.dove{margin-top:18px;margin-bottom:4px;font-size:17px;line-height:1.4}
+.scheda p.nota.stato{margin-top:0}
