@@ -173,11 +173,15 @@ function Proposta({ fasi, setFasi, apri, chiudi, metodo }) {
 // "07, 024 e C20"
 const elenco = (v) => (v.length > 1 ? v.slice(0, -1).join(", ") + " e " + v[v.length - 1] : v[0] || "");
 
+// Indirizzo del sito della campagna: finché è vuoto il nome resta senza collegamento.
+const CAMPAGNA = "";
+const Autore = CAMPAGNA ? html`<a href=${CAMPAGNA} target="_blank" rel="noopener">Giovanni Forti</a>` : "Giovanni Forti";
 function Metodo({ chiudi }) {
   return html`<div class="velo" onClick=${(e) => e.target === e.currentTarget && chiudi()}><div class="dialogo largo" role="dialog" aria-modal="true" aria-label="Dati e metodo"><button class="chiudi" aria-label="Chiudi" onClick=${chiudi}>×</button><h1>Dati e metodo</h1>
     <p>Roma in bici è una proposta di Giovanni Forti. Non è un piano di Roma Capitale e il servizio non esiste: serve a immaginare come potrebbe essere.</p>
     <h2>Le stazioni</h2><p>${fmt(rif.citta.st[2])} punti scelti dove ci sono più trasporto pubblico, residenti, persone che arrivano per lavoro o studio, negozi e servizi. Fuori dal raccordo, solo nei quartieri che si raggiungono in bici su strade abbastanza sicure.</p>
     ${rif.citta.punti ? html`<h2>Il punto esatto</h2><p>Per ogni stazione è stato cercato un posto preciso sulle foto aeree del Comune del 2024-2025 e sulle immagini dalla strada: ${fmt(rif.citta.punti[0])} punti trovati, ${fmt(rif.citta.punti[1])} da confermare sul posto, ${fmt(rif.citta.punti[2])} ancora indicativi. Sono proposte: il punto definitivo si decide con un sopralluogo.</p>` : html`<p>La posizione è indicativa: quella esatta si decide strada per strada.</p>`}
+    <h2>Le tre fasi</h2><p>In ogni municipio la prima fase porta un terzo delle stazioni, più quelle accanto a metro e treni. Entrano per prime le stazioni accanto a metro e treni e le 54 principali della proposta, poi una per ogni quartiere e rione. Le altre, come nelle fasi due e tre, si scelgono tra quelle che avvicinano più residenti.</p>
     <h2>I residenti vicini</h2><p>Stima basata su: censimento ISTAT 2021, residenti entro ${rif.raggio} metri in linea d'aria da una stazione. Numeri arrotondati.</p>
     <h2>Zone e strade</h2><p>Quartieri e rioni sono quelli della nuova mappa di Roma Capitale. A una strada appartengono le stazioni entro ${rif.raggio_via} metri.</p>
     <h2>Fonti</h2><p>Residenti: <a href="https://www.istat.it" target="_blank" rel="noopener">ISTAT</a>. Quartieri e foto aeree: <a href="https://www.comune.roma.it/web/it/i-quartieri-di-roma-tutti-i-mun.page" target="_blank" rel="noopener">Roma Capitale</a>. Ciclabili di oggi e del piano (Biciplan, gennaio 2025), fermate e linee: <a href="https://romamobilita.it" target="_blank" rel="noopener">Roma Servizi per la Mobilità</a>. Mappa e strade: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> tramite <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>.</p>
@@ -219,14 +223,14 @@ function App() {
     <div class="mapbox"><${Mappa} fasi=${fasi} ferro=${ferro} cicl=${cicl} futuro=${futuro} stazione=${stazione} evid=${evid} zona=${zona} mun=${mun} via=${strada} riquadro=${riq} apri=${vai} vista=${(intro ? 0 : 1) + (largo ? 2 : 0) + (via ? 4 : 0)} margini=${via ? (largo ? { top: 40 } : { top: 46, bottom: 26, left: 16, right: 16 }) : largo ? { left: 300 } : { top: 170, bottom: 30 }}/>
       <div class="insegna"><div class="banda"><a href=${indirizzo(null)} onClick=${(e) => { e.preventDefault(); vai(null); }}>Roma in bici</a><small>${FIRMA}</small></div>
         <div class="dentro"><${Cerca} apri=${vai} id="cerca-mappa" breve/>
-        <div class="navi">${Municipi}<button class="bot" onClick=${() => vai({ t: "prop" })}>La proposta in breve</button></div>
+        <div class="navi">${Municipi}<button class="bot pieno" onClick=${() => vai({ t: "prop" })}>La proposta in breve</button></div>
         ${!largo && !via && html`<button class="testo apri" aria-expanded=${leg} onClick=${() => setLeg(!leg)}>${leg ? "Chiudi la legenda" : "Legenda: cosa c'è sulla mappa"}</button>`}
         <div class=${"classi" + (largo || leg ? "" : " chiusa")}>
           ${[1, 2, 3].map((k) => html`<label key=${k}><input type="checkbox" checked=${fasi.includes(k)} onChange=${() => cambia(k)}/><i class="pallino" style=${{ background: FASI[k].pieno, borderColor: k === 1 ? FASI[1].pieno : FASI[k].bordo }}></i><span>Stazioni della fase ${k}<small>${fmt(k === 1 ? c.st[0] : c.st[k - 1] - c.st[k - 2])} stazioni proposte</small></span></label>`)}
           <label><input type="checkbox" checked=${ferro} onChange=${() => setFerro(!ferro)}/><i class="pallino" style="background:#111;border-color:#111"></i><span>Metro, treni e tram<small>metro A arancione, B blu, C verde; treni in grigio, tram in viola; pallino nero le fermate della metro, bianco le stazioni dei treni</small></span></label>
           <label><input type="checkbox" checked=${cicl} onChange=${() => setCicl(!cicl)}/><i class="riga-c"></i><span>Ciclabili di oggi</span></label>
           <label><input type="checkbox" checked=${futuro} onChange=${() => setFuturo(!futuro)}/><i class="riga-c futura"></i><span>Ciclabili nel piano del Comune<small>tratti lunghi: finanziate o in cantiere</small></span></label></div>
-        <p class=${"nota avverte" + (largo || leg ? "" : " chiusa")}>Una proposta di Giovanni Forti: oggi il servizio non c'è. <button class="testo" onClick=${() => setMet(true)}>Dati e metodo</button></p></div></div></div>
+        <p class=${"nota avverte" + (largo || leg ? "" : " chiusa")}>Una proposta di ${Autore} per un nuovo servizio di bike sharing pubblico. <button class="testo" onClick=${() => setMet(true)}>Dati e metodo</button></p></div></div></div>
     ${via?.t === "st" && html`<${Stazione} key=${"s" + via.id} id=${via.id} apri=${vai} chiudi=${chiudi}/>`}
     ${via?.t === "q" && html`<${Zona} key=${"q" + via.id} id=${via.id} apri=${vai} chiudi=${chiudi}/>`}
     ${via?.t === "via" && html`<${Strada} key=${"v" + via.id} nome=${via.id} apri=${vai} chiudi=${chiudi}/>`}
@@ -237,7 +241,7 @@ function App() {
       <${Cerca} apri=${vai} id="cerca-intro" auto=${largo}/>
       <h2 class="voce">Scegli il tuo municipio</h2><div class="romani">${ROM.slice(1).map((r, i) => html`<button onClick=${() => vai({ t: "mun", id: i + 1 })} aria-label=${"Municipio " + r}>${r}</button>`)}</div>
       <h2 class="voce">Tutta la città</h2><div class="due"><button class="bot grande" onClick=${() => vai({ t: "prop" })}>La proposta in breve</button><button class="bot grande chiaro" onClick=${() => setIntro(false)}>Esplora la mappa</button></div>
-      <p class="firma">Oggi il servizio non c'è: qui si vede come potrebbe essere.</p></div></div>`}
+      <p class="firma">Qui si vede come potrebbe essere il nuovo servizio.</p></div></div>`}
     ${met && html`<${Metodo} chiudi=${() => setMet(false)}/>`}</div>`;
 }
 const app = document.getElementById("app");

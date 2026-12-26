@@ -74,22 +74,31 @@ VICINA_A_NODO = (dn[:, [j for j, o in enumerate(NODI) if not o.get("fuori")]] <=
 
 # ---------- le tre fasi
 CORSE_PER_BICI = 7    # ipotesi del lavoro sulla rete (mediana di sette città europee: 6,7)
+PRINCIPALE = ((S.livello == 1) & (S.progetto_2014 == "sì")).values   # le 54 stazioni di primo livello del progetto del 2014 di Giovanni Forti
 NODI_SUBITO = True    # le stazioni di bici entro 200 m da una fermata di metro o treno entrano tutte in prima fase, in aggiunta alle altre (confermato da Giovanni il 26/12/2026: si sceglie per distanza, non per la colonna tipo)
 def fasi():
+    """Prima fase: in ogni municipio un terzo delle stazioni più quelle accanto a metro e treni. Entrano per prime le stazioni
+    accanto a metro e treni, le 54 principali (primo livello del progetto del 2014) e una stazione per ogni quartiere o rione che ne ha;
+    il resto, come nelle altre due fasi, si sceglie una alla volta tra quelle che avvicinano più residenti ancora lontani."""
     nm = np.bincount(smun, minlength=16); fase = np.zeros(n, int); cop = np.zeros(len(pop), bool); preso = np.zeros(n, bool)
     guad = np.array([pop[b].sum() for b in palla])
     def prendi(i, k):
         preso[i] = True; fase[i] = k; cop[palla[i]] = True; guad[i] = -1
         for j in ts.query_ball_point(SXY[i], 2 * RAGGIO):
             if not preso[j]: guad[j] = pop[palla[j][~cop[palla[j]]]].sum()
+    nodo = VICINA_A_NODO if NODI_SUBITO else np.zeros(n, bool)
+    for i in np.where(nodo)[0]: prendi(i, 1)
+    for i in np.where(PRINCIPALE & ~preso)[0]: prendi(i, 1)
+    for q in np.unique(sq):                                       # nessun quartiere o rione resta senza stazioni in prima fase
+        ii = np.where(sq == q)[0]
+        if Q.tipo.values[q] == "z" or preso[ii].any(): continue  # le zone senza residenti (parchi, aree di servizio) non contano
+        prendi(int(ii[np.lexsort((S.ordine.values[ii], -guad[ii]))[0]]), 1)
     for k in (1, 2, 3):
-        quota = np.floor(nm * k / 3 + 0.5).astype(int)
+        quota = np.floor(nm * k / 3 + 0.5).astype(int) + (np.bincount(smun[nodo], minlength=16) if k == 1 else 0)
         while True:
             ok = ~preso & (np.bincount(smun[preso], minlength=16)[smun] < quota[smun])
             if not ok.any(): break
             prendi(int(np.argmax(np.where(ok, guad, -1))), k)
-        if k == 1 and NODI_SUBITO:
-            for i in np.where(VICINA_A_NODO & ~preso)[0]: prendi(i, 1)
     return fase
 fase = fasi()
 coperto = np.zeros((3, len(pop)), bool)

@@ -2,7 +2,7 @@
 /* caratteri della campagna: Sofia Sans per i testi, Sofia Sans Extra Condensed per titoli, insegne e pulsanti */
 @font-face{font-family:"Sofia Sans";src:url(sofia.woff2) format("woff2");font-weight:1 1000;font-display:swap}
 @font-face{font-family:"Sofia Sans Extra Condensed";src:url(sofia-stretta.woff2) format("woff2");font-weight:1 1000;font-display:swap}
-:root{color-scheme:light;--ink:#111;--sec:#474747;--fil:#d5d9d8;--rosso:#8a1538;--verde:#6fcf5a;--scuro:#0f5c2e;--fondo:#fff;--testo:"Sofia Sans","Segoe UI",Roboto,sans-serif;--tit:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
+:root{color-scheme:light;--ink:#111;--sec:#474747;--fil:#d5d9d8;--rosso:#8a1538;--verde:#6fcf5a;--scuro:#0f5c2e;--campagna:#00874c;--fondo:#fff;--testo:"Sofia Sans","Segoe UI",Roboto,sans-serif;--tit:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif}
 *{box-sizing:border-box}html,body,#app{height:100%}
 body{margin:0;background:var(--fondo);color:var(--ink);font:16px/1.45 var(--testo);font-variant-numeric:tabular-nums}
 h1{font-size:27px;line-height:1.14;font-weight:650;font-family:var(--tit);margin:0 0 10px;text-wrap:balance}h2{font-size:22px;line-height:1.15;font-weight:750;font-family:var(--tit);margin:26px 0 8px}p{margin:0 0 10px}
@@ -21,9 +21,9 @@ select,.bot{height:36px;border:1px solid #111;border-radius:0;background:#fff;pa
 
 /* fascia rossa con punta a freccia */
 .banda{background:var(--rosso);color:#fff;padding:10px 34px 10px 14px;clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}.banda a,.banda b{display:block;color:#fff;font-size:22px;line-height:1.1;font-weight:750;font-family:var(--tit);text-decoration:none}.banda small{display:block;font-size:13px;margin-top:2px}
-.insegna{position:absolute;left:14px;top:14px;width:290px;max-height:calc(100% - 28px);overflow-x:hidden;overflow-y:auto;filter:drop-shadow(0 2px 6px #0003)}.insegna .dentro{background:#fff;padding:12px 14px;border:1px solid #111;border-top:0}
+.insegna{position:absolute;left:14px;top:14px;width:312px;max-height:calc(100% - 28px);overflow-x:hidden;overflow-y:auto;filter:drop-shadow(0 2px 6px #0003)}.insegna .dentro{background:#fff;padding:12px 14px;border:1px solid #111;border-top:0;margin-right:22px}
 .pagina.con-scheda .insegna{display:none}.pagina.con-scheda .insegna .dentro{display:none}.pagina.con-scheda .insegna{width:auto}.pagina.con-scheda .insegna .banda small{display:none}.pagina.con-scheda .insegna .banda a{font-size:17px}
-.navi{display:grid;gap:6px;margin:8px 0 10px}.navi select,.navi .bot{height:38px;text-align:left;width:100%}.navi .bot:hover{background:#111;color:#fff}
+.navi{display:grid;gap:6px;margin:8px 0 10px}.navi select,.navi .bot{height:38px;text-align:left;width:100%}.navi .bot:hover{background:#111;color:#fff}.bot.pieno{background:var(--campagna);border-color:var(--campagna);color:#fff;text-align:center!important}.navi .bot.pieno:hover{background:#111;border-color:#111}
 .classi{display:grid;gap:7px;margin:4px 0 10px}.classi label{display:grid;grid-template-columns:18px 22px 1fr;gap:8px;align-items:center;font-size:14px;line-height:1.25;cursor:pointer}.classi input{width:16px;height:16px;margin:0;accent-color:#111}.classi small{display:block;color:var(--sec);font-size:13px}
 .pallino{display:block;width:14px;height:14px;border-radius:50%;border:2px solid;justify-self:center}.riga-c{display:block;height:3px;background:#2463a6}.riga-c.futura{background:repeating-linear-gradient(90deg,#2463a6 0 6px,transparent 6px 9px)}
 .avverte{margin:0;border-top:1px solid var(--fil);padding-top:8px}.testo.apri{display:block;text-align:left}
@@ -68,7 +68,7 @@ button.via{font-weight:650;background:none;border:0;padding:0;color:#111;text-al
 
 @media(max-width:900px){
   .pagina,.pagina.con-scheda{display:block;height:auto}.mapbox{height:100dvh}.pagina.con-scheda .mapbox{height:30dvh}
-  .insegna{left:8px;right:8px;top:8px;width:auto}.insegna .banda{padding:8px 30px 8px 12px;display:inline-block;margin-right:0}.insegna .banda a{font-size:19px}.insegna .banda small{font-size:12px}.insegna .dentro{padding:10px 12px}.pagina.con-scheda .insegna{right:auto}.pagina.con-scheda .insegna .banda a{font-size:16px}
+  .insegna{left:8px;right:2px;top:8px;width:auto}.insegna .banda{padding:8px 30px 8px 12px}.insegna .banda a{font-size:19px}.insegna .banda small{font-size:12px}.insegna .dentro{padding:10px 12px}.pagina.con-scheda .insegna{right:auto}.pagina.con-scheda .insegna .banda a{font-size:16px}
   .navi{grid-template-columns:1fr 1fr;margin-bottom:6px}.navi select,.navi .bot{font-size:18px;padding:0 6px;line-height:1.1}
   .scheda{border-left:0;padding-bottom:48px}.scheda>*{margin-left:16px;margin-right:16px;max-width:none}.scheda header.palina{padding-left:16px}.palina .num{font-size:44px}.scheda .banda.esito{width:94%;max-width:none;padding-left:16px}.fasce{width:calc(100% - 32px)}
 }
