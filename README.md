@@ -3,7 +3,7 @@
 Una proposta di bici pubbliche a stazioni per Roma: oltre 1.200 stazioni in tre fasi, da esplorare su una mappa.
 È una proposta di Giovanni Forti, non un piano del Comune. Sito gemello di [Roma con i mezzi](https://romaconimezzi.it) (`Naso29/bus-roma`), da cui vengono la mappa di base, la ricerca, le schede e l'impianto della pagina.
 
-Il sito non è pubblico. Va su GitHub Pages solo se la variabile `PUBBLICA` del repository vale `si`.
+Il sito è online su romainbici.it in anteprima, chiuso da una schermata con la password (`web/accesso.json` contiene solo il sale e l'impronta, mai la password). Finché quel file esiste i motori di ricerca sono invitati a non mostrarlo. Per aprirlo a tutti: togliere `web/accesso.json` e mettere a `si` la variabile `PUBBLICA` del repository.
 
 ## Rifare tutto quando cambia la rete
 

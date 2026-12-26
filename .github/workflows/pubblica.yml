@@ -1,6 +1,7 @@
 name: Pubblica il sito
-# Il sito va su GitHub Pages solo quando nelle impostazioni del repository la variabile PUBBLICA vale "si".
-# Finché non c'è, il lavoro costruisce la pagina e si ferma lì: niente diventa pubblico.
+# Il sito va su GitHub Pages in due casi: se esiste web/accesso.json (sito chiuso dalla schermata con la password)
+# oppure se nelle impostazioni del repository la variabile PUBBLICA vale "si" (sito aperto a tutti).
+# Altrimenti il lavoro costruisce la pagina e si ferma lì: niente diventa pubblico.
 on:
   workflow_dispatch:
   push:
@@ -11,18 +12,22 @@ concurrency: { group: sito, cancel-in-progress: false }
 jobs:
   sito:
     runs-on: ubuntu-latest
+    outputs: { pubblica: "${{ steps.decidi.outputs.pubblica }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: cd web && npm ci && node build.mjs ../dist pages
         env: { CHIAVE_MAPS: "${{ vars.CHIAVE_MAPS }}" }
-      - if: vars.PUBBLICA == 'si'
+      - id: decidi
+        run: if [ -f web/accesso.json ] || [ "$PUBBLICA" = "si" ]; then echo "pubblica=si" >> "$GITHUB_OUTPUT"; fi
+        env: { PUBBLICA: "${{ vars.PUBBLICA }}" }
+      - if: steps.decidi.outputs.pubblica == 'si'
         uses: actions/upload-pages-artifact@v3
         with: { path: dist }
   pagine:
     needs: sito
-    if: vars.PUBBLICA == 'si'
+    if: needs.sito.outputs.pubblica == 'si'
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.pub.outputs.page_url }}" }
     steps:
