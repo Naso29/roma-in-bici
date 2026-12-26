@@ -53,32 +53,7 @@ qmun = Q.mun.values.astype(int); pm = qmun[pq]; smun = qmun[sq]
 tp = cKDTree(PXY); ts = cKDTree(SXY)
 palla = [np.asarray(b, dtype=np.int64) for b in tp.query_ball_point(SXY, RAGGIO)]
 
-# ---------- le tre fasi
-CORSE_PER_BICI = 7    # ipotesi del lavoro sulla rete (mediana di sette città europee: 6,7)
-NODI_SUBITO = True    # le stazioni a una fermata di metro o treno entrano tutte in prima fase, in aggiunta alle altre
-def fasi():
-    nm = np.bincount(smun, minlength=16); fase = np.zeros(n, int); cop = np.zeros(len(pop), bool); preso = np.zeros(n, bool)
-    guad = np.array([pop[b].sum() for b in palla])
-    def prendi(i, k):
-        preso[i] = True; fase[i] = k; cop[palla[i]] = True; guad[i] = -1
-        for j in ts.query_ball_point(SXY[i], 2 * RAGGIO):
-            if not preso[j]: guad[j] = pop[palla[j][~cop[palla[j]]]].sum()
-    for k in (1, 2, 3):
-        quota = np.floor(nm * k / 3 + 0.5).astype(int)
-        while True:
-            ok = ~preso & (np.bincount(smun[preso], minlength=16)[smun] < quota[smun])
-            if not ok.any(): break
-            prendi(int(np.argmax(np.where(ok, guad, -1))), k)
-        if k == 1 and NODI_SUBITO:
-            for i in np.where(S.tipo.isin(["metro", "treno"]).values & ~preso)[0]: prendi(i, 1)
-    return fase
-fase = fasi()
-coperto = np.zeros((3, len(pop)), bool)
-for k in (1, 2, 3):
-    for i in np.where(fase <= k)[0]: coperto[k - 1, palla[i]] = True
-def somma(per, k, m): return np.bincount(per, weights=pop * coperto[k], minlength=m)
-
-# ---------- metro, treni, bus
+# ---------- fermate di metro e stazioni dei treni (servono già per le fasi)
 F = json.loads((ING / "ferro.json").read_text())
 ALIAS = [(r" F\.S\.$", ""), (r"^S\.AGNESE", "SANT'AGNESE"), (r"^S\.M\. ", "SANTA MARIA "), (r"\bS\. ?", "SAN "), (r"^METRONIA$", "PORTA METRONIA"), (r"^COLOSSEO/FORI IMPERIALI$", "COLOSSEO")]
 def nodi(lista, tipo):
@@ -95,6 +70,34 @@ dn = np.hypot(SXY[:, None, 0] - NXY[None, :, 0], SXY[:, None, 1] - NXY[None, :, 
 ROMA = shapely.union_all(shapely.make_valid(gpd.read_file(GEO / "municipi.geojson").to_crs(32633).geometry.values)).buffer(50)
 for o, dentro_ in zip(NODI, shapely.contains(ROMA, shapely.points(NXY))):
     if not dentro_: o["fuori"] = 1                               # fermata fuori dal comune (Pantano, capolinea della C): non entra nei conti
+VICINA_A_NODO = (dn[:, [j for j, o in enumerate(NODI) if not o.get("fuori")]] <= RAGGIO_NODO).any(axis=1)   # stazione di bici entro 200 m da una fermata di metro o treno dentro Roma
+
+# ---------- le tre fasi
+CORSE_PER_BICI = 7    # ipotesi del lavoro sulla rete (mediana di sette città europee: 6,7)
+NODI_SUBITO = True    # le stazioni di bici entro 200 m da una fermata di metro o treno entrano tutte in prima fase, in aggiunta alle altre (confermato da Giovanni il 26/12/2026: si sceglie per distanza, non per la colonna tipo)
+def fasi():
+    nm = np.bincount(smun, minlength=16); fase = np.zeros(n, int); cop = np.zeros(len(pop), bool); preso = np.zeros(n, bool)
+    guad = np.array([pop[b].sum() for b in palla])
+    def prendi(i, k):
+        preso[i] = True; fase[i] = k; cop[palla[i]] = True; guad[i] = -1
+        for j in ts.query_ball_point(SXY[i], 2 * RAGGIO):
+            if not preso[j]: guad[j] = pop[palla[j][~cop[palla[j]]]].sum()
+    for k in (1, 2, 3):
+        quota = np.floor(nm * k / 3 + 0.5).astype(int)
+        while True:
+            ok = ~preso & (np.bincount(smun[preso], minlength=16)[smun] < quota[smun])
+            if not ok.any(): break
+            prendi(int(np.argmax(np.where(ok, guad, -1))), k)
+        if k == 1 and NODI_SUBITO:
+            for i in np.where(VICINA_A_NODO & ~preso)[0]: prendi(i, 1)
+    return fase
+fase = fasi()
+coperto = np.zeros((3, len(pop)), bool)
+for k in (1, 2, 3):
+    for i in np.where(fase <= k)[0]: coperto[k - 1, palla[i]] = True
+def somma(per, k, m): return np.bincount(per, weights=pop * coperto[k], minlength=m)
+
+# ---------- metro, treni, bus: fasi e linee
 for j, o in enumerate(NODI):
     vic = np.where(dn[:, j] <= RAGGIO_NODO)[0]
     o["f"] = int(fase[vic].min()) if len(vic) else 0            # fase in cui arriva la prima stazione entro 200 m; 0 = mai
@@ -228,7 +231,8 @@ gq = Q.copy(); gq["geometry"] = shapely.coverage_simplify(shapely.make_valid(gq.
 scrivi("quartieri.geojson", {"type": "FeatureCollection", "features": [{"type": "Feature", "id": int(r.id), "properties": {"id": int(r.id), "n": r.nome, "t": r.tipo, "m": int(r.mun)}, "geometry": json.loads(shapely.to_geojson(shapely.set_precision(r.geometry, 1e-5)))} for r in gq.itertuples() if not r.geometry.is_empty]})
 gm = gq.dissolve("mun").reset_index()
 scrivi("municipi.geojson", {"type": "FeatureCollection", "features": [{"type": "Feature", "id": int(r.mun), "properties": {"id": int(r.mun), "n": "Municipio " + ROM[int(r.mun)]}, "geometry": json.loads(shapely.to_geojson(shapely.set_precision(r.geometry, 1e-5)))} for r in gm.itertuples()]})
-scrivi("sfondo.json", dict(ciclabili=C["esistente"], in_arrivo=C["breve"], previste=C["programmata"] + C["pianificata"], metro=[dict(l=m_["l"][2:-1], c=m_["c"]) for m_ in F["metro"] if m_["l"].endswith("A")]))
+scrivi("sfondo.json", dict(ciclabili=C["esistente"], in_arrivo=C["breve"], previste=C["programmata"] + C["pianificata"], metro=[dict(l=m_["l"][2:-1], c=m_["c"]) for m_ in F["metro"] if m_["l"].endswith("A")],
+                           treni=F.get("treni", []), tram=F.get("tram", [])))   # linee di treni e tram: le aggiunge pipeline/linee_ferro.py
 
 # ---------- strade: per ogni nome, le stazioni lungo la strada o la più vicina
 # Overture ha anche sentieri, piste da mountain bike e nomi in inglese: restano solo i nomi che cominciano come una strada

@@ -12,7 +12,8 @@ const fonte = { getKey: () => "base", async getBytes(o, l, signal) {
   return { data: (await intero).slice(o, o + l) };
 } };
 const prot = new Protocol(); prot.add(new PMTiles(fonte)); ml.addProtocol("pmtiles", prot.tile);
-const F = ["Archivo"], larg = (a, b, c) => ["interpolate", ["exponential", 1.6], ["zoom"], 9, a, 13, b, 17, c];
+const COL_TRENI = "#3d4a52", COL_TRAM = "#7a3fa0";
+const F = ["Sofia Sans"], larg = (a, b, c) => ["interpolate", ["exponential", 1.6], ["zoom"], 9, a, 13, b, 17, c];
 const VIE = ["match", ["get", "c"], ["motorway", "trunk"], 3, ["primary"], 2.2, ["secondary"], 1.6, ["tertiary"], 1.1, 0.6];
 const lv = (k) => ["interpolate", ["exponential", 1.6], ["zoom"], 9, ["*", 0.35 * k, VIE], 13, ["*", 1.1 * k, VIE], 17, ["*", 6 * k, VIE]];
 // fondo stradale chiaro: strade bianche con bordo grigio su fondo grigio chiarissimo
@@ -51,7 +52,8 @@ export function Mappa({ fasi, ferro, cicl, futuro, stazione = null, evid = [], z
       const [sf, gq, gm] = await Promise.all([json("sfondo.json"), json("quartieri.geojson"), json("municipi.geojson")]);
       const linee = (l) => fc(l.map((c) => ({ type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: c } })));
       m.addSource("q", { type: "geojson", data: gq }); m.addSource("mun", { type: "geojson", data: gm });
-      m.addSource("cicl", { type: "geojson", data: linee(sf.ciclabili) }); m.addSource("cicl-a", { type: "geojson", data: linee(sf.in_arrivo) }); m.addSource("cicl-p", { type: "geojson", data: linee(sf.previste) }); m.addSource("metro", { type: "geojson", data: fc(sf.metro.flatMap((x) => (typeof x.c[0][0] === "number" ? [x.c] : x.c).map((c) => ({ type: "Feature", properties: { l: x.l }, geometry: { type: "LineString", coordinates: c } })))) });
+      m.addSource("cicl", { type: "geojson", data: linee(sf.ciclabili) }); m.addSource("cicl-a", { type: "geojson", data: linee(sf.in_arrivo) }); m.addSource("cicl-p", { type: "geojson", data: linee(sf.previste) }); const conNome = (v) => fc((v || []).flatMap((x) => (typeof x.c[0][0] === "number" ? [x.c] : x.c).map((c) => ({ type: "Feature", properties: { l: x.l }, geometry: { type: "LineString", coordinates: c } }))));
+      m.addSource("metro", { type: "geojson", data: conNome(sf.metro) }); m.addSource("treni", { type: "geojson", data: conNome(sf.treni) }); m.addSource("tram", { type: "geojson", data: conNome(sf.tram) });
       m.addSource("nodi", { type: "geojson", data: fc(rif.nodi.map((o) => ({ type: "Feature", properties: { t: o.t, n: o.n }, geometry: { type: "Point", coordinates: [o.x, o.y] } }))) });
       m.addSource("st", { type: "geojson", data: fc(rif.stazioni.map((s) => punto(s))) });
       for (const k of ["evid", "sel", "area"]) m.addSource(k, { type: "geojson", data: vuota });
@@ -64,6 +66,12 @@ export function Mappa({ fasi, ferro, cicl, futuro, stazione = null, evid = [], z
       m.addLayer({ id: "cicl", type: "line", source: "cicl", layout: tondo, paint: { "line-color": "#2463a6", "line-width": larg(0.5, 1.5, 3.5) } }, "vie");
       // le linee della metro con i loro colori: A arancione, B e B1 blu, C verde
       const coloreMetro = ["match", ["get", "l"], "A", "#e8770c", "C", "#16924a", "#0b78d0"];
+      // treni (grigio scuro con tratti bianchi, come sulle carte) e tram (viola), sotto la metro
+      m.addLayer({ id: "treni-b", type: "line", source: "treni", layout: tondo, paint: { "line-color": "#ffffff", "line-width": larg(2.6, 4.6, 8) } }, "vie");
+      m.addLayer({ id: "treni", type: "line", source: "treni", paint: { "line-color": COL_TRENI, "line-width": larg(1.5, 2.8, 5) } }, "vie");
+      m.addLayer({ id: "treni-t", type: "line", source: "treni", paint: { "line-color": "#ffffff", "line-width": larg(0.5, 1, 2), "line-dasharray": [3, 3] } }, "vie");
+      m.addLayer({ id: "tram-b", type: "line", source: "tram", layout: tondo, paint: { "line-color": "#ffffff", "line-width": larg(2, 3.8, 6.5) } }, "vie");
+      m.addLayer({ id: "tram", type: "line", source: "tram", layout: tondo, paint: { "line-color": COL_TRAM, "line-width": larg(1, 2, 3.6) } }, "vie");
       m.addLayer({ id: "metro-b", type: "line", source: "metro", layout: tondo, paint: { "line-color": "#ffffff", "line-width": larg(3, 5.5, 9) } }, "vie");
       m.addLayer({ id: "metro", type: "line", source: "metro", layout: tondo, paint: { "line-color": coloreMetro, "line-width": larg(1.8, 3.4, 6) } }, "vie");
       m.addLayer({ id: "q-bordi", type: "line", source: "q", minzoom: 12.5, paint: { "line-color": "#8b979d", "line-width": 0.8, "line-dasharray": [3, 2] } }, "vie");
@@ -76,6 +84,8 @@ export function Mappa({ fasi, ferro, cicl, futuro, stazione = null, evid = [], z
       m.addLayer({ id: "evid", type: "circle", source: "evid", paint: { "circle-radius": raggio(4), "circle-color": "#111111" } });
       m.addLayer({ id: "st", type: "circle", source: "st", layout: { "circle-sort-key": ["-", 4, ["get", "f"]] }, paint: { "circle-radius": raggio(), "circle-color": perFase("pieno"), "circle-stroke-color": perFase("bordo"), "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 9, 0.4, 12, 1, 15, 2] } });
       m.addLayer({ id: "sel", type: "circle", source: "sel", paint: { "circle-radius": raggio(6), "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": "#8a1538", "circle-stroke-width": 3.5 } });
+      m.addLayer({ id: "treni-n", type: "symbol", source: "treni", minzoom: 10.5, layout: { "symbol-placement": "line", "symbol-spacing": 300, "text-field": ["case", ["==", ["slice", ["get", "l"], 0, 2], "FL"], ["concat", "Treno ", ["get", "l"]], ["get", "l"]], "text-font": F, "text-size": 12, "text-letter-spacing": 0.03 }, paint: { "text-color": COL_TRENI, "text-halo-color": "#ffffff", "text-halo-width": 2 } });
+      m.addLayer({ id: "tram-n", type: "symbol", source: "tram", minzoom: 12, layout: { "symbol-placement": "line", "symbol-spacing": 280, "text-field": ["concat", "Tram ", ["get", "l"]], "text-font": F, "text-size": 12, "text-letter-spacing": 0.03 }, paint: { "text-color": COL_TRAM, "text-halo-color": "#ffffff", "text-halo-width": 2 } });
       m.addLayer({ id: "metro-n", type: "symbol", source: "metro", minzoom: 10.5, layout: { "symbol-placement": "line", "symbol-spacing": 260, "text-field": ["concat", "Metro ", ["get", "l"]], "text-font": F, "text-size": 12, "text-letter-spacing": 0.03 }, paint: { "text-color": coloreMetro, "text-halo-color": "#ffffff", "text-halo-width": 2 } });
       m.addLayer({ id: "nodi-n", type: "symbol", source: "nodi", minzoom: 13.2, layout: { "text-field": ["concat", ["match", ["get", "t"], "M", "Metro ", "Treno "], ["get", "n"]], "text-font": F, "text-size": 11, "text-offset": [0, 0.9], "text-anchor": "top", "text-optional": true }, paint: { "text-color": "#111111", "text-halo-color": "#ffffff", "text-halo-width": 1.5 } });
       m.addLayer({ id: "st-n", type: "symbol", source: "st", minzoom: 14.6, layout: { "text-field": ["get", "n"], "text-font": F, "text-size": 12, "text-offset": [0, 1.1], "text-anchor": "top", "text-optional": true }, paint: { "text-color": "#0f5c2e", "text-halo-color": "#ffffff", "text-halo-width": 1.6 } });
@@ -95,7 +105,7 @@ export function Mappa({ fasi, ferro, cicl, futuro, stazione = null, evid = [], z
   // strati accesi
   useEffect(() => { if (!pronta) return; const m = st.current.m, v = (id, on) => m.setLayoutProperty(id, "visibility", on ? "visible" : "none");
     const f = ["in", ["get", "f"], ["literal", fasi]]; m.setFilter("st", f); m.setFilter("st-n", f);
-    v("metro", ferro); v("metro-b", ferro); v("metro-n", ferro); v("nodi", ferro); v("nodi-n", ferro); v("cicl", cicl); v("cicl-a", futuro); v("cicl-p", futuro); }, [pronta, fasi.join(), ferro, cicl, futuro]);
+    v("metro", ferro); v("metro-b", ferro); v("metro-n", ferro); for (const k of ["treni", "treni-b", "treni-t", "treni-n", "tram", "tram-b", "tram-n"]) v(k, ferro); v("nodi", ferro); v("nodi-n", ferro); v("cicl", cicl); v("cicl-a", futuro); v("cicl-p", futuro); }, [pronta, fasi.join(), ferro, cicl, futuro]);
   // che cosa è in risalto
   useEffect(() => { if (!pronta) return; const m = st.current.m, s = stazione && rif.st.get(stazione);
     m.getSource("sel").setData(s ? fc([punto(s)]) : vuota); m.getSource("area").setData(s ? fc([cerchio(s.x, s.y, rif.raggio)]) : vuota);

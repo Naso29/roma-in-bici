@@ -7,7 +7,7 @@ const out = process.argv[2] || "../dist", pages = process.argv[3] === "pages"; m
 await build({ entryPoints: ["src/app.js"], bundle: true, format: "esm", target: "es2022", minify: true, outfile: out + "/app.js", logLevel: "warning" });
 await build({ entryPoints: ["node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs"], bundle: true, format: "esm", target: "es2022", minify: true, outfile: out + "/maplibre-worker.js", logLevel: "warning" });
 const c = (a, b) => cpSync(a, out + "/" + b, { recursive: true });
-c("src/stile.css", "stile.css"); c("node_modules/maplibre-gl/dist/maplibre-gl.css", "maplibre-gl.css"); c("node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2", "archivo.woff2"); c("public/base.pmtiles", "base.pmtiles.bin");
+c("src/stile.css", "stile.css"); c("node_modules/maplibre-gl/dist/maplibre-gl.css", "maplibre-gl.css"); c("node_modules/@fontsource-variable/sofia-sans/files/sofia-sans-latin-wght-normal.woff2", "sofia.woff2"); c("node_modules/@fontsource-variable/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-wght-normal.woff2", "sofia-stretta.woff2"); c("public/base.pmtiles", "base.pmtiles.bin");
 c("../public/dati", "dati");
 // il numero di stazioni nei testi della pagina viene dai dati
 const rete = JSON.parse(readFileSync("../public/dati/rete.json", "utf8")), quante = rete.citta.st[2].toLocaleString("it-IT", { useGrouping: "always" });
