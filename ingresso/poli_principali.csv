@@ -1,0 +1,221 @@
+﻿polo;categoria;latitudine;longitudine;stazione_piu_vicina;ordine;distanza_m;fase_della_piu_vicina;esito
+Policlinico Umberto I;ospedale;41,90657;12,51167;Policlinico;44;187;1;in fase 1
+Policlinico Gemelli;ospedale;41,93028;12,42972;Stazione Gemelli;622;320;1;stazione a più di 300 metri
+Ospedale San Camillo;ospedale;41,86932;12,4561;Gianicolense / San Camillo;74;165;2;da portare in fase 1
+Ospedale San Giovanni Addolorata;ospedale;41,88597;12,50256;Amba Aradam / Villa Fonseca;964;196;3;da portare in fase 1
+Ospedale Sant'Andrea;ospedale;41,98253;12,47045;Ospedale Sant'Andrea;1217;0;1;in fase 1
+Ospedale Sandro Pertini;ospedale;41,92135;12,54103;Ospedale Pertini;613;47;3;da portare in fase 1
+Ospedale Sant'Eugenio;ospedale;41,82159;12,47307;Nairobi / Sant'Eugenio;326;164;3;da portare in fase 1
+Policlinico Tor Vergata;ospedale;41,85811;12,63119;Heidelberg;805;261;3;da portare in fase 1
+Ospedale San Filippo Neri;ospedale;41,94748;12,41396;Stazione San Filippo Neri;268;198;1;in fase 1
+Ospedale Santo Spirito;ospedale;41,90066;12,46262;Lungotevere Sassia / San Spirito;699;57;3;da portare in fase 1
+Ospedale Bambino Gesù;ospedale;41,8964;12,46103;Psg Gianicolo / Collegio Ucraino;392;158;2;da portare in fase 1
+Istituti Regina Elena e San Gallicano (IFO);ospedale;41,80222;12,45027;Chianesi / De Vitis;843;286;3;da portare in fase 1
+Ospedale Grassi di Ostia;ospedale;41,72866;12,29991;Mare dei Caraibi / Mare dei Coralli;1016;249;3;da portare in fase 1
+Ospedale Fatebenefratelli all'Isola Tiberina;ospedale;41,89091;12,47686;Belli;796;203;3;da portare in fase 1
+Ospedale San Pietro Fatebenefratelli;ospedale;41,96282;12,44859;Ospedale San Pietro;654;27;2;da portare in fase 1
+Ospedale Cristo Re;ospedale;41,91817;12,42078;Bolognetti A.;359;327;2;stazione a più di 300 metri
+Ospedale Vannini;ospedale;41,88119;12,54323;Marranella;76;91;3;da portare in fase 1
+Policlinico Casilino;ospedale;41,8691;12,59038;Torre Spaccata;425;247;1;in fase 1
+Ospedale Spallanzani;ospedale;41,865;12,45697;Via Portuense;567;153;2;da portare in fase 1
+Ospedale CTO Garbatella;ospedale;41,85823;12,48686;Via Costantino;391;258;1;in fase 1
+Sapienza, città universitaria;università;41,90332;12,51504;Università;32;230;3;da portare in fase 1
+Roma Tre, via Ostiense;università;41,862;12,4795;Ostiense / Lungotevere San Paolo;173;170;2;da portare in fase 1
+Roma Tre, Vasca Navale;università;41,85465;12,47008;Marconi / Bortolotti;182;186;2;da portare in fase 1
+Tor Vergata, Economia e Lettere;università;41,8497;12,6225;Via Pietro Beretta;1091;345;1;stazione a più di 300 metri
+Tor Vergata, Scienze;università;41,8534;12,604;Via Giuseppe Trabacchi;703;309;3;stazione a più di 300 metri
+LUISS, viale Romania;università;41,92503;12,49332;Ungheria;246;248;1;in fase 1
+LUMSA;università;41,90416;12,46249;Traspontina;87;103;1;in fase 1
+Università del Foro Italico;università;41,93072;12,45794;Olimpico;536;129;1;in fase 1
+Sapienza, Ingegneria a San Pietro in Vincoli;università;41,89323;12,493;San Pietro in Vincoli;10;27;3;da portare in fase 1
+Sapienza, Architettura a Valle Giulia;università;41,91895;12,48016;Don Minzoni;351;190;2;da portare in fase 1
+Colosseo;centro;41,8902;12,4922;Colosseo M;88;165;1;in fase 1
+Piazza Venezia;centro;41,8958;12,48187;Venezia;28;54;1;in fase 1
+Pantheon;centro;41,89937;12,47687;Via di Torre Argentina;576;201;2;da portare in fase 1
+Piazza Navona;centro;41,8992;12,4731;Largo Febo;966;138;1;in fase 1
+Fontana di Trevi;centro;41,90091;12,48397;Colonna;179;225;1;in fase 1
+Piazza di Spagna;centro;41,90597;12,48155;Spagna;45;52;1;in fase 1
+Piazza del Popolo;centro;41,90967;12,47588;Popolo;141;52;1;in fase 1
+Piazza San Pietro;centro;41,9022;12,4573;Via del Mascherino;590;198;2;da portare in fase 1
+Castel Sant'Angelo;centro;41,9031;12,4663;Traspontina;87;289;1;in fase 1
+Campo de' Fiori;centro;41,89533;12,4722;Via di Grotta Pinta;759;117;1;in fase 1
+Santa Maria in Trastevere;centro;41,88959;12,47024;Via Agostino Bertani;270;241;1;in fase 1
+Piazza Testaccio;centro;41,87821;12,47605;Galvani / Ginori;327;62;3;da portare in fase 1
+Circo Massimo;centro;41,8861;12,4853;Via della Greca;366;328;3;stazione a più di 300 metri
+Piazza Vittorio;centro;41,89459;12,50459;Vittorio Emanuele II;20;161;1;in fase 1
+San Giovanni in Laterano;centro;41,88589;12,50567;San Giovanni;295;166;1;in fase 1
+Santa Maria Maggiore;centro;41,89711;12,49925;Santa Maria Maggiore;728;33;1;in fase 1
+Bioparco;cultura e sport;41,91707;12,48722;Rossini;328;333;3;stazione a più di 300 metri
+Auditorium Parco della Musica;cultura e sport;41,9297;12,47378;Auditorium;550;98;1;in fase 1
+MAXXI;cultura e sport;41,92878;12,46686;Mancini;85;267;1;in fase 1
+Stadio Olimpico;cultura e sport;41,934;12,45482;Olimpico;536;410;1;stazione a più di 300 metri
+Ponte Milvio;quartiere;41,9375;12,4668;Ponte Milvio;239;125;1;in fase 1
+Villaggio Olimpico;quartiere;41,9325;12,4725;Grecia;1015;202;2;da portare in fase 1
+Piazza Mazzini;quartiere;41,91602;12,46369;Oslavia / Mazzini;68;86;2;da portare in fase 1
+Piazza Cavour;quartiere;41,906;12,4711;Piazza Cavour;127;82;1;in fase 1
+Piazza Risorgimento;quartiere;41,90658;12,45824;Via Catone;303;119;3;da portare in fase 1
+Tribunale di piazzale Clodio;uffici;41,91641;12,45144;Giuliana / Pretura;53;269;3;da portare in fase 1
+Piazza Fiume;quartiere;41,91127;12,49876;Fiume;30;87;1;in fase 1
+Piazza Istria;quartiere;41,92297;12,51233;Istria;195;55;2;da portare in fase 1
+Piazza Sempione;quartiere;41,9359;12,5353;Sempione;200;100;1;in fase 1
+Piazza Ungheria;quartiere;41,92258;12,49293;Ungheria;246;54;1;in fase 1
+Palazzo dei Congressi;eur;41,83466;12,47308;Colombo / Agricoltura;216;191;3;da portare in fase 1
+La Nuvola;eur;41,83111;12,47111;Viale della Civiltà Romana;526;220;3;da portare in fase 1
+Palazzo della Civiltà Italiana;eur;41,83661;12,46544;Beethoven / Civilta' del Lavoro;100;290;3;da portare in fase 1
+Palazzo dello Sport;eur;41,82526;12,46654;Via Cristoforo Colombo;683;260;3;da portare in fase 1
+Euroma2;centro commerciale;41,8169;12,4593;Viale Giorgio Ribotta;1006;152;1;in fase 1
+Porta di Roma;centro commerciale;41,97154;12,53987;Porta di Roma;449;204;1;in fase 1
+Cinecittà Due;centro commerciale;41,8532;12,5718;Viale Palmiro Togliatti;248;221;1;in fase 1
+Aura Valle Aurelia;centro commerciale;41,9021;12,43838;Valle Aurelia / Gandino;597;48;2;da portare in fase 1
+Maximo;centro commerciale;41,8073;12,4857;Laurentina / Linati;650;300;3;stazione a più di 300 metri
+Mercato Trionfale;quartiere;41,9091;12,45211;Di Lauria;55;154;2;da portare in fase 1
+Pontile di Ostia;ostia;41,73007;12,27697;Piazza dei Ravennati;1056;99;3;da portare in fase 1
+Piazza Anco Marzio;ostia;41,7299;12,27814;Piazza dei Ravennati;1056;177;3;da portare in fase 1
+Via del Pigneto;quartiere;41,88884;12,52918;Metro Pigneto;71;44;1;in fase 1
+San Lorenzo, piazza dell'Immacolata;quartiere;41,89742;12,51496;Immacolata;90;88;1;in fase 1
+Garbatella, piazza Bartolomeo Romano;quartiere;41,86283;12,48526;Passino;309;61;1;in fase 1
+Piazza San Giovanni di Dio;quartiere;41,87471;12,44711;San Giovanni di Dio;93;17;1;in fase 1
+Metro Alessandrino;metro;41,87092;12,57901;Alessandrino;164;11;1;in fase 1
+Metro Anagnina;metro;41,84292;12,58583;Metro Anagnina;801;26;1;in fase 1
+Metro Arco Di Travertino;metro;41,86601;12,53596;Metro Arco di Travertino;39;63;1;in fase 1
+Metro Baldo Degli Ubaldi;metro;41,89919;12,43449;Metro Baldo degli Ubaldi;36;20;1;in fase 1
+Metro Barberini;metro;41,90375;12,48867;Barberini;15;74;1;in fase 1
+Metro Basilica San Paolo;metro;41,85598;12,47833;Metro Basilica San Paolo;24;28;1;in fase 1
+Metro Battistini;metro;41,90626;12,4149;Metro Battistini;37;5;1;in fase 1
+Metro Bologna;metro;41,9136;12,52084;Bologna;16;89;1;in fase 1
+Metro Bolognetta;metro;41,86518;12,68096;Metro Bolognetta;438;34;1;in fase 1
+Metro Borghesiana;metro;41,86476;12,66659;Metro Borghesiana;476;59;1;in fase 1
+Metro Castro Pretorio;metro;41,9062;12,50549;Castro Pretorio;226;28;1;in fase 1
+Metro Cavour;metro;41,89505;12,49381;Cavour;9;49;1;in fase 1
+Metro Cinecitta';metro;41,84955;12,57399;Metro Cinecitta';119;30;1;in fase 1
+Metro Cipro;metro;41,90753;12,44738;Metro Cipro;11;23;1;in fase 1
+Metro Circo Massimo;metro;41,88341;12,48785;Metro Circo Massimo;66;20;1;in fase 1
+Metro Colli Albani;metro;41,86974;12,52944;Colli Albani;21;36;1;in fase 1
+Metro Colosseo;metro;41,89126;12,49154;Colosseo M;88;40;1;in fase 1
+Metro Colosseo/Fori Imperiali;metro;41,89129;12,4913;Colosseo M;88;23;1;in fase 1
+Metro Conca D'Oro;metro;41,93895;12,52743;Conca d'Oro;59;32;1;in fase 1
+Metro Cornelia;metro;41,90063;12,42637;Metro Cornelia;25;15;1;in fase 1
+Metro Eur Fermi;metro;41,82871;12,47092;America;102;64;1;in fase 1
+Metro Eur Magliana;metro;41,83956;12,46353;Metro Eur Magliana;63;38;1;in fase 1
+Metro Eur Palasport;metro;41,83014;12,466;Europa / Beethoven;23;158;1;in fase 1
+Metro Finocchio;metro;41,86549;12,6879;Metro Finocchio;421;36;1;in fase 1
+Metro Flaminio;metro;41,91271;12,47637;Flaminio;27;88;1;in fase 1
+Metro Fontana Candida;metro;41,86491;12,6581;Metro Fontana Candida;453;24;1;in fase 1
+Metro Furio Camillo;metro;41,8747;12,52296;Metro Furio Camillo;13;58;1;in fase 1
+Metro Garbatella;metro;41,86649;12,48315;Metro Garbatella;51;55;1;in fase 1
+Metro Gardenie;metro;41,88605;12,56207;Metro Gardenie;319;6;1;in fase 1
+Metro Giardinetti;metro;41,86404;12,61027;Metro Giardinetti;431;26;1;in fase 1
+Metro Giulio Agricola;metro;41,85663;12,56267;Metro Giulio Agricola;17;37;1;in fase 1
+Metro Graniti;metro;41,86564;12,6978;Metro Graniti;444;30;1;in fase 1
+Metro Grotte Celoni;metro;41,8629;12,64609;Metro Grotte Celoni;420;46;1;in fase 1
+Metro Jonio;metro;41,94726;12,52781;Metro Jonio;571;46;1;in fase 1
+Metro Laurentina;metro;41,8272;12,48064;Metro Laurentina;47;16;1;in fase 1
+Metro Lepanto;metro;41,9114;12,46614;Metro Lepanto;6;46;1;in fase 1
+Metro Libia;metro;41,93167;12,51924;Libia;41;45;1;in fase 1
+Metro Lodi;metro;41,887;12,5188;Metro Lodi;72;42;1;in fase 1
+Metro Lucio Sestio;metro;41,85972;12,55715;Metro Lucio Sestio;31;19;1;in fase 1
+Metro Malatesta;metro;41,88727;12,54021;Metro Malatesta;60;25;1;in fase 1
+Metro Manzoni;metro;41,89058;12,5065;Manzoni;34;82;1;in fase 1
+Metro Marconi;metro;41,84882;12,47554;Metro Marconi;82;58;1;in fase 1
+Metro Metronia;metro;41,88255;12,50349;Metro Metronia;84;14;1;in fase 1
+Metro Mirti;metro;41,88103;12,56666;Via dei Frassini;691;175;1;in fase 1
+Metro Monti Tiburtini;metro;41,91597;12,54762;Monti Tiburtini;151;49;1;in fase 1
+Metro Numidio Quadrato;metro;41,86205;12,55264;Metro Numidio Quadrato;12;37;1;in fase 1
+Metro Ottaviano;metro;41,90944;12,4581;Metro Ottaviano;2;60;1;in fase 1
+Metro Pantano;metro;41,86556;12,70767;Metro Graniti;444;823;1;senza stazione vicina
+Metro Parco Di Centocelle;metro;41,87446;12,56841;Metro Parco di Centocelle;101;63;1;in fase 1
+Metro Pietralata;metro;41,91405;12,55565;Pietralata;219;83;1;in fase 1
+Metro Pigneto;metro;41,8883;12,52864;Metro Pigneto;71;41;1;in fase 1
+Metro Piramide;metro;41,87568;12,48207;Metro Piramide;5;18;1;in fase 1
+Metro Policlinico;metro;41,90871;12,5122;Policlinico;44;64;1;in fase 1
+Metro Ponte Lungo;metro;41,87775;12,519;Metro Ponte Lungo;26;37;1;in fase 1
+Metro Ponte Mammolo;metro;41,92095;12,56516;Ponte Mammolo;365;58;1;in fase 1
+Metro Porta Furba - Quadraro;metro;41,86383;12,54815;Metro Porta Furba - Quadraro;49;13;1;in fase 1
+Metro Porta Metronia;metro;41,88275;12,50346;Metro Metronia;84;11;1;in fase 1
+Metro Quintiliani;metro;41,91479;12,53898;Via delle Cave di Pietralata;349;188;1;in fase 1
+Metro Re Di Roma;metro;41,8818;12,51411;Metro Re di Roma;14;60;1;in fase 1
+Metro Rebibbia;metro;41,92567;12,57268;Rebibbia;410;64;1;in fase 1
+Metro Repubblica;metro;41,90268;12,49628;Repubblica;3;58;1;in fase 1
+Metro S. Giovanni;metro;41,8856;12,50955;Appio;4;81;1;in fase 1
+Metro S.Agnese/Annibaliano;metro;41,92379;12,51627;Annibaliano;62;41;1;in fase 1
+Metro S.M. Del Soccorso;metro;41,91605;12,56144;Santa Maria del Soccorso;192;21;1;in fase 1
+Metro San Giovanni;metro;41,88555;12,50978;Appio;4;76;1;in fase 1
+Metro Spagna;metro;41,90785;12,48235;Trinità dei Monti;46;144;1;in fase 1
+Metro Subaugusta;metro;41,85364;12,56806;Metro Subaugusta;22;50;1;in fase 1
+Metro Teano;metro;41,8894;12,55136;Metro Teano;187;7;1;in fase 1
+Metro Termini;metro;41,901;12,50005;Termini;1;94;1;in fase 1
+Metro Tiburtina F.S.;metro;41,9101;12,53022;Stazione Tiburtina;131;73;1;in fase 1
+Metro Torre Angela;metro;41,86434;12,62551;Metro Torre Angela;423;66;1;in fase 1
+Metro Torre Gaia;metro;41,86412;12,63563;Metro Torre Gaia;432;60;1;in fase 1
+Metro Torre Maura;metro;41,8668;12,59685;Torre Maura;418;20;1;in fase 1
+Metro Torre Spaccata;metro;41,8692;12,58649;Torre Spaccata;425;164;1;in fase 1
+Metro Torrenova;metro;41,86332;12,61673;Metro Torrenova;428;53;1;in fase 1
+Metro Valle Aurelia;metro;41,90277;12,44126;Metro Valle Aurelia;52;4;1;in fase 1
+Metro Vittorio Emanuele;metro;41,89453;12,50442;Vittorio Emanuele II;20;157;1;in fase 1
+Stazione Acilia;treno;41,78336;12,36054;Stazione Acilia;422;57;1;in fase 1
+Stazione Acqua Acetosa;treno;41,93155;12,4873;Stazione Acqua Acetosa;1215;47;1;in fase 1
+Stazione Appiano Proba Petronia;treno;41,91154;12,43866;Stazione Appiano Proba Petronia;619;49;1;in fase 1
+Stazione Aurelia;treno;41,88277;12,39431;Stazione Aurelia;1182;71;1;in fase 1
+Stazione Balduina;treno;41,9207;12,43656;De Carolis / Damiano Chiesa;412;152;1;in fase 1
+Stazione Basilica S. Paolo;treno;41,85604;12,47814;Metro Basilica San Paolo;24;45;1;in fase 1
+Stazione Campi Sportivi;treno;41,93403;12,49284;Stazione Campi Sportivi;400;62;1;in fase 1
+Stazione Capannelle;treno;41,83089;12,56876;Via Castroregio;738;162;1;in fase 1
+Stazione Casal Bernocchi;treno;41,78937;12,37748;Stazione Casal Bernocchi;818;83;1;in fase 1
+Stazione Castel Fusano;treno;41,72067;12,30871;Via delle Quinqueremi;585;1123;3;senza stazione vicina
+Stazione Centro Rai;treno;41,98089;12,49368;Stazione Centro Rai;811;16;1;in fase 1
+Stazione Cesano;treno;42,06173;12,32662;Via Vittorio De Sica;1152;5995;3;senza stazione vicina
+Stazione Colle Mattia;treno;41,83276;12,72843;Via Basicò;957;4269;2;senza stazione vicina
+Stazione Cristoforo Colombo;treno;41,71456;12,32214;Mare dei Caraibi / Mare dei Coralli;1016;2397;3;senza stazione vicina
+Stazione Due Ponti;treno;41,95687;12,48641;Due Ponti;812;39;1;in fase 1
+Stazione Euclide;treno;41,92647;12,48165;Euclide;108;51;1;in fase 1
+Stazione Eur Magliana;treno;41,83961;12,4634;Metro Eur Magliana;63;46;1;in fase 1
+Stazione Fidene;treno;41,97943;12,50852;Fidene;617;37;1;in fase 1
+Stazione Fiera Di Roma;treno;41,81031;12,31988;Stazione Ponte Galeria;1165;2241;1;senza stazione vicina
+Stazione Flaminio;treno;41,91288;12,47643;Flaminio;27;109;1;in fase 1
+Stazione Gemelli;treno;41,92794;12,42865;Stazione Gemelli;622;72;1;in fase 1
+Stazione Grottarossa;treno;41,96425;12,48999;Grottarossa;831;91;1;in fase 1
+Stazione Ipogeo Degli Ottavi;treno;41,96873;12,40891;Stazione Ipogeo degli Ottavi;828;42;1;in fase 1
+Stazione La Celsa;treno;41,99795;12,49689;Stazione La Celsa;815;122;1;in fase 1
+Stazione La Giustiniana;treno;41,9942;12,44555;Via Camporgiano;752;2062;1;senza stazione vicina
+Stazione La Rustica;treno;41,91211;12,61995;Via Achille Vertunni;896;602;3;senza stazione vicina
+Stazione La Rustica Citta';treno;41,9096;12,60712;Stazione La Rustica Citta';825;171;1;in fase 1
+Stazione La Storta - Formello;treno;42,00352;12,38037;Stazione La Storta - Formello;1150;49;1;in fase 1
+Stazione Labaro;treno;41,98851;12,49462;Stazione Labaro;810;63;1;in fase 1
+Stazione Lido Centro;treno;41,73308;12,28415;Stazione Lido Centro;143;36;1;in fase 1
+Stazione Lido Nord;treno;41,74024;12,28441;Stazione Lido Nord;136;34;1;in fase 1
+Stazione Lunghezza;treno;41,92342;12,66738;Via Giuseppe Medail;1175;558;1;senza stazione vicina
+Stazione Magliana;treno;41,83429;12,43128;Stazione Magliana;854;34;1;in fase 1
+Stazione Monte Mario;treno;41,93914;12,42175;Stazione Monte Mario;94;59;1;in fase 1
+Stazione Montebello;treno;42,01103;12,48901;Via Giuseppe Prinotti;1042;968;2;senza stazione vicina
+Stazione Muratella;treno;41,82482;12,40872;Stazione Muratella;1176;12;1;in fase 1
+Stazione Nomentana;treno;41,93299;12,52363;Stazione Nomentana;113;28;1;in fase 1
+Stazione Nuovo Salario;treno;41,95532;12,51031;Nuovo Salario;524;27;1;in fase 1
+Stazione Olgiata;treno;42,01544;12,36384;Via Gino Rocca;1153;670;1;senza stazione vicina
+Stazione Ostia Antica;treno;41,75784;12,3044;Stazione Ostia Antica;1144;215;1;in fase 1
+Stazione Ostiense;treno;41,87225;12,48404;Matteucci / Bove;99;107;1;in fase 1
+Stazione Ottavia;treno;41,96091;12,4096;Stazione Ottavia;439;42;1;in fase 1
+Stazione Ponte Galeria;treno;41,81809;12,34456;Stazione Ponte Galeria;1165;19;1;in fase 1
+Stazione Porta S. Paolo;treno;41,87502;12,48175;Metro Piramide;5;81;1;in fase 1
+Stazione Prenestina;treno;41,89777;12,54675;Stazione Prenestina;1083;58;1;in fase 1
+Stazione Prima Porta;treno;41,99983;12,4922;Stazione Prima Porta;802;21;1;in fase 1
+Stazione Quattro Venti;treno;41,87954;12,45888;Viale dei Quattro Venti;134;188;1;in fase 1
+Stazione Salone;treno;41,91534;12,636;Caltagirone / Muggia;859;1755;2;senza stazione vicina
+Stazione San Filippo Neri;treno;41,94625;12,41685;Stazione San Filippo Neri;268;78;1;in fase 1
+Stazione San Pietro;treno;41,89598;12,45491;Stazione San Pietro;65;45;1;in fase 1
+Stazione Saxa Rubra;treno;41,97447;12,49313;Stazione Saxa Rubra;821;32;1;in fase 1
+Stazione Serenissima;treno;41,90003;12,55812;Serenissima;949;43;1;in fase 1
+Stazione Settebagni;treno;42,00623;12,52007;Stazione La Celsa;815;2192;1;senza stazione vicina
+Stazione Stella Polare;treno;41,72734;12,29506;Stazione Stella Polare;429;31;1;in fase 1
+Stazione Termini;treno;41,90157;12,50203;Marsala;276;161;1;in fase 1
+Stazione Tiburtina;treno;41,91045;12,53155;Stazione Tiburtina;131;162;1;in fase 1
+Stazione Togliatti;treno;41,90329;12,57478;Stazione Togliatti;819;75;1;in fase 1
+Stazione Tor Di Quinto;treno;41,95049;12,48976;Tor di Quinto;830;15;1;in fase 1
+Stazione Tor Di Valle;treno;41,81959;12,43683;Stazione Tor di Valle;452;38;1;in fase 1
+Stazione Tor Sapienza;treno;41,90586;12,58794;Stazione Tor Sapienza;419;3;1;in fase 1
+Stazione Torricola;treno;41,80968;12,55768;Stazione Torricola;1194;62;1;in fase 1
+Stazione Trastevere;treno;41,87227;12,46605;Via Portuense (Marconi);926;56;1;in fase 1
+Stazione Tuscolana;treno;41,87939;12,52345;Stazione Tuscolana;79;33;1;in fase 1
+Stazione Val D'Ala;treno;41,94124;12,51767;Val d'Ala;322;97;1;in fase 1
+Stazione Valle Aurelia;treno;41,90304;12,44267;Metro Valle Aurelia;52;120;1;in fase 1
+Stazione Villa Bonelli;treno;41,8487;12,45529;Stazione Villa Bonelli;1216;50;1;in fase 1
+Stazione Vitinia;treno;41,79525;12,40373;Stazione Vitinia;1148;36;1;in fase 1

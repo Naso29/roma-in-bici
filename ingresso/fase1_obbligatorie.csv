@@ -1,0 +1,204 @@
+﻿ordine;stazione;municipio;fase_oggi;perche
+1;Termini;I;1;"Metro Termini; primo livello del progetto del 2014"
+2;Metro Ottaviano;I;1;Metro Ottaviano
+3;Repubblica;I;1;"Metro Repubblica; primo livello del progetto del 2014"
+4;Appio;VII;1;"Metro S. Giovanni; Metro San Giovanni; primo livello del progetto del 2014"
+5;Metro Piramide;I;1;"Metro Piramide; Stazione Porta S. Paolo"
+6;Metro Lepanto;I;1;Metro Lepanto
+8;San Silvestro;I;1;primo livello del progetto del 2014
+9;Cavour;I;1;"Metro Cavour; primo livello del progetto del 2014"
+10;San Pietro in Vincoli;I;3;Sapienza, Ingegneria a San Pietro in Vincoli
+11;Metro Cipro;I;1;Metro Cipro
+12;Metro Numidio Quadrato;VII;1;Metro Numidio Quadrato
+13;Metro Furio Camillo;VII;1;Metro Furio Camillo
+14;Metro Re di Roma;VII;1;Metro Re Di Roma
+15;Barberini;I;1;"Metro Barberini; primo livello del progetto del 2014"
+16;Bologna;II;1;"Metro Bologna; primo livello del progetto del 2014"
+17;Metro Giulio Agricola;VII;1;Metro Giulio Agricola
+20;Vittorio Emanuele II;I;1;"Piazza Vittorio; Metro Vittorio Emanuele; primo livello del progetto del 2014"
+21;Colli Albani;VII;1;Metro Colli Albani
+22;Metro Subaugusta;VII;1;Metro Subaugusta
+23;Europa / Beethoven;IX;1;Metro Eur Palasport
+24;Metro Basilica San Paolo;VIII;1;"Metro Basilica San Paolo; Stazione Basilica S. Paolo"
+25;Metro Cornelia;XIII;1;Metro Cornelia
+26;Metro Ponte Lungo;VII;1;Metro Ponte Lungo
+27;Flaminio;II;1;"Metro Flaminio; Stazione Flaminio; primo livello del progetto del 2014"
+28;Venezia;I;1;"Piazza Venezia; primo livello del progetto del 2014"
+30;Fiume;I;1;"Piazza Fiume; primo livello del progetto del 2014"
+31;Metro Lucio Sestio;VII;1;Metro Lucio Sestio
+32;Università;II;3;Sapienza, città universitaria
+34;Manzoni;I;1;Metro Manzoni
+36;Metro Baldo degli Ubaldi;XIII;1;Metro Baldo Degli Ubaldi
+37;Metro Battistini;XIII;1;Metro Battistini
+39;Metro Arco di Travertino;VII;1;Metro Arco Di Travertino
+41;Libia;II;1;"Metro Libia; primo livello del progetto del 2014"
+42;Nomentana;II;1;primo livello del progetto del 2014
+44;Policlinico;II;1;"Policlinico Umberto I; Metro Policlinico; primo livello del progetto del 2014"
+45;Spagna;I;1;"Piazza di Spagna; primo livello del progetto del 2014"
+46;Trinità dei Monti;I;1;Metro Spagna
+47;Metro Laurentina;IX;1;Metro Laurentina
+49;Metro Porta Furba - Quadraro;VII;1;Metro Porta Furba - Quadraro
+51;Metro Garbatella;VIII;1;Metro Garbatella
+52;Metro Valle Aurelia;XIII;1;"Metro Valle Aurelia; Stazione Valle Aurelia"
+53;Giuliana / Pretura;I;3;Tribunale di piazzale Clodio
+55;Di Lauria;I;2;Mercato Trionfale
+56;XX Settembre;I;1;primo livello del progetto del 2014
+59;Conca d'Oro;III;1;"Metro Conca D'Oro; primo livello del progetto del 2014"
+60;Metro Malatesta;V;1;Metro Malatesta
+62;Annibaliano;II;1;"Metro S.Agnese/Annibaliano; primo livello del progetto del 2014"
+63;Metro Eur Magliana;IX;1;"Metro Eur Magliana; Stazione Eur Magliana"
+65;Stazione San Pietro;XIII;1;Stazione San Pietro
+66;Metro Circo Massimo;I;1;Metro Circo Massimo
+68;Oslavia / Mazzini;I;2;Piazza Mazzini
+70;Buenos Aires;II;1;primo livello del progetto del 2014
+71;Metro Pigneto;V;1;"Via del Pigneto; Metro Pigneto"
+72;Metro Lodi;VII;1;Metro Lodi
+73;Porta Pia;II;1;primo livello del progetto del 2014
+74;Gianicolense / San Camillo;XII;2;Ospedale San Camillo
+76;Marranella;V;3;Ospedale Vannini
+78;Ara Pacis;I;1;primo livello del progetto del 2014
+79;Stazione Tuscolana;VII;1;Stazione Tuscolana
+80;Piazzale Jonio;III;1;primo livello del progetto del 2014
+82;Metro Marconi;VIII;1;Metro Marconi
+84;Metro Metronia;VII;1;"Metro Metronia; Metro Porta Metronia"
+85;Mancini;II;1;"MAXXI; primo livello del progetto del 2014"
+87;Traspontina;I;1;"LUMSA; Castel Sant'Angelo"
+88;Colosseo M;I;1;"Colosseo; Metro Colosseo; Metro Colosseo/Fori Imperiali; primo livello del progetto del 2014"
+90;Immacolata;II;1;San Lorenzo, piazza dell'Immacolata
+93;San Giovanni di Dio;XII;1;Piazza San Giovanni di Dio
+94;Stazione Monte Mario;XIV;1;Stazione Monte Mario
+99;Matteucci / Bove;VIII;1;Stazione Ostiense
+100;Beethoven / Civilta' del Lavoro;IX;3;Palazzo della Civiltà Italiana
+101;Metro Parco di Centocelle;V;1;Metro Parco Di Centocelle
+102;America;IX;1;Metro Eur Fermi
+108;Euclide;II;1;"Stazione Euclide; primo livello del progetto del 2014"
+113;Stazione Nomentana;III;1;Stazione Nomentana
+116;Porta Maggiore;I;1;primo livello del progetto del 2014
+119;Metro Cinecitta';VII;1;Metro Cinecitta'
+127;Piazza Cavour;I;1;Piazza Cavour
+131;Stazione Tiburtina;II;1;"Metro Tiburtina F.S.; Stazione Tiburtina; primo livello del progetto del 2014"
+134;Viale dei Quattro Venti;XII;1;Stazione Quattro Venti
+136;Stazione Lido Nord;X;1;Stazione Lido Nord
+139;Verano;II;1;primo livello del progetto del 2014
+141;Popolo;I;1;"Piazza del Popolo; primo livello del progetto del 2014"
+143;Stazione Lido Centro;X;1;Stazione Lido Centro
+151;Monti Tiburtini;IV;1;"Metro Monti Tiburtini; primo livello del progetto del 2014"
+159;Colosseo;I;1;primo livello del progetto del 2014
+164;Alessandrino;VII;1;Metro Alessandrino
+173;Ostiense / Lungotevere San Paolo;VIII;2;Roma Tre, via Ostiense
+179;Colonna;I;1;"Fontana di Trevi; primo livello del progetto del 2014"
+182;Marconi / Bortolotti;VIII;2;Roma Tre, Vasca Navale
+187;Metro Teano;V;1;Metro Teano
+192;Santa Maria del Soccorso;IV;1;"Metro S.M. Del Soccorso; primo livello del progetto del 2014"
+195;Istria;II;2;Piazza Istria
+200;Sempione;III;1;"Piazza Sempione; primo livello del progetto del 2014"
+202;Aldo Moro;II;1;primo livello del progetto del 2014
+216;Colombo / Agricoltura;IX;3;Palazzo dei Congressi
+219;Pietralata;IV;1;"Metro Pietralata; primo livello del progetto del 2014"
+226;Castro Pretorio;I;1;"Metro Castro Pretorio; primo livello del progetto del 2014"
+239;Ponte Milvio;XV;1;"Ponte Milvio; primo livello del progetto del 2014"
+246;Ungheria;II;1;"LUISS, viale Romania; Piazza Ungheria; primo livello del progetto del 2014"
+248;Viale Palmiro Togliatti;VII;1;Cinecittà Due
+260;Tiburtina Stazione Bus;II;1;primo livello del progetto del 2014
+261;Thorwaldsen;II;1;primo livello del progetto del 2014
+268;Stazione San Filippo Neri;XIV;1;"Ospedale San Filippo Neri; Stazione San Filippo Neri"
+270;Via Agostino Bertani;I;1;Santa Maria in Trastevere
+276;Marsala;I;1;"Stazione Termini; primo livello del progetto del 2014"
+295;San Giovanni;I;1;"San Giovanni in Laterano; primo livello del progetto del 2014"
+303;Via Catone;I;3;Piazza Risorgimento
+309;Passino;VIII;1;Garbatella, piazza Bartolomeo Romano
+319;Metro Gardenie;V;1;Metro Gardenie
+322;Val d'Ala;III;1;Stazione Val D'Ala
+326;Nairobi / Sant'Eugenio;IX;3;Ospedale Sant'Eugenio
+327;Galvani / Ginori;I;3;Piazza Testaccio
+328;Rossini;II;3;Bioparco
+329;Muse;II;1;primo livello del progetto del 2014
+349;Via delle Cave di Pietralata;IV;1;Metro Quintiliani
+351;Don Minzoni;II;2;Sapienza, Architettura a Valle Giulia
+359;Bolognetti A.;XIV;2;Ospedale Cristo Re
+365;Ponte Mammolo;IV;1;"Metro Ponte Mammolo; primo livello del progetto del 2014"
+366;Via della Greca;I;3;Circo Massimo
+391;Via Costantino;VIII;1;Ospedale CTO Garbatella
+392;Psg Gianicolo / Collegio Ucraino;I;2;Ospedale Bambino Gesù
+400;Stazione Campi Sportivi;II;1;Stazione Campi Sportivi
+410;Rebibbia;IV;1;"Metro Rebibbia; primo livello del progetto del 2014"
+411;Stadio Flaminio;II;1;primo livello del progetto del 2014
+412;De Carolis / Damiano Chiesa;XIV;1;Stazione Balduina
+418;Torre Maura;VI;1;Metro Torre Maura
+419;Stazione Tor Sapienza;V;1;Stazione Tor Sapienza
+420;Metro Grotte Celoni;VI;1;Metro Grotte Celoni
+421;Metro Finocchio;VI;1;Metro Finocchio
+422;Stazione Acilia;X;1;Stazione Acilia
+423;Metro Torre Angela;VI;1;Metro Torre Angela
+425;Torre Spaccata;VI;1;"Policlinico Casilino; Metro Torre Spaccata"
+428;Metro Torrenova;VI;1;Metro Torrenova
+429;Stazione Stella Polare;X;1;Stazione Stella Polare
+431;Metro Giardinetti;VI;1;Metro Giardinetti
+432;Metro Torre Gaia;VI;1;Metro Torre Gaia
+438;Metro Bolognetta;VI;1;Metro Bolognetta
+439;Stazione Ottavia;XIV;1;Stazione Ottavia
+444;Metro Graniti;VI;1;Metro Graniti
+449;Porta di Roma;III;1;"Porta di Roma; primo livello del progetto del 2014"
+452;Stazione Tor di Valle;IX;1;Stazione Tor Di Valle
+453;Metro Fontana Candida;VI;1;Metro Fontana Candida
+476;Metro Borghesiana;VI;1;Metro Borghesiana
+524;Nuovo Salario;III;1;Stazione Nuovo Salario
+526;Viale della Civiltà Romana;IX;3;La Nuvola
+536;Olimpico;XV;1;"Università del Foro Italico; Stadio Olimpico; primo livello del progetto del 2014"
+550;Auditorium;II;1;"Auditorium Parco della Musica; primo livello del progetto del 2014"
+567;Via Portuense;XI;2;Ospedale Spallanzani
+571;Metro Jonio;III;1;Metro Jonio
+576;Via di Torre Argentina;I;2;Pantheon
+590;Via del Mascherino;I;2;Piazza San Pietro
+597;Valle Aurelia / Gandino;XIII;2;Aura Valle Aurelia
+613;Ospedale Pertini;IV;3;Ospedale Sandro Pertini
+617;Fidene;III;1;"Stazione Fidene; primo livello del progetto del 2014"
+619;Stazione Appiano Proba Petronia;XIV;1;Stazione Appiano Proba Petronia
+622;Stazione Gemelli;XIV;1;"Policlinico Gemelli; Stazione Gemelli"
+650;Laurentina / Linati;IX;3;Maximo
+654;Ospedale San Pietro;XV;2;Ospedale San Pietro Fatebenefratelli
+683;Via Cristoforo Colombo;IX;3;Palazzo dello Sport
+691;Via dei Frassini;V;1;Metro Mirti
+699;Lungotevere Sassia / San Spirito;I;3;Ospedale Santo Spirito
+703;Via Giuseppe Trabacchi;VI;3;Tor Vergata, Scienze
+728;Santa Maria Maggiore;I;1;"Santa Maria Maggiore; primo livello del progetto del 2014"
+738;Via Castroregio;VII;1;Stazione Capannelle
+759;Via di Grotta Pinta;I;1;Campo de' Fiori
+796;Belli;I;3;Ospedale Fatebenefratelli all'Isola Tiberina
+801;Metro Anagnina;VII;1;Metro Anagnina
+802;Stazione Prima Porta;XV;1;Stazione Prima Porta
+805;Heidelberg;VI;3;Policlinico Tor Vergata
+810;Stazione Labaro;XV;1;Stazione Labaro
+811;Stazione Centro Rai;XV;1;Stazione Centro Rai
+812;Due Ponti;XV;1;Stazione Due Ponti
+815;Stazione La Celsa;XV;1;Stazione La Celsa
+818;Stazione Casal Bernocchi;X;1;Stazione Casal Bernocchi
+819;Stazione Togliatti;V;1;Stazione Togliatti
+821;Stazione Saxa Rubra;XV;1;Stazione Saxa Rubra
+825;Stazione La Rustica Citta';V;1;Stazione La Rustica Citta'
+828;Stazione Ipogeo degli Ottavi;XIV;1;Stazione Ipogeo Degli Ottavi
+830;Tor di Quinto;XV;1;Stazione Tor Di Quinto
+831;Grottarossa;XV;1;Stazione Grottarossa
+843;Chianesi / De Vitis;IX;3;Istituti Regina Elena e San Gallicano (IFO)
+854;Stazione Magliana;XI;1;Stazione Magliana
+926;Via Portuense (Marconi);XI;1;Stazione Trastevere
+949;Serenissima;V;1;"Stazione Serenissima; primo livello del progetto del 2014"
+964;Amba Aradam / Villa Fonseca;I;3;Ospedale San Giovanni Addolorata
+966;Largo Febo;I;1;Piazza Navona
+1006;Viale Giorgio Ribotta;IX;1;Euroma2
+1015;Grecia;II;2;Villaggio Olimpico
+1016;Mare dei Caraibi / Mare dei Coralli;X;3;Ospedale Grassi di Ostia
+1056;Piazza dei Ravennati;X;3;"Pontile di Ostia; Piazza Anco Marzio"
+1083;Stazione Prenestina;V;1;Stazione Prenestina
+1091;Via Pietro Beretta;VI;1;Tor Vergata, Economia e Lettere
+1129;Fori Imperiali;I;1;primo livello del progetto del 2014
+1144;Stazione Ostia Antica;X;1;Stazione Ostia Antica
+1148;Stazione Vitinia;IX;1;Stazione Vitinia
+1150;Stazione La Storta - Formello;XIV;1;Stazione La Storta - Formello
+1165;Stazione Ponte Galeria;XI;1;Stazione Ponte Galeria
+1176;Stazione Muratella;XI;1;Stazione Muratella
+1182;Stazione Aurelia;XII;1;Stazione Aurelia
+1194;Stazione Torricola;VIII;1;Stazione Torricola
+1215;Stazione Acqua Acetosa;II;1;Stazione Acqua Acetosa
+1216;Stazione Villa Bonelli;XI;1;Stazione Villa Bonelli
+1217;Ospedale Sant'Andrea;XV;1;"Ospedale Sant'Andrea; aggiunta per il polo"

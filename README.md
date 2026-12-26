@@ -29,7 +29,7 @@ Con la variabile `CHIAVE_MAPS` del repository (una chiave di Google per la Maps 
 
 ## Regole dei numeri
 
-- Le fasi: in ogni municipio la prima porta un terzo delle stazioni più quelle accanto a metro e treni. Entrano per prime le stazioni entro 200 metri da metro e treni, le 54 principali (primo livello del progetto del 2014) e una per ogni quartiere o rione; le altre, come nelle fasi due e tre, si scelgono una alla volta tra quelle che avvicinano più residenti ancora lontani.
+- Le fasi: in ogni municipio la prima porta quattro stazioni su dieci (in tutto meno di 500). Entrano per prime le obbligatorie di `ingresso/fase1_obbligatorie.csv` (la stazione più vicina a ogni fermata di metro e treno, ospedale, università e agli altri poli di `ingresso/poli_principali.csv`, più le 54 di primo livello del progetto del 2014; elenco scritto dal lavoro sulla rete) e una per ogni quartiere o rione; le altre, come nelle fasi due e tre, si scelgono una alla volta tra quelle che avvicinano più residenti ancora lontani.
 - Residenti vicini: entro 300 metri in linea d'aria da una stazione. È una stima.
 - Niente classifiche tra municipi.
 - Stalli: compaiono solo se ci sono `ingresso/stalli.csv` (`ordine;stalli`) e `ingresso/stalli_nota.txt` (una riga: su che cosa si basa la stima). I vecchi `stalli_indicativi` dell'elenco non si usano.

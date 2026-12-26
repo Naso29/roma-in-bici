@@ -78,27 +78,29 @@ VICINA_A_NODO = ACCANTO[:, [j for j, o in enumerate(NODI) if not o.get("fuori")]
 
 # ---------- le tre fasi
 CORSE_PER_BICI = 7    # ipotesi del lavoro sulla rete (mediana di sette città europee: 6,7)
-PRINCIPALE = ((S.livello == 1) & (S.progetto_2014 == "sì")).values   # le stazioni (54) di primo livello del progetto del 2014 di Giovanni Forti
-NODI_SUBITO = True    # le stazioni di bici entro 200 m da una fermata di metro o treno entrano tutte in prima fase, in aggiunta alle altre (confermato da Giovanni il 26/12/2026: si sceglie per distanza, non per la colonna tipo)
+QUOTA_1 = 0.4     # quota di stazioni di ogni municipio in prima fase
+_obb = pd.read_csv(ING / "fase1_obbligatorie.csv", sep=";", encoding="utf-8-sig")
+OBBLIGATORIA = S.ordine.isin(_obb.ordine).values                # stazioni che devono stare in prima fase: quelle dei poli principali
+assert OBBLIGATORIA.sum() == len(_obb), "nell'elenco delle obbligatorie ci sono stazioni che la rete non ha più"
 def fasi():
-    """Prima fase: in ogni municipio un terzo delle stazioni più quelle accanto a metro e treni. Entrano per prime le stazioni
-    accanto a metro e treni, le 54 principali (primo livello del progetto del 2014) e una stazione per ogni quartiere o rione che ne ha;
-    il resto, come nelle altre due fasi, si sceglie una alla volta tra quelle che avvicinano più residenti ancora lontani."""
+    """Prima fase: in ogni municipio quattro stazioni su dieci (QUOTA_1), così in tutta Roma restano sotto le 500 come ha chiesto Giovanni.
+    Entrano per prime le stazioni obbligatorie (la più vicina a ogni fermata di metro e treno, ospedale, università e agli altri poli
+    principali, e le 54 di primo livello del progetto del 2014: elenco in ingresso/fase1_obbligatorie.csv, scritto dal lavoro sulla rete),
+    poi una stazione per ogni quartiere o rione che ne ha; il resto, come nelle altre due fasi, si sceglie una alla volta tra quelle
+    che avvicinano più residenti ancora lontani. Dove le obbligatorie superano la quota del municipio, la prima fase è più grande."""
     nm = np.bincount(smun, minlength=16); fase = np.zeros(n, int); cop = np.zeros(len(pop), bool); preso = np.zeros(n, bool)
     guad = np.array([pop[b].sum() for b in palla])
     def prendi(i, k):
         preso[i] = True; fase[i] = k; cop[palla[i]] = True; guad[i] = -1
         for j in ts.query_ball_point(SXY[i], 2 * RAGGIO):
             if not preso[j]: guad[j] = pop[palla[j][~cop[palla[j]]]].sum()
-    nodo = VICINA_A_NODO if NODI_SUBITO else np.zeros(n, bool)
-    for i in np.where(nodo)[0]: prendi(i, 1)
-    for i in np.where(PRINCIPALE & ~preso)[0]: prendi(i, 1)
+    for i in np.where(OBBLIGATORIA)[0]: prendi(i, 1)
     for q in np.unique(sq):                                       # nessun quartiere o rione resta senza stazioni in prima fase
         ii = np.where(sq == q)[0]
         if Q.tipo.values[q] == "z" or preso[ii].any(): continue  # le zone senza residenti (parchi, aree di servizio) non contano
         prendi(int(ii[np.lexsort((S.ordine.values[ii], -guad[ii]))[0]]), 1)
     for k in (1, 2, 3):
-        quota = np.floor(nm * k / 3 + 0.5).astype(int) + (np.bincount(smun[nodo], minlength=16) if k == 1 else 0)
+        quota = np.floor(nm * (QUOTA_1 if k == 1 else k / 3) + 0.5).astype(int)
         while True:
             ok = ~preso & (np.bincount(smun[preso], minlength=16)[smun] < quota[smun])
             if not ok.any(): break
@@ -180,7 +182,7 @@ MU = {m: dict(res=tondo(resm[m], 1000), cop=[tondo(copm[k][m], 1000) for k in ra
 CI = dict(res=tondo(pop.sum(), 1000), cop=[tondo((pop * coperto[k]).sum(), 1000) for k in range(3)], st=[int((fase <= k).sum()) for k in (1, 2, 3)],
           metro=[int(sum(1 for o in NODI if o["t"] == "M" and 0 < o["f"] <= k)) for k in (1, 2, 3)], metro_tot=sum(o["t"] == "M" and not o.get("fuori") for o in NODI),
           treno=[int(sum(1 for o in NODI if o["t"] == "T" and 0 < o["f"] <= k)) for k in (1, 2, 3)], treno_tot=sum(o["t"] == "T" and not o.get("fuori") for o in NODI),
-          principali=int(PRINCIPALE.sum()),
+          obbligatorie=int(OBBLIGATORIA.sum()),
           treno_vicine=sum(o["t"] == "T" and not o.get("fuori") and not o["f"] and o["d"] <= RAGGIO for o in NODI),   # senza stazione entro 200 m, ma con una entro 300
           con_bus=int(sum(1 for b in bus if b)), linee_bus=len(set().union(*map(set, bus))), linee_tot=len(perc), linee_senza=sorted(set(perc) - set().union(*map(set, bus)), key=naturale))
 # ---------- stalli (facoltativi)
