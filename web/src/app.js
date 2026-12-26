@@ -173,12 +173,12 @@ function Proposta({ fasi, setFasi, apri, chiudi, metodo }) {
 // "07, 024 e C20"
 const elenco = (v) => (v.length > 1 ? v.slice(0, -1).join(", ") + " e " + v[v.length - 1] : v[0] || "");
 
-// Indirizzo del sito della campagna: finché è vuoto il nome resta senza collegamento.
-const CAMPAGNA = "";
+// Sito della campagna (indirizzo dato da Giovanni il 26/12/2026). Se resta vuoto il nome è senza collegamento.
+const CAMPAGNA = "https://giovanniforti.it";
 const Autore = CAMPAGNA ? html`<a href=${CAMPAGNA} target="_blank" rel="noopener">Giovanni Forti</a>` : "Giovanni Forti";
 function Metodo({ chiudi }) {
   return html`<div class="velo" onClick=${(e) => e.target === e.currentTarget && chiudi()}><div class="dialogo largo" role="dialog" aria-modal="true" aria-label="Dati e metodo"><button class="chiudi" aria-label="Chiudi" onClick=${chiudi}>×</button><h1>Dati e metodo</h1>
-    <p>Roma in bici è una proposta di Giovanni Forti. Non è un piano di Roma Capitale e il servizio non esiste: serve a immaginare come potrebbe essere.</p>
+    <p>Roma in bici è una proposta di ${Autore}. Non è un piano di Roma Capitale e il servizio non esiste: serve a immaginare come potrebbe essere.</p>
     <h2>Le stazioni</h2><p>${fmt(rif.citta.st[2])} punti scelti dove ci sono più trasporto pubblico, residenti, persone che arrivano per lavoro o studio, negozi e servizi. Fuori dal raccordo, solo nei quartieri che si raggiungono in bici su strade abbastanza sicure.</p>
     ${rif.citta.punti ? html`<h2>Il punto esatto</h2><p>Per ogni stazione è stato cercato un posto preciso sulle foto aeree del Comune del 2024-2025 e sulle immagini dalla strada: ${fmt(rif.citta.punti[0])} punti trovati, ${fmt(rif.citta.punti[1])} da confermare sul posto, ${fmt(rif.citta.punti[2])} ancora indicativi. Sono proposte: il punto definitivo si decide con un sopralluogo.</p>` : html`<p>La posizione è indicativa: quella esatta si decide strada per strada.</p>`}
     <h2>Le tre fasi</h2><p>In ogni municipio la prima fase porta un terzo delle stazioni, più quelle accanto a metro e treni. Entrano per prime le stazioni accanto a metro e treni e le 54 principali della proposta, poi una per ogni quartiere e rione. Le altre, come nelle fasi due e tre, si scelgono tra quelle che avvicinano più residenti.</p>
