@@ -13,8 +13,8 @@ export const tipoZona = (q) => (q.t === "q" ? "Quartiere" : q.t === "r" ? "Rione
 /** Mette i dati al loro posto. La usano la pagina viva e build.mjs, che scrive le stesse schede nei file del sito. */
 export function metti(rete, quartieri) {
   Object.assign(rif, rete); rif.st = new Map(rete.stazioni.map((s) => [s.i, s])); rif.q = new Map(quartieri.map((q) => [q.id, q]));
-  // dal nome nell'indirizzo ("ponte-milvio") alla zona
-  rif.zonaDi = new Map(quartieri.map((q) => [q.s, q.id]));
+  // dal nome nell'indirizzo ("ponte-milvio") alla zona e alla stazione
+  rif.zonaDi = new Map(quartieri.map((q) => [q.s, q.id])); rif.stazioneDi = new Map(rete.stazioni.map((s) => [s.s, s.i]));
   rif.quartieri = quartieri.map((q) => ({ ...q, k: norm(q.n) })).sort((a, b) => a.n.localeCompare(b.n, "it"));
   // riquadro di ogni municipio: l'unione dei suoi quartieri
   rif.munB = {}; for (const q of quartieri) { const b = rif.munB[q.m] || (rif.munB[q.m] = [180, 90, -180, -90]); b[0] = Math.min(b[0], q.b[0]); b[1] = Math.min(b[1], q.b[1]); b[2] = Math.max(b[2], q.b[2]); b[3] = Math.max(b[3], q.b[3]); }

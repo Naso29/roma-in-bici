@@ -35,13 +35,14 @@ if (!/"@type":"WebSite"/.test(casa.testo) || !/"@type":"Person"/.test(casa.testo
 for (const f of ["/favicon.ico", "/social.png", "/dati/stazioni.csv"]) { const r = await fetch(base + f); if (r.status !== 200) guaio(f, r.status); }
 // pagine che esistono ma non si propongono ai motori: le stazioni e le zone senza stazioni
 const vuota = `/zona/${(await (await fetch(base + "/dati/quartieri.json")).json()).find((q) => !q.st.length).s}/`;
-for (const p of ["/stazione/1/", "/stazione/1217/", vuota]) { const r = await prendi(base + p); if (r.stato !== 200 || !/<meta name="robots" content="noindex"/.test(r.testo)) guaio(p, "doveva rispondere 200 con noindex:", r.stato); }
-for (const p of ["/questa-pagina-non-esiste/", "/zona/nessuna/", "/zona/1"]) { const r = await prendi(base + p); if (r.stato !== 404) guaio(p, "doveva rispondere 404:", r.stato); }
+const stazioni = (await (await fetch(base + "/dati/rete.json")).json()).stazioni, st1 = `/stazione/${stazioni[0].s}/`, st2 = `/stazione/${stazioni.at(-1).s}/`;
+for (const p of [st1, st2, vuota]) { const r = await prendi(base + p); if (r.stato !== 200 || !/<meta name="robots" content="noindex"/.test(r.testo)) guaio(p, "doveva rispondere 200 con noindex:", r.stato); }
+for (const p of ["/questa-pagina-non-esiste/", "/zona/nessuna/", "/zona/1", "/stazione/1/"]) { const r = await prendi(base + p); if (r.stato !== 404) guaio(p, "doveva rispondere 404:", r.stato); }
 
 // testo fisso e pagina viva a confronto
 const br = await chromium.launch(), senza = await br.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 800 } }), con = await br.newContext({ viewport: { width: 1280, height: 800 } });
 const p1 = await senza.newPage(), p2 = await con.newPage(); p2.on("pageerror", (e) => guaio("errore nella pagina:", e.message));
-const passo = Math.max(1, Math.floor(urls.length / QUANTE)), scelte = [...new Set([...urls.slice(0, 18), ...urls.filter((_, i) => i % passo === 0), DOMINIO + "/stazione/1/", DOMINIO + "/stazione/88/", DOMINIO + vuota])];
+const passo = Math.max(1, Math.floor(urls.length / QUANTE)), scelte = [...new Set([...urls.slice(0, 18), ...urls.filter((_, i) => i % passo === 0), DOMINIO + st1, DOMINIO + st2, DOMINIO + vuota])];
 const pulito = (t) => (t || "").replace(/\s+/g, " ").trim(), parte = (pg, sel) => pg.evaluate((s) => { const e = document.querySelector(s); return e ? e.textContent : null; }, sel);
 let uguali = 0;
 for (const u of scelte) {

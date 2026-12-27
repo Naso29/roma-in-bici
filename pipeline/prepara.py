@@ -39,6 +39,9 @@ def pulisci(t):
 S["stazione"] = S.stazione.map(pulisci); S["via"] = S.via.map(pulisci)
 n = len(S); SXY = np.c_[T.transform(S.longitudine.values, S.latitudine.values)]
 z = np.load(GEO / "popolazione.npz"); PXY = np.c_[T.transform(z["lon"].astype(float), z["lat"].astype(float))]; pop = z["pop"].astype(float)
+def per_indirizzo(nome):
+    """Un nome come sta nell'indirizzo della sua pagina: "Ponte Milvio" diventa "ponte-milvio"."""
+    return re.sub(r"[^a-z0-9]+", "-", "".join(c for c in unicodedata.normalize("NFD", nome.lower()) if unicodedata.category(c) != "Mn")).strip("-")
 Q = gpd.read_file(GEO / "quartieri.geojson").to_crs(32633); nq = len(Q)
 qt = shapely.STRtree(Q.geometry.values)
 def quartiere_di(xy):
@@ -162,16 +165,18 @@ for i, r in enumerate(S.itertuples()):
         r=tondo(pop[palla[i]].sum(), 100), c=[int(r.quota_trasporto_pubblico), int(r.quota_residenti), int(r.quota_arrivi_2011), int(r.quota_luoghi)], ce=r.ciclabile_esistente_200m == "sì", cp=int(cic_prev[i]), cn=cicl_nome(_pts[i], int(cic_prev[i])),
         nd=[[o["t"], o["n"], tondo(d, 10)] for d, o in sorted(vic, key=lambda a: a[0])], bus=bus[i]))
 
+# indirizzo della pagina di ogni stazione: il nome, senza "Stazione" davanti quando non crea doppioni ("Stazione Tiburtina" diventa "tiburtina")
+_nomi = [per_indirizzo(o["n"]) for o in ST]; _corti = [re.sub(r"^stazione-(?=.)", "", s_) for s_ in _nomi]; _quanti = pd.Series(_corti).value_counts()
+for o, lungo, corto in zip(ST, _nomi, _corti): o["s"] = corto if _quanti[corto] == 1 and not corto.isdigit() else lungo
+assert len({o["s"] for o in ST}) == len(ST) and all(o["s"] and not o["s"].isdigit() for o in ST), "due stazioni con lo stesso indirizzo, o un indirizzo fatto di sole cifre"
+
 # ---------- quartieri
 USI = {"Agricoltura": "campagna", "Area verde": "parco", "Aree semi-naturali": "area naturale", "Cimitero": "cimitero", "Comprensorio Militare": "area militare", "Impianti": "zona industriale",
        "Istituto penitenziario": "carcere", "Luoghi di interesse": "luogo di cultura", "Servizi di pubblica": "servizi pubblici", "Trasporti": "trasporti e logistica", "Turismo": "sport e tempo libero"}
 resq = np.bincount(pq, weights=pop, minlength=nq); copq = [somma(pq, k, nq) for k in range(3)]
 spt = shapely.points(SXY); QU = []
 cq = Q.geometry.representative_point().to_crs(4326); bq = Q.to_crs(4326).bounds.round(5).values
-def indirizzo_zona(nome):
-    """Nome della zona come sta nell'indirizzo della sua pagina: "Ponte Milvio" diventa "ponte-milvio"."""
-    return re.sub(r"[^a-z0-9]+", "-", "".join(c for c in unicodedata.normalize("NFD", nome.lower()) if unicodedata.category(c) != "Mn")).strip("-")
-SLUG = [indirizzo_zona(n_) for n_ in Q.nome.values]; assert len(set(SLUG)) == nq and all(SLUG), "due zone con lo stesso indirizzo"
+SLUG = [per_indirizzo(n_) for n_ in Q.nome.values]; assert len(set(SLUG)) == nq and all(SLUG), "due zone con lo stesso indirizzo"
 for j, r in enumerate(Q.itertuples()):
     d = shapely.distance(r.geometry, spt); dentro = np.where(d <= BORDO)[0]; dentro = dentro[np.lexsort((S.stazione.values[dentro], fase[dentro]))]
     o = dict(id=int(r.id), n=r.nome, t=r.tipo, m=int(r.mun), res=tondo(resq[j], 100), cop=[tondo(copq[k][j], 100) for k in range(3)], st=[int(S.ordine.values[i]) for i in dentro], c=[ll(cq.iloc[j].x), ll(cq.iloc[j].y)], b=[float(v) for v in bq[j]])

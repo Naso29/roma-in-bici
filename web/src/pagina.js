@@ -15,13 +15,13 @@ const proposte = (n) => (n === 1 ? "proposta" : "proposte");
 const giorno = (d) => new Date(d + "T12:00:00").toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
 
 // ---------- indirizzi
-// Sul sito vero (window.SITO, scritto da build.mjs) gli indirizzi sono percorsi: /municipio/15/, /zona/ponte-milvio/, /proposta/.
+// Sul sito vero (window.SITO, scritto da build.mjs) gli indirizzi sono percorsi: /municipio/15/, /zona/ponte-milvio/, /stazione/termini/, /proposta/.
 // Nell'anteprima restano dopo il cancelletto: #/municipio/15/.
 const SITO = globalThis.SITO || null;
-/** Dal percorso alla scheda. Le zone si leggono per nome ("ponte-milvio") e, per i link vecchi, per numero. */
+/** Dal percorso alla scheda. Zone e stazioni si leggono per nome ("ponte-milvio") e, per i link vecchi, per numero. */
 export function scheda(p) { let m;
   p = p.replace(/^[#/]+|\/+$/g, "");
-  if ((m = p.match(/^stazione\/(\d+)$/)) && rif.st.has(+m[1])) return { t: "st", id: +m[1] };
+  if ((m = p.match(/^stazione\/([^/]+)$/))) { const id = rif.stazioneDi.get(m[1]) ?? (/^\d+$/.test(m[1]) && rif.st.has(+m[1]) ? +m[1] : null); if (id != null) return { t: "st", id }; }
   if ((m = p.match(/^zona\/([^/]+)$/))) { const id = rif.zonaDi.get(m[1]) ?? (/^\d+$/.test(m[1]) && rif.q.has(+m[1]) ? +m[1] : null); if (id != null) return { t: "q", id }; }
   if ((m = p.match(/^strada\/(.+)$/))) { try { return { t: "via", id: decodeURIComponent(m[1]) }; } catch { return null; } }
   if ((m = p.match(/^municipio\/(\d+)$/)) && +m[1] >= 1 && +m[1] <= 15) return { t: "mun", id: +m[1] };
@@ -29,7 +29,7 @@ export function scheda(p) { let m;
   if (p === "metodo") return { t: "met" };
   return null; }
 const leggi = () => scheda(location.hash.length > 2 || !SITO ? location.hash : location.pathname);
-export const percorso = (r) => (!r ? "" : r.t === "st" ? `stazione/${r.id}/` : r.t === "q" ? `zona/${rif.q.get(r.id).s}/` : r.t === "via" ? `strada/${encodeURIComponent(r.id)}/` : r.t === "mun" ? `municipio/${r.id}/` : r.t === "met" ? "metodo/" : "proposta/");
+export const percorso = (r) => (!r ? "" : r.t === "st" ? `stazione/${rif.st.get(r.id).s}/` : r.t === "q" ? `zona/${rif.q.get(r.id).s}/` : r.t === "via" ? `strada/${encodeURIComponent(r.id)}/` : r.t === "mun" ? `municipio/${r.id}/` : r.t === "met" ? "metodo/" : "proposta/");
 export const indirizzo = (r) => (SITO ? "/" : "#/") + percorso(r);
 const nomeStazione = (s) => (/^Stazione /.test(s.n) ? s.n : "Stazione " + s.n);
 /** Titolo della pagina: lo stesso nel file scritto da build.mjs e nella linguetta del browser quando si cambia scheda. */
@@ -247,7 +247,7 @@ function Metodo({ chiudi }) {
     <h2 id="metodo-fasi">Le tre fasi</h2><p>In ogni municipio la prima fase porta quattro stazioni su dieci. Entrano per prime quelle più vicine a metro, treni, ospedali, università e agli altri luoghi principali, poi una per ogni quartiere e rione. Le altre, come nelle fasi due e tre, si scelgono tra quelle che avvicinano più residenti.</p>
     <h2 id="metodo-residenti">I residenti vicini</h2><p>Stima basata su: censimento ISTAT 2021, residenti entro ${rif.raggio} metri in linea d'aria da una stazione. Numeri arrotondati.</p>
     <h2 id="metodo-zone-strade">Zone e strade</h2><p>Quartieri e rioni sono quelli della nuova mappa di Roma Capitale. A una strada appartengono le stazioni entro ${rif.raggio_via} metri.</p>
-    <h2 id="metodo-fonti">Fonti</h2><p><a href="dati/stazioni.csv" download>Scarica l'elenco delle stazioni</a> (file CSV: nome, strada, coordinate, fase, zona, municipio, residenti entro ${rif.raggio} metri). Dati aggiornati al ${giorno(rif.data)}.</p><p>Residenti: <a href="https://www.istat.it" target="_blank" rel="noopener">ISTAT</a>. Quartieri e foto aeree: <a href="https://www.comune.roma.it/web/it/i-quartieri-di-roma-tutti-i-mun.page" target="_blank" rel="noopener">Roma Capitale</a>. Ciclabili di oggi e del piano (Biciplan, gennaio 2025), fermate e linee: <a href="https://romamobilita.it" target="_blank" rel="noopener">Roma Servizi per la Mobilità</a>. Mappa e strade: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> tramite <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>.</p>
+    <h2 id="metodo-fonti">Fonti</h2><p><a href="dati/stazioni.csv" download>Scarica l'elenco delle stazioni</a> (file CSV: nome, coordinate, fase, zona, municipio, residenti entro ${rif.raggio} metri, stalli). Dati aggiornati al ${giorno(rif.data)}. L'elenco si può riusare citando autore e fonte, Giovanni Forti e romainbici.it: licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener license">Creative Commons Attribuzione 4.0</a>.</p><p>Residenti: <a href="https://www.istat.it" target="_blank" rel="noopener">ISTAT</a>. Quartieri e foto aeree: <a href="https://www.comune.roma.it/web/it/i-quartieri-di-roma-tutti-i-mun.page" target="_blank" rel="noopener">Roma Capitale</a>. Ciclabili di oggi e del piano (Biciplan, gennaio 2025), fermate e linee: <a href="https://romamobilita.it" target="_blank" rel="noopener">Roma Servizi per la Mobilità</a>. Mappa e strade: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> tramite <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a>.</p>
     <p class="firma">${FIRMA}. Sito gemello sugli autobus: <a href=${BUS} target="_blank" rel="noopener">Roma con i mezzi</a>.</p></div></div>`;
 }
 

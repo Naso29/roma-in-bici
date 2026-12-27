@@ -1,6 +1,6 @@
 // node build.mjs [cartella] [pages] [aperto]
 // Senza "pages": pagina con percorsi relativi, per l'anteprima. Con "pages": sito vero su dominio proprio,
-// con una pagina per ogni indirizzo (/proposta/, /municipio/15/, /zona/ponte-milvio/, /stazione/12/, /metodo/).
+// con una pagina per ogni indirizzo (/proposta/, /municipio/15/, /zona/ponte-milvio/, /stazione/termini/, /metodo/).
 //
 // UN SOLO INTERRUTTORE decide se il sito è chiuso o aperto: il file accesso.json.
 // - Se c'è: schermata con la password, "noindex" su tutte le pagine, nessun testo fisso nei file,
@@ -34,11 +34,14 @@ const rete = JSON.parse(readFileSync("../public/dati/rete.json", "utf8")), quart
 const ROM = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV"];
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// elenco delle stazioni da scaricare (collegato da "Dati e metodo")
+// Elenco delle stazioni da scaricare (collegato da "Dati e metodo"), con licenza CC BY 4.0.
+// La strada più vicina a ogni stazione non c'è: quei nomi vengono da OpenStreetMap, che ha un'altra licenza (ODbL, con obbligo
+// di ridistribuire alle stesse condizioni). Senza quella colonna il file contiene solo scelte della proposta, nomi di luoghi
+// e conteggi ricavati dal censimento ISTAT (CC BY 4.0), e può avere la licenza più semplice.
 const zona = new Map(quartieri.map((q) => [q.id, q.n])), cella = (v) => (/[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v));
 const PUNTO = { e: "trovato sulle foto aeree", c: "da confermare sul posto", i: "indicativo" };
-writeFileSync(out + "/dati/stazioni.csv", "\ufeff" + [["numero", "nome", "strada", "zona", "municipio", "fase", "longitudine", "latitudine", `residenti_entro_${rete.raggio}_m`, "stalli", "punto"],
-  ...rete.stazioni.map((s) => [s.i, s.n, s.v, zona.get(s.q), ROM[s.m], s.f, s.x, s.y, s.r, s.sl ?? "", PUNTO[s.pt] || "indicativo"])].map((r) => r.map(cella).join(",")).join("\r\n") + "\r\n");
+writeFileSync(out + "/dati/stazioni.csv", "\ufeff" + [["numero", "nome", "zona", "municipio", "fase", "longitudine", "latitudine", `residenti_entro_${rete.raggio}_m`, "stalli", "punto"],
+  ...rete.stazioni.map((s) => [s.i, s.n, zona.get(s.q), ROM[s.m], s.f, s.x, s.y, s.r, s.sl ?? "", PUNTO[s.pt] || "indicativo"])].map((r) => r.map(cella).join(",")).join("\r\n") + "\r\n");
 
 const modello = readFileSync("index.html", "utf8");
 const componi = ({ t, d, testa, corpo }) => modello.replace("{TITOLO}", esc(t)).replace("{SINTESI}", esc(d)).replace("{TESTA}", testa).replace("{CORPO}", corpo);
@@ -50,8 +53,9 @@ if (!pages) {
   writeFileSync(out + "/index.html", componi({ t: titolo(null), d: sintesi(null), testa: `<meta name="claude:search" content="${esc(cerca)}">`, corpo: ATTESA }));
 } else {
   const DOMINIO = "https://romainbici.it", PERSONA = "https://giovanniforti.it/chi-sono.html";
-  // Licenza con cui si può riusare l'elenco delle stazioni: la sceglie Giovanni. Finché è vuota non viene dichiarata.
-  const LICENZA_DATI = "";
+  // Licenza con cui si può riusare l'elenco delle stazioni (dati/stazioni.csv). Giovanni, 27/12/2026: "Una licenza aperta in cui
+  // si cita fonte e autore va bene". CC BY 4.0 vale per quel file, che per questo non contiene i nomi delle strade (vedi sotto).
+  const LICENZA_DATI = "https://creativecommons.org/licenses/by/4.0/";
   const Segnaposto = () => html`<div class="mappa attesa-mappa"></div>`;   // la scritta "Carico la mappa…" la mette il foglio di stile: non è testo della pagina
   const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
   const persona = { "@type": "Person", "@id": PERSONA + "#persona", name: "Giovanni Forti", jobTitle: "Consigliere del Municipio XV di Roma", url: PERSONA };
@@ -81,7 +85,7 @@ if (!pages) {
   // le zone con almeno una stazione hanno un contenuto loro; le altre e le singole stazioni si somigliano troppo: esistono, per essere condivise, ma non si propongono ai motori
   for (const q of quartieri) scrivi({ t: "q", id: q.id }, q.st.length > 0);
   for (const s of rete.stazioni) scrivi({ t: "st", id: s.i }, false);
-  // Strade, vecchi indirizzi delle zone (/zona/12) e indirizzi sbagliati passano da 404.html, che carica la stessa pagina:
+  // Strade, vecchi indirizzi con il numero (/zona/12, /stazione/12) e indirizzi sbagliati passano da 404.html, che carica la stessa pagina:
   // il server risponde 404, la pagina apre la scheda se la trova.
   writeFileSync(out + "/404.html", componi({ t: NOME, d: sintesi(null), testa: `<base href="/"><meta name="robots" content="${aperto ? "noindex" : "noindex,nofollow"}"><script>window.SITO=${JSON.stringify(sito).replace(/</g, "\\u003c")}</script>`,
     corpo: ATTESA + (aperto ? '<noscript><p style="padding:0 24px">Questa pagina non c\'è. <a href="/">Vai alla mappa di Roma in bici</a></p></noscript>' : "") }));
