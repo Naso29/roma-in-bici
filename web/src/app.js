@@ -165,8 +165,8 @@ function Proposta({ fasi, setFasi, apri, chiudi, metodo }) {
       <dt>A carico della città<small>${k.a_testa.toLocaleString("it-IT", { minimumFractionDigits: 2 })} € all'anno per residente; da ${mil(k.citta[0], 1)} a ${mil(k.citta[2])}</small></dt><dd>${mil(k.citta[1])}</dd></dl>
       <${Stima}>${k.nota}.<//>` : html`<p>Quanto costerebbe a Roma non è ancora stato calcolato.</p>`}
     <h2>Come funziona altrove</h2>
-    <table class="fasce citta"><thead><tr><th>Città</th><th>Stazioni</th><th>Bici</th><th>Abbonamento di un anno</th></tr></thead>
-      <tbody>${CITTA.map((x) => html`<tr key=${x.n} class="dati"><td><b>${x.n}</b></td><td class="n">${fmt(x.st)}</td><td class="n">${x.bici}</td><td class="n">${x.anno}</td></tr><tr key=${x.n + "c"} class="come"><td colspan="4">${x.come}</td></tr>`)}</tbody></table>
+    <table class="fasce citta"><thead><tr><th>Città</th><th>Stazioni</th><th>Bici</th><th>Abbona\u00admento di un anno</th></tr></thead>
+      <tbody>${CITTA.map((x) => html`<tr key=${x.n} class="dati"><td><b>${x.n}</b></td><td class="n">${fmt(x.st)}</td><td class="n">${x.bici}</td><td class="n">${x.anno.replace(/ €/g, "\u00a0€")}</td></tr><tr key=${x.n + "c"} class="come"><td colspan="4">${x.come}</td></tr>`)}</tbody></table>
     <p class="nota">Dati letti a dicembre 2026 da <a href="https://www.metropolegrandparis.fr" target="_blank" rel="noopener">Métropole du Grand Paris</a>, <a href="https://www.velib-metropole.fr/offers" target="_blank" rel="noopener">Vélib' Métropole</a>, <a href="https://www.bicimad.com" target="_blank" rel="noopener">BiciMAD</a>, <a href="https://www.bicing.barcelona" target="_blank" rel="noopener">Bicing</a>, <a href="https://bikemi.com" target="_blank" rel="noopener">BikeMi</a>. Roma: Roma Servizi per la Mobilità e Roma Capitale.</p>
     <p><button class="testo" onClick=${metodo}>Dati e metodo</button></p>
     <${Altra} apri=${apri}/></section>`;

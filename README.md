@@ -37,3 +37,6 @@ Con la variabile `CHIAVE_MAPS` del repository (una chiave di Google per la Maps 
 ## Fonti
 
 ISTAT (censimento 2021), Roma Capitale (quartieri), Roma Servizi per la Mobilità (ciclabili, fermate, linee), OpenStreetMap tramite Overture Maps (mappa e strade).
+
+## Controllare che i testi stiano nei riquadri
+Dopo ogni modifica all'aspetto o ai testi: `python3 prove/rotte.py`, poi `node prove/giro.mjs http://localhost:8765/ 320,360,390,430,768,901,1024,1280,1920` sul sito costruito e servito in locale. Il controllo passa una settantina di pagine a ogni larghezza e segnala i testi che escono, vengono tagliati o si sovrappongono. Con `grande` come terzo argomento prova i caratteri ingranditi dei telefoni, con `barre` le barre di scorrimento sempre visibili di Windows. Le istruzioni complete sono in cima a `prove/giro.mjs`.
