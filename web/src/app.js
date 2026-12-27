@@ -5,7 +5,9 @@ import { rif, avvia, ROM, FASI, fmt, pc, metri, norm, tipoZona } from "./dati.js
 import { Mappa } from "./mappa.js";
 import { Porta, aperta } from "./porta.js";
 
-const FIRMA = "Giovanni Forti - Una città delle persone", BUS = "https://romaconimezzi.it";
+const FIRMA = "Giovanni Forti - Una città delle persone", BUS = "https://romaconimezzi.it", CAMPAGNA = "https://giovanniforti.it";
+// collegamento al sito di Giovanni Forti, in alto in ogni fascia
+const ChiSono = () => html`<a class="chi" href=${CAMPAGNA} target="_blank" rel="noopener">Chi sono</a>`;
 const quante = (n, uno = "stazione", tante = "stazioni") => (n === 1 ? "1 " + uno : fmt(n) + " " + tante);
 // "l'80%", "l'11%", "il 57%"
 const ilPc = (a, b) => { const p = pc(a, b); return (/^(8|11%)/.test(p) ? "l'" : "il ") + p; };
@@ -37,7 +39,7 @@ function Cerca({ apri, id, auto, breve }) {
 // ---------- pezzi comuni delle schede
 const Fase = ({ f }) => html`<span class="fase"><i style=${{ background: FASI[f].pieno, borderColor: f === 1 ? FASI[1].pieno : FASI[f].bordo }}></i>Fase ${f}</span>`;
 /** In cima a ogni scheda: in verde il sito e la firma, in rosso di che cosa parla la scheda. */
-const Testa = ({ titolo, sotto, chiudi }) => html`<header class="palina marca"><div><p class="nome">Roma in bici</p><p>${FIRMA}</p></div></header><button class="chiudi" aria-label="Chiudi la scheda" onClick=${chiudi}>×</button>
+const Testa = ({ titolo, sotto, chiudi }) => html`<header class="palina marca"><div><p class="nome">Roma in bici</p><p>${FIRMA}</p></div><${ChiSono}/></header><button class="chiudi" aria-label="Chiudi la scheda" onClick=${chiudi}>×</button>
   <div class="banda esito titolo"><h1>${titolo}</h1>${sotto && html`<span>${sotto}</span>`}</div>`;
 const Altra = ({ apri }) => html`<div class="altra"><label for="cerca-scheda">Cerca un'altra zona o strada</label><${Cerca} apri=${apri} id="cerca-scheda" breve/></div>`;
 const Stima = ({ children }) => html`<p class="nota">Stima basata su: ${children}</p>`;
@@ -175,7 +177,6 @@ function Proposta({ fasi, setFasi, apri, chiudi, metodo }) {
 const elenco = (v) => (v.length > 1 ? v.slice(0, -1).join(", ") + " e " + v[v.length - 1] : v[0] || "");
 
 // Sito della campagna (indirizzo dato da Giovanni il 26/12/2026). Se resta vuoto il nome è senza collegamento.
-const CAMPAGNA = "https://giovanniforti.it";
 const Autore = CAMPAGNA ? html`<a href=${CAMPAGNA} target="_blank" rel="noopener">Giovanni Forti</a>` : "Giovanni Forti";
 function Metodo({ chiudi }) {
   return html`<div class="velo" onClick=${(e) => e.target === e.currentTarget && chiudi()}><div class="dialogo largo" role="dialog" aria-modal="true" aria-label="Dati e metodo"><button class="chiudi" aria-label="Chiudi" onClick=${chiudi}>×</button><h1>Dati e metodo</h1>
@@ -222,7 +223,7 @@ function App() {
   const cambia = (k) => setFasi((v) => (v.includes(k) ? v.filter((x) => x !== k) : [...v, k].sort()));
   return html`<div class=${"pagina" + (via ? " con-scheda" : "")}>
     <div class="mapbox"><${Mappa} fasi=${fasi} ferro=${ferro} cicl=${cicl} futuro=${futuro} stazione=${stazione} evid=${evid} zona=${zona} mun=${mun} via=${strada} riquadro=${riq} apri=${vai} vista=${(intro ? 0 : 1) + (largo ? 2 : 0) + (via ? 4 : 0)} margini=${via ? (largo ? { top: 40 } : { top: 46, bottom: 26, left: 16, right: 16 }) : largo ? { left: 300 } : { top: 170, bottom: 30 }}/>
-      <div class="insegna"><div class="banda"><a href=${indirizzo(null)} onClick=${(e) => { e.preventDefault(); vai(null); }}>Roma in bici</a><small>${FIRMA}</small></div>
+      <div class="insegna"><div class="banda testa"><a href=${indirizzo(null)} onClick=${(e) => { e.preventDefault(); vai(null); }}>Roma in bici</a><${ChiSono}/><small>${FIRMA}</small></div>
         <div class="dentro"><${Cerca} apri=${vai} id="cerca-mappa" breve/>
         <div class="navi">${Municipi}<button class="bot pieno" onClick=${() => vai({ t: "prop" })}>La proposta in breve</button></div>
         ${!largo && !via && html`<button class="testo apri" aria-expanded=${leg} onClick=${() => setLeg(!leg)}>${leg ? "Chiudi la legenda" : "Legenda: cosa c'è sulla mappa"}</button>`}
@@ -237,7 +238,7 @@ function App() {
     ${via?.t === "via" && html`<${Strada} key=${"v" + via.id} nome=${via.id} apri=${vai} chiudi=${chiudi}/>`}
     ${via?.t === "mun" && html`<${Municipio} key=${"m" + via.id} m=${via.id} apri=${vai} chiudi=${chiudi}/>`}
     ${via?.t === "prop" && html`<${Proposta} fasi=${fasi} setFasi=${setFasi} apri=${vai} chiudi=${chiudi} metodo=${() => setMet(true)}/>`}
-    ${intro && html`<div class="velo"><div class="dialogo tema" role="dialog" aria-modal="true" aria-labelledby="t-intro"><div class="banda"><b>Roma in bici</b><small>${FIRMA}</small></div>
+    ${intro && html`<div class="velo"><div class="dialogo tema" role="dialog" aria-modal="true" aria-labelledby="t-intro"><div class="banda testa"><b>Roma in bici</b><${ChiSono}/><small>${FIRMA}</small></div>
       <h1 id="t-intro">Immagina una bici sotto casa</h1><p class="sotto">La proposta di Giovanni Forti per Roma: ${fmt(c.st[2])} stazioni di bici pubbliche, in tutti i municipi. Cerca dove sarebbe la tua.</p>
       <${Cerca} apri=${vai} id="cerca-intro" auto=${largo}/>
       <h2 class="voce">Scegli il tuo municipio</h2><div class="romani">${ROM.slice(1).map((r, i) => html`<button onClick=${() => vai({ t: "mun", id: i + 1 })} aria-label=${"Municipio " + r}>${r}</button>`)}</div>
