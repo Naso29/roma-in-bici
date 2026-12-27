@@ -2,6 +2,8 @@ name: Pubblica il sito
 # Il sito va su GitHub Pages in due casi: se esiste web/accesso.json (sito chiuso dalla schermata con la password)
 # oppure se nelle impostazioni del repository la variabile PUBBLICA vale "si" (sito aperto a tutti).
 # Altrimenti il lavoro costruisce la pagina e si ferma lì: niente diventa pubblico.
+# Con accesso.json le pagine dicono ai motori di ricerca di non mostrarle; senza, build.mjs scrive il testo nelle pagine,
+# robots.txt e sitemap.xml (vedi il README, "Farsi trovare dai motori di ricerca").
 on:
   workflow_dispatch:
   push:

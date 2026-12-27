@@ -9,7 +9,7 @@ Si rilancia ogni volta che la rete cambia: python pipeline/prepara.py
 - conta i residenti con una stazione entro 300 metri per città, municipio e quartiere (ISTAT 2021, punti a 50 m);
 - cerca metro, treni e linee di bus vicino a ogni stazione;
 - prepara l'indice delle strade per la ricerca."""
-import json, math, re, sys
+import json, math, re, sys, unicodedata
 from datetime import date
 from pathlib import Path
 import numpy as np, pandas as pd, geopandas as gpd, shapely
@@ -168,11 +168,17 @@ USI = {"Agricoltura": "campagna", "Area verde": "parco", "Aree semi-naturali": "
 resq = np.bincount(pq, weights=pop, minlength=nq); copq = [somma(pq, k, nq) for k in range(3)]
 spt = shapely.points(SXY); QU = []
 cq = Q.geometry.representative_point().to_crs(4326); bq = Q.to_crs(4326).bounds.round(5).values
+def indirizzo_zona(nome):
+    """Nome della zona come sta nell'indirizzo della sua pagina: "Ponte Milvio" diventa "ponte-milvio"."""
+    return re.sub(r"[^a-z0-9]+", "-", "".join(c for c in unicodedata.normalize("NFD", nome.lower()) if unicodedata.category(c) != "Mn")).strip("-")
+SLUG = [indirizzo_zona(n_) for n_ in Q.nome.values]; assert len(set(SLUG)) == nq and all(SLUG), "due zone con lo stesso indirizzo"
 for j, r in enumerate(Q.itertuples()):
     d = shapely.distance(r.geometry, spt); dentro = np.where(d <= BORDO)[0]; dentro = dentro[np.lexsort((S.stazione.values[dentro], fase[dentro]))]
     o = dict(id=int(r.id), n=r.nome, t=r.tipo, m=int(r.mun), res=tondo(resq[j], 100), cop=[tondo(copq[k][j], 100) for k in range(3)], st=[int(S.ordine.values[i]) for i in dentro], c=[ll(cq.iloc[j].x), ll(cq.iloc[j].y)], b=[float(v) for v in bq[j]])
     if isinstance(r.uso, str): o["uso"] = next((v for k, v in USI.items() if r.uso.startswith(k)), "zona non residenziale")
     if not len(dentro): k = int(np.argmin(d)); o["vic"] = [int(S.ordine.values[k]), tondo(d[k], 100)]
+    # indirizzo della pagina e zone che toccano il confine (per i collegamenti tra le pagine)
+    o["s"] = SLUG[j]; o["vz"] = [int(Q.id.values[k]) for k in sorted(set(qt.query(r.geometry, predicate="dwithin", distance=1).tolist()) - {j}, key=lambda k: Q.nome.values[k])]
     QU.append(o)
 
 # ---------- municipi e città

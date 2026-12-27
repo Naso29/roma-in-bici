@@ -3,7 +3,7 @@
 Una proposta di bici pubbliche a stazioni per Roma: oltre 1.200 stazioni in tre fasi, da esplorare su una mappa.
 È una proposta di Giovanni Forti, non un piano del Comune. Sito gemello di [Roma con i mezzi](https://romaconimezzi.it) (`Naso29/bus-roma`), da cui vengono la mappa di base, la ricerca, le schede e l'impianto della pagina.
 
-Il sito è online su romainbici.it in anteprima, chiuso da una schermata con la password (`web/accesso.json` contiene solo il sale e l'impronta, mai la password). Finché quel file esiste i motori di ricerca sono invitati a non mostrarlo. Per aprirlo a tutti: togliere `web/accesso.json` e mettere a `si` la variabile `PUBBLICA` del repository.
+Il sito è online su romainbici.it in anteprima, chiuso da una schermata con la password (`web/accesso.json` contiene solo il sale e l'impronta, mai la password). Finché quel file esiste i motori di ricerca sono invitati a non mostrarlo. Per aprirlo a tutti: togliere `web/accesso.json` e mettere a `si` la variabile `PUBBLICA` del repository. Lo decide Giovanni.
 
 ## Rifare tutto quando cambia la rete
 
@@ -25,7 +25,8 @@ Con la variabile `CHIAVE_MAPS` del repository (una chiave di Google per la Maps 
 - `geo/`: residenti ISTAT 2021 su punti a 50 metri, quartieri di Roma Capitale, municipi, strade con nome.
 - `pipeline/`: `prepara.py` (da rilanciare), `quartieri.py` e `strade.py` (usati una volta per preparare `geo/`).
 - `public/dati/`: i dati che la pagina legge.
-- `web/`: la pagina (Preact, MapLibre, PMTiles, esbuild).
+- `web/`: la pagina (Preact, MapLibre, PMTiles, esbuild). `src/pagina.js` ha schede, indirizzi e titoli; `src/app.js` la avvia nel browser; `build.mjs` costruisce il sito.
+- `prove/`: controlli da lanciare a mano (testi nei riquadri, motori di ricerca).
 
 ## Regole dei numeri
 
@@ -37,6 +38,19 @@ Con la variabile `CHIAVE_MAPS` del repository (una chiave di Google per la Maps 
 ## Fonti
 
 ISTAT (censimento 2021), Roma Capitale (quartieri), Roma Servizi per la Mobilità (ciclabili, fermate, linee), OpenStreetMap tramite Overture Maps (mappa e strade).
+
+## Farsi trovare dai motori di ricerca
+
+Un solo interruttore: il file `web/accesso.json`.
+
+- Finché c'è, il sito è chiuso: password, `noindex` su ogni pagina, nessun testo scritto nei file, niente `robots.txt` e niente `sitemap.xml`.
+- Quando viene tolto, `web/build.mjs` scrive dentro ogni pagina il testo della sua scheda (lo leggono anche i motori e gli assistenti che non eseguono JavaScript), lascia `noindex` solo su stazioni e zone senza stazioni, e genera `robots.txt` e `sitemap.xml` (home, proposta, metodo, 15 municipi, zone con almeno una stazione).
+
+Il testo fisso non è una copia: `build.mjs` disegna le stesse schede della pagina viva (`web/src/pagina.js`) con gli stessi dati, quindi titoli, sintesi e cifre coincidono per costruzione. Ogni scheda ha un indirizzo suo con la barra finale: `/proposta/`, `/metodo/`, `/municipio/15/`, `/zona/ponte-milvio/`, `/stazione/12/`. Le strade e i vecchi indirizzi delle zone (`/zona/12`) passano da `404.html`.
+
+Per provare il sito aperto senza aprirlo: `cd web && node build.mjs /tmp/sito pages aperto`, servirlo in locale e lanciare `node prove/controlli_seo.mjs http://127.0.0.1:8766`. Controlla che ogni pagina della mappa del sito risponda, abbia indirizzo canonico, titolo e sintesi suoi, e che il testo senza JavaScript sia lo stesso della pagina viva.
+
+Da decidere prima di aprire: la licenza dell'elenco delle stazioni (`LICENZA_DATI` in `build.mjs`, oggi vuota e quindi non dichiarata). Icona e immagine per i link condivisi si ridisegnano con `node pipeline/immagini_sito.mjs`.
 
 ## Controllare che i testi stiano nei riquadri
 Dopo ogni modifica all'aspetto o ai testi: `python3 prove/rotte.py`, poi `node prove/giro.mjs http://localhost:8765/ 320,360,390,430,768,901,1024,1280,1920` sul sito costruito e servito in locale. Il controllo passa una settantina di pagine a ogni larghezza e segnala i testi che escono, vengono tagliati o si sovrappongono. Con `grande` come terzo argomento prova i caratteri ingranditi dei telefoni, con `barre` le barre di scorrimento sempre visibili di Windows. Le istruzioni complete sono in cima a `prove/giro.mjs`.

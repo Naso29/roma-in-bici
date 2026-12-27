@@ -9,14 +9,16 @@ h1{font-size:27px;line-height:1.14;font-weight:650;font-family:var(--tit);margin
 a{color:inherit;text-underline-offset:3px}button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--rosso);outline-offset:2px}
 .nota{color:var(--sec);font-size:14px}
-select,.bot{min-height:36px;border:1px solid #111;border-radius:0;background:#fff;padding:0 8px;max-width:100%}.bot{padding:0 14px}select,.bot,.romani button{font-family:var(--tit);font-weight:700;font-size:19px;letter-spacing:.01em}
-.testo{background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#8b979d}.testo:hover{color:var(--rosso)}
+select,.bot{min-height:36px;border:1px solid #111;border-radius:0;background:#fff;padding:0 8px;max-width:100%}.bot{padding:0 14px}select,.bot,.romani a{font-family:var(--tit);font-weight:700;font-size:19px;letter-spacing:.01em}
+.testo{background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#8b979d}.testo:hover{color:var(--rosso)}a.testo{display:inline-block}
+/* i pulsanti che portano a un'altra scheda sono link veri: stesso aspetto di prima */
+a.bot{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#111}
 .attesa{display:grid;place-items:center;min-height:160px;color:var(--sec)}.avviso{color:var(--sec);padding:18px;max-width:52ch}
 .chiusa{display:none!important}
 
 /* pagina a mappa unica */
 .pagina{position:relative;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr)}.pagina.con-scheda{grid-template-columns:minmax(0,1fr) minmax(520px,46vw)}
-.mapbox{position:relative;min-height:0}.mappa{position:absolute!important;inset:0;background:#f4f4f1;font:inherit}
+.mapbox{position:relative;min-height:0}.attesa-mappa{display:grid;place-items:center;color:var(--sec)}.attesa-mappa:empty::after{content:"Carico la mappa…"}.mappa{position:absolute!important;inset:0;background:#f4f4f1;font:inherit}
 .maplibregl-popup-content{padding:8px 11px!important;border-radius:0!important;font:14px/1.35 var(--testo);pointer-events:none}.popm b,.popm span{display:block}
 
 /* fascia rossa con punta a freccia */
@@ -44,7 +46,7 @@ select,.bot{min-height:36px;border:1px solid #111;border-radius:0;background:#ff
 .dialogo.tema{background:var(--verde);padding:0 28px 24px;border:2px solid #111;box-shadow:0 20px 60px #0007;max-height:calc(100dvh - 24px);overflow-y:auto}.dialogo.tema .banda{margin:0 -28px 22px -28px;width:78%}
 .dialogo.tema h1{font-size:38px;font-weight:750;font-family:var(--tit);margin:0 0 8px}.dialogo.tema .sotto{font-size:16px;margin-bottom:14px}
 .dialogo.tema h2.voce{font-size:20px;font-weight:750;font-family:var(--tit);margin:22px 0 8px}
-.romani{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.romani button{font-weight:750;font-size:22px;min-height:44px;background:#fff;border:1.5px solid #111;border-radius:0;color:#111}.romani button:hover{background:#111;color:#fff}
+.romani{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.romani a{display:grid;place-items:center;text-decoration:none;font-weight:750;font-size:22px;min-height:44px;background:#fff;border:1.5px solid #111;border-radius:0;color:#111}.romani a:hover{background:#111;color:#fff}
 .due{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bot.grande{width:100%;min-height:52px;height:auto;padding:8px 10px;line-height:1.1;font-size:23px;font-weight:750;border:2px solid #111;background:#111;color:#fff}.bot.grande:hover{background:var(--rosso);border-color:var(--rosso)}.bot.grande.chiaro{background:#fff;color:#111}.bot.grande.chiaro:hover{color:#fff}
 .firma{font-size:14px;margin:16px 0 0!important}
 .chiudi{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1;color:#111}.chiudi:hover{color:var(--rosso)}
@@ -63,7 +65,7 @@ p.grande{font-size:19px;line-height:1.35;margin-top:4px;margin-bottom:8px}p.gran
 .fn{display:block;margin-bottom:4px}.bin{display:block;height:10px;background:#e6e7e7}.bin i{display:block;height:100%;background:var(--scuro);min-width:2px}
 .fasce.passi tr[class]{cursor:pointer}.fasce.passi th:first-child{font-weight:400;color:var(--sec)}.fasce.passi tr.on td{background:#e7f6e2}.fasce.passi tr.on .fn{font-weight:750}
 .fasce.elenco td{vertical-align:top}.fasce.citta tr.dati td{border-bottom:0;padding-bottom:0}.fasce.citta tr.come td{padding-top:2px;font-size:14px;color:var(--sec)}.fasce.citta td:first-child{width:auto}.fasce.citta td.n:last-child{white-space:normal}.fasce:not(.citta) td:first-child{overflow-wrap:anywhere}
-button.via{font-weight:650;background:none;border:0;padding:0;color:#111;text-align:left;text-decoration:underline;text-decoration-color:#8b979d;text-underline-offset:3px}button.via:hover{color:var(--rosso)}
+.via{font-weight:650;background:none;border:0;padding:0;color:#111;text-align:left;text-decoration:underline;text-decoration-color:#8b979d;text-underline-offset:3px}.via:hover{color:var(--rosso)}
 .fase{white-space:nowrap}.fase i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid;margin-right:6px;vertical-align:-1px}
 .posto{margin-top:14px;margin-bottom:4px}.posto iframe{display:block;width:100%;aspect-ratio:4/3;min-height:240px;border:1.5px solid #111;background:#e6e7e7}.posto .bot.grande{border-width:1.5px}.posto .nota{margin:6px 0 0}
 .righe{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -76,7 +78,7 @@ button.via{font-weight:650;background:none;border:0;padding:0;color:#111;text-al
   .navi{display:flex;flex-wrap:wrap;margin-bottom:6px}.navi select,.navi .bot{flex:1 1 auto;width:auto;font-size:18px;padding:2px 6px;line-height:1.1}
   .scheda{border-left:0;padding-bottom:48px}.scheda>*{margin-left:16px;margin-right:16px;max-width:none}.scheda header.palina{padding-left:16px;padding-right:76px}.palina .num{font-size:44px}.scheda .banda.esito{width:94%;max-width:none;padding-left:16px}.fasce{width:calc(100% - 32px)}.fasce th,.fasce td{padding-right:8px}.fasce.citta th:not(:last-child),.fasce.citta td:not(:last-child){padding-right:5px}
 }
-@media(max-width:600px){h1{font-size:23px}.esito strong{font-size:38px}.dialogo.tema{padding:0 18px 20px}.dialogo.tema .banda{margin:0 -18px 18px -18px}.dialogo.tema h1{font-size:31px}.romani button{min-height:40px}.palina h1{font-size:21px}.due{grid-template-columns:1fr}.dialogo.tema .banda{width:96%}}
+@media(max-width:600px){h1{font-size:23px}.esito strong{font-size:38px}.dialogo.tema{padding:0 18px 20px}.dialogo.tema .banda{margin:0 -18px 18px -18px}.dialogo.tema h1{font-size:31px}.romani a{min-height:40px}.palina h1{font-size:21px}.due{grid-template-columns:1fr}.dialogo.tema .banda{width:96%}}
 @media(max-width:350px){.velo{padding:8px}.dialogo.tema{padding:0 12px 16px}.dialogo.tema .banda{margin:0 -12px 16px -12px}.cerca input{padding:0 10px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -93,3 +95,11 @@ button.via{font-weight:650;background:none;border:0;padding:0;color:#111;text-al
 /* scheda della stazione: dove sta il punto */
 .scheda p.dove{margin-top:18px;margin-bottom:4px;font-size:17px;line-height:1.4}
 .scheda p.nota.stato{margin-top:0}
+
+/* avvisi: la mappa che il browser non sa disegnare (dopo il contenuto, ma mostrato sopra la mappa) e i dati che non arrivano */
+.senza-mappa{position:absolute;z-index:2;left:14px;bottom:44px;margin:0;max-width:min(52ch,calc(100% - 28px));background:#fff;border:1px solid #111;padding:10px 14px}
+.pagina.con-scheda .senza-mappa{max-width:calc(100% - max(520px,46vw) - 28px)}
+@media(max-width:900px){.senza-mappa{left:8px;max-width:calc(100% - 16px)}.pagina.con-scheda .senza-mappa{top:8px;bottom:auto;max-width:calc(100% - 16px)}}
+.avviso-dati{position:fixed;z-index:60;left:0;right:0;top:0;margin:0;background:#111;color:#fff;padding:10px 16px;font-weight:650}
+/* testo in più per chi apre la pagina senza JavaScript */
+.senza-programma{margin-top:16px;border-top:2px solid #111;padding-top:12px;font-size:15px}.senza-programma p:last-child{margin:0}

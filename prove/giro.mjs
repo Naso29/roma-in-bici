@@ -92,7 +92,7 @@ for (const wh of larghezze.split(",")) { const [w, alto] = wh.split("x").map(Num
   await p.locator("button", { hasText: "Esplora la mappa" }).click(); await p.waitForTimeout(600); await passo("mappa");
   const leg = p.locator("button.apri"); if (await leg.count()) { await leg.click(); await p.waitForTimeout(300); await passo("mappa, legenda aperta"); }
   for (const q of ["via", "caduti", "zzzz"]) { const c = p.locator("#cerca-mappa"); if (await c.isVisible()) { await c.fill(q); await p.waitForTimeout(350); await passo("mappa, cerco " + q); await c.fill(""); } }
-  await p.locator("button.testo", { hasText: "Dati e metodo" }).first().click(); await p.waitForTimeout(400); await passo("dati e metodo");
+  await p.locator(".testo", { hasText: "Dati e metodo" }).first().click(); await p.waitForTimeout(400); await passo("dati e metodo");
   await p.keyboard.press("Escape"); await p.waitForTimeout(200); const x = p.locator(".dialogo button", { hasText: /chiudi|×/i }); if (await x.count()) await x.first().click();
   for (const r of rotte.slice(1)) { await p.evaluate((h) => { location.hash = h; }, r); await p.waitForTimeout(350); await passo(decodeURIComponent(r)); }
   await p.close(); console.error("fatta la larghezza", wh);

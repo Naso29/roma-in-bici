@@ -38,13 +38,14 @@ function cerchio(x, y, r) { const c = []; for (let k = 0; k <= 64; k++) { const 
 /**
  * La rete proposta. fasi: fasi accese; ferro, cicl, futuro: strati di sfondo (metro e treni, ciclabili di oggi, ciclabili del piano del Comune); stazione: quella aperta; evid: stazioni da mettere in risalto;
  * zona, mun: contorni da disegnare; via: nome della strada da segnare; riquadro: dove guardare; apri: cosa fare al clic.
+ * guasto: cosa fare se il browser non sa disegnare la mappa (il messaggio lo mostra la pagina, dopo il contenuto).
  */
-export function Mappa({ fasi, ferro, cicl, futuro, stazione = null, evid = [], zona = null, mun = null, via = null, riquadro = null, apri, margini, vista = 0 }) {
-  const div = useRef(), st = useRef({}), [pronta, setP] = useState(false), [err, setErr] = useState(null);
+export function Mappa({ fasi, ferro, cicl, futuro, stazione = null, evid = [], zona = null, mun = null, via = null, riquadro = null, apri, guasto, margini, vista = 0 }) {
+  const div = useRef(), st = useRef({}), [pronta, setP] = useState(false);
   st.current.apri = apri; st.current.margini = margini;
   useEffect(() => {
     let m; try { m = new ml.Map({ container: div.current, style: stile(), bounds: ROMA, fitBoundsOptions: { padding: 10 }, minZoom: 8.5, maxZoom: 17.5, maxBounds: [[11.7, 41.35], [13.4, 42.45]], attributionControl: { compact: true }, dragRotate: false, pitchWithRotate: false, locale: { "NavigationControl.ZoomIn": "Ingrandisci", "NavigationControl.ZoomOut": "Riduci" } }); }
-    catch (e) { setErr("Il browser non riesce a disegnare la mappa (WebGL non disponibile)."); return; }
+    catch (e) { guasto?.("Il browser non riesce a disegnare la mappa (WebGL non disponibile). Le schede si leggono lo stesso."); return; }
     st.current.m = m; m.touchZoomRotate.disableRotation();
     m.addControl(new ml.NavigationControl({ showCompass: false }), "bottom-left");
     const pop = new ml.Popup({ closeButton: false, closeOnClick: false, className: "popm", maxWidth: "260px", offset: 10 });
@@ -120,5 +121,5 @@ export function Mappa({ fasi, ferro, cicl, futuro, stazione = null, evid = [], z
     else if (riquadro) m.fitBounds([[riquadro[0], riquadro[1]], [riquadro[2], riquadro[3]]], { padding: pad, duration: 600, maxZoom: 15.5 });
     else m.fitBounds(CENTRO, { padding: { top: 30, bottom: 30, left: 20, right: 20, ...mg }, duration: 0 });
   }, [pronta, vista, stazione, JSON.stringify(riquadro)]);
-  return html`<div class="mappa" ref=${div}>${err && html`<p class="avviso">${err}</p>`}</div>`;
+  return html`<div class="mappa" ref=${div}></div>`;
 }
